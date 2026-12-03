@@ -1,0 +1,28 @@
+=== 2026-11-21 21:12:33 r1 attempt 1, commit 878d4cc
+runs directory: D:\ML KHMT2\Lab 03\runs
+data directory: D:\ML KHMT2\Lab 03\data
+[1/12] birnn_attn_3c_lam0_s42
+  training: done, skipped
+[2/12] birnn_attn_3c_lam0_s43
+  training: done, skipped
+[3/12] birnn_attn_3c_lam0_s44
+  training: done, skipped
+[4/12] birnn_attn_2c_lam0_s42
+  training: done, skipped
+[5/12] birnn_attn_2c_lam0_s43
+  training: done, skipped
+[6/12] birnn_attn_2c_lam0_s44
+  training: done, skipped
+[7/12] birnn_hatexplain_3c_lam100_s42
+  training: done, skipped
+[8/12] birnn_hatexplain_3c_lam100_s43
+  training: done, skipped
+[9/12] birnn_hatexplain_3c_lam100_s44
+  training: done, skipped
+[10/12] birnn_hatexplain_2c_lam100_s42
+  training: done, skipped
+[11/12] birnn_hatexplain_2c_lam100_s43
+  training: done, skipped
+[12/12] birnn_hatexplain_2c_lam100_s44
+  training: done, skipped
+12 runs, 0 failed steps

@@ -1,0 +1,155 @@
+{
+  "run_id": "birnn_hatexplain_3c_lam100_s43_ce_tau0.2",
+  "trained_on": "hatexplain",
+  "note": "not directly equivalent",
+  "data": {
+    "source_sha256": "fcb8bc7c68120ae4af04a5b9acd58585513ede11e1548ebf36a5c2040b6f6281",
+    "divisions_sha256": "8b41adab3198c948d3f43655dcd4e317f61d4c57a438c8701ba51838d4ccb6d0",
+    "cache_sha256": "cb33ee96315a11f0de459f2bacce3949f9b3b19352d1894dc7205e234214c449",
+    "token_mode": "word",
+    "dataset": "davidson",
+    "vocab": {
+      "cache_sha256": "db5a186cad28454d158526d88ad2acbce9399d5485ba03a5a02b7fc2f9d559e8",
+      "dataset": "hatexplain",
+      "size": 21576
+    }
+  },
+  "env": {
+    "python": "3.13.5",
+    "torch": "2.9.0+cpu",
+    "transformers": "5.16.1",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2",
+    "scikit_learn": "1.5.2",
+    "pandas": "2.3.2",
+    "cuda": null,
+    "device": "cpu",
+    "hardware": "13th Gen Intel(R) Core(TM) i7-1360P",
+    "torch_threads": 12,
+    "code": {
+      "git_commit": "878d4cc1a5eccb4961cf528e4e00cf81b13f6857",
+      "dirty": false,
+      "source": "git"
+    }
+  },
+  "n_test": 2475,
+  "three_class": {
+    "classes": [
+      "hatespeech",
+      "normal",
+      "offensive"
+    ],
+    "performance": {
+      "acc": 0.5903030303030303,
+      "macro_f1": 0.4422551153206979,
+      "precision_macro": 0.4831304846659434,
+      "recall_macro": 0.49564870640001346,
+      "auroc": 0.6890657973413218,
+      "confusion": [
+        [
+          24,
+          37,
+          77
+        ],
+        [
+          5,
+          300,
+          111
+        ],
+        [
+          48,
+          736,
+          1137
+        ]
+      ]
+    },
+    "ci": {
+      "acc": [
+        0.5701010101010101,
+        0.6088888888888889
+      ],
+      "macro_f1": [
+        0.4125746203823182,
+        0.4702161319675735
+      ],
+      "auroc": [
+        0.6622572901956844,
+        0.7124692742300953
+      ],
+      "n_boot": 1000,
+      "seed": 0
+    },
+    "per_class": {
+      "hatespeech": {
+        "precision": 0.3116883116883117,
+        "recall": 0.17391304347826086,
+        "f1": 0.22325581395348837,
+        "support": 138
+      },
+      "normal": {
+        "precision": 0.27958993476234856,
+        "recall": 0.7211538461538461,
+        "f1": 0.40295500335795836,
+        "support": 416
+      },
+      "offensive": {
+        "precision": 0.8581132075471698,
+        "recall": 0.5918792295679334,
+        "f1": 0.7005545286506469,
+        "support": 1921
+      }
+    }
+  },
+  "binary": {
+    "classes": [
+      "non-toxic",
+      "toxic"
+    ],
+    "p_toxic": "p_hatespeech + p_offensive",
+    "performance": {
+      "acc": 0.6981818181818182,
+      "macro_f1": 0.5939422930573373,
+      "precision_macro": 0.5936121545728419,
+      "recall_macro": 0.6469247347480106,
+      "auroc": 0.7068772882654015,
+      "confusion": [
+        [
+          237,
+          179
+        ],
+        [
+          568,
+          1491
+        ]
+      ]
+    },
+    "ci": {
+      "acc": [
+        0.6807979797979798,
+        0.7151515151515152
+      ],
+      "macro_f1": [
+        0.5732124676861583,
+        0.6127504019008955
+      ],
+      "auroc": [
+        0.6818540567481802,
+        0.7281594535786365
+      ],
+      "n_boot": 1000,
+      "seed": 0
+    }
+  },
+  "faithfulness": {
+    "comprehensiveness": 0.10269576862466002,
+    "sufficiency": 0.05437112112302227,
+    "n_posts": 2059,
+    "n_empty_contrast": 165,
+    "n_nan_guarded": 165,
+    "without_empty": {
+      "comprehensiveness": 0.08429607338645727,
+      "sufficiency": 0.059107781622123996
+    }
+  },
+  "oov_rate": 0.07526362392336795
+}

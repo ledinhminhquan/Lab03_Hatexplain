@@ -1,0 +1,414 @@
+$ python -c <library versions and CUDA device>
+python 3.13.16
+torch 2.14.1+cu130
+transformers 5.22.1
+tokenizers 0.23.3
+numpy 2.4.6
+scipy 1.16.3
+pandas 2.2.3
+scikit-learn 1.6.1
+torch cuda 13.0
+cuda device: NVIDIA A100-SXM4-80GB
+$ /usr/bin/python3 -m pytest -q -x -p no:cacheprovider
+........s......................................................s........ [ 17%]
+....................................................ss.................. [ 35%]
+.......................................................sss......s....... [ 53%]
+........................................................................ [ 70%]
+.......................s................................................ [ 88%]
+...............s.........sssssssss...s....ss..                           [100%]
+384 passed, 22 skipped in 85.73s (0:01:25)
+$ /usr/bin/python3 -m hxrepro.cli train --config /content/work/hxrepro/configs/bert_hatexplain.yaml --limit 32 --epochs 1 --out /content/work/smoke/bert_hatexplain --force
+2026-11-23 05:58:19,534 numexpr.utils: NumExpr defaulting to 12 threads.
+2026-11-23 05:58:25,807 httpx: HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-11-23 05:58:25,910 httpx: HTTP Request: HEAD https://huggingface.co/google-bert/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/adapter_config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-23 05:58:25,910 huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-23 05:58:26,012 httpx: HTTP Request: HEAD https://huggingface.co/google-bert/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-23 05:58:26,020 httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google-bert/bert-base-uncased/86b5e0934494bd15c9632b12f734a8a67f723594/config.json?%2Fgoogle-bert%2Fbert-base-uncased%2Fresolve%2F86b5e0934494bd15c9632b12f734a8a67f723594%2Fconfig.json=&etag=%2245a2321a7ecfdaaf60a6c1fd7f5463994cc8907d%22 "HTTP/1.1 200 OK"
+2026-11-23 05:58:26,029 httpx: HTTP Request: GET https://huggingface.co/api/resolve-cache/models/google-bert/bert-base-uncased/86b5e0934494bd15c9632b12f734a8a67f723594/config.json?%2Fgoogle-bert%2Fbert-base-uncased%2Fresolve%2F86b5e0934494bd15c9632b12f734a8a67f723594%2Fconfig.json=&etag=%2245a2321a7ecfdaaf60a6c1fd7f5463994cc8907d%22 "HTTP/1.1 200 OK"
+2026-11-23 05:58:26,134 httpx: HTTP Request: HEAD https://huggingface.co/google-bert/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/model.safetensors "HTTP/1.1 302 Found"
+2026-11-23 05:58:26,310 httpx: HTTP Request: GET https://huggingface.co/api/models/google-bert/bert-base-uncased/xet-read-token/86b5e0934494bd15c9632b12f734a8a67f723594 "HTTP/1.1 200 OK"
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5997.50it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+2026-11-23 05:58:31,404 hxrepro.train: bert_hatexplain_3c_lam100_s42_lim32_ep1 epoch 1/1: train loss 1867.5496, val macro-F1 0.2564
+2026-11-23 05:58:31,587 hxrepro.train: bert_hatexplain_3c_lam100_s42_lim32_ep1: kept epoch 1, test macro-F1 0.2683
+run written to /content/work/smoke/bert_hatexplain
+$ /usr/bin/python3 -m hxrepro.cli explain --run /content/work/smoke/bert_hatexplain
+2026-11-23 05:58:45,717 numexpr.utils: NumExpr defaulting to 12 threads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5163.26it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{
+  "iou_f1": 0.09330628803245437,
+  "token_f1": 0.1829004329004329,
+  "auprc": 0.25265336036998076,
+  "comprehensiveness": 0.049030508815596285,
+  "sufficiency": 0.050425637514345964
+}
+$ /usr/bin/python3 -m hxrepro.cli crosseval --run /content/work/smoke/bert_hatexplain
+2026-11-23 05:59:02,087 numexpr.utils: NumExpr defaulting to 12 threads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5234.96it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+{
+  "three_class": {
+    "acc": 0.15625,
+    "macro_f1": 0.2474747474747475,
+    "precision_macro": 0.15708812260536398,
+    "recall_macro": 0.6666666666666666,
+    "auroc": 0.8240740740740741
+  },
+  "binary": {
+    "acc": 0.875,
+    "macro_f1": 0.4666666666666667,
+    "precision_macro": 0.4375,
+    "recall_macro": 0.5,
+    "auroc": 0.6607142857142857
+  },
+  "faithfulness": {
+    "comprehensiveness": 0.049736666321870626,
+    "sufficiency": 0.03628679300637775,
+    "n_posts": 28,
+    "n_empty_contrast": 0,
+    "n_nan_guarded": 0,
+    "without_empty": {
+      "comprehensiveness": 0.049736666321870626,
+      "sufficiency": 0.03628679300637775
+    }
+  }
+}
+$ python -c <the opt2_bert runs of seeds 42, epochs 1, limit 64, with num_classes 2>
+planned runs: ["bert_hatexplain_2c_lam100_s42_lim64_ep1_ce_tau0.2"]
+$ python -c <the opt2_bert_2x2 runs of seeds 42, epochs 1, limit 64, with num_classes 3, att_loss 'auto', tau 0.2>
+planned runs: ["bert_hatexplain_3c_lam100_s42_lim64_ep1_tau0.2"]
+$ python -c <the ablation_bert runs of seeds 42, epochs 1, limit 64, with num_classes 3>
+planned runs: ["bert_hatexplain_3c_lam0_s42_lim64_ep1"]
+$ python -c <the davidson_bert runs of seeds 42, epochs 1, limit 64, with dataset 'davidson'>
+planned runs: ["bert_3c_lam0_s42_lim64_ep1_davidson"]
+$ python -c <the r2 runs of seeds 42, epochs 1, limit 64, with variant 'bert', num_classes 2>
+planned runs: ["bert_2c_lam0_s42_lim64_ep1"]
+============================== preflight smoke run [1/5] opt2_bert bert_hatexplain_2c_lam100_s42_lim64_ep1_ce_tau0.2
+$ /usr/bin/python3 /content/work/hxrepro/scripts/run_matrix.py --preset opt2_bert --seeds 42 --runs-dir /content/work/smoke/matrix --epochs 1 --limit 64 --require-crosseval --only bert_hatexplain_2c_lam100_s42_lim64_ep1_ce_tau0.2
+runs directory: /content/work/smoke/matrix
+data directory: /content/work/data
+[1/1] bert_hatexplain_2c_lam100_s42_lim64_ep1_ce_tau0.2
+2026-11-23 05:59:27,163 numexpr.utils: NumExpr defaulting to 12 threads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5634.80it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+2026-11-23 05:59:35,493 hxrepro.train: bert_hatexplain_2c_lam100_s42_lim64_ep1_ce_tau0.2 epoch 1/1: train loss 3490.3964, val macro-F1 0.3444
+2026-11-23 05:59:35,733 hxrepro.train: bert_hatexplain_2c_lam100_s42_lim64_ep1_ce_tau0.2: kept epoch 1, test macro-F1 0.4459
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6012.02it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+1 runs, 0 failed steps
+============================== preflight smoke run [2/5] opt2_bert_2x2 bert_hatexplain_3c_lam100_s42_lim64_ep1_tau0.2
+$ /usr/bin/python3 /content/work/hxrepro/scripts/run_matrix.py --preset opt2_bert_2x2 --seeds 42 --runs-dir /content/work/smoke/matrix --epochs 1 --limit 64 --require-crosseval --only bert_hatexplain_3c_lam100_s42_lim64_ep1_tau0.2
+runs directory: /content/work/smoke/matrix
+data directory: /content/work/data
+[1/1] bert_hatexplain_3c_lam100_s42_lim64_ep1_tau0.2
+2026-11-23 05:59:57,675 numexpr.utils: NumExpr defaulting to 12 threads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4768.71it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+2026-11-23 06:00:05,998 hxrepro.train: bert_hatexplain_3c_lam100_s42_lim64_ep1_tau0.2 epoch 1/1: train loss 1907.9909, val macro-F1 0.2945
+2026-11-23 06:00:06,238 hxrepro.train: bert_hatexplain_3c_lam100_s42_lim64_ep1_tau0.2: kept epoch 1, test macro-F1 0.2587
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5263.08it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5301.66it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+1 runs, 0 failed steps
+============================== preflight smoke run [3/5] ablation_bert bert_hatexplain_3c_lam0_s42_lim64_ep1
+$ /usr/bin/python3 /content/work/hxrepro/scripts/run_matrix.py --preset ablation_bert --seeds 42 --runs-dir /content/work/smoke/matrix --epochs 1 --limit 64 --require-crosseval --only bert_hatexplain_3c_lam0_s42_lim64_ep1
+runs directory: /content/work/smoke/matrix
+data directory: /content/work/data
+[1/1] bert_hatexplain_3c_lam0_s42_lim64_ep1
+2026-11-23 06:00:44,926 numexpr.utils: NumExpr defaulting to 12 threads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4652.52it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+2026-11-23 06:00:52,871 hxrepro.train: bert_hatexplain_3c_lam0_s42_lim64_ep1 epoch 1/1: train loss 1.1150, val macro-F1 0.3535
+2026-11-23 06:00:53,114 hxrepro.train: bert_hatexplain_3c_lam0_s42_lim64_ep1: kept epoch 1, test macro-F1 0.3072
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5985.63it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3829.01it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+1 runs, 0 failed steps
+============================== preflight smoke run [4/5] davidson_bert bert_3c_lam0_s42_lim64_ep1_davidson
+$ /usr/bin/python3 /content/work/hxrepro/scripts/run_matrix.py --preset davidson_bert --seeds 42 --runs-dir /content/work/smoke/matrix --epochs 1 --limit 64 --require-crosseval --only bert_3c_lam0_s42_lim64_ep1_davidson
+runs directory: /content/work/smoke/matrix
+data directory: /content/work/data
+[1/1] bert_3c_lam0_s42_lim64_ep1_davidson
+2026-11-23 06:01:31,203 numexpr.utils: NumExpr defaulting to 12 threads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5509.24it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+2026-11-23 06:01:39,209 hxrepro.train: bert_3c_lam0_s42_lim64_ep1_davidson epoch 1/1: train loss 1.0779, val macro-F1 0.2857
+2026-11-23 06:01:39,452 hxrepro.train: bert_3c_lam0_s42_lim64_ep1_davidson: kept epoch 1, test macro-F1 0.2957
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5014.16it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+1 runs, 0 failed steps
+============================== preflight smoke run [5/5] r2 bert_2c_lam0_s42_lim64_ep1
+$ /usr/bin/python3 /content/work/hxrepro/scripts/run_matrix.py --preset r2 --seeds 42 --runs-dir /content/work/smoke/matrix --epochs 1 --limit 64 --require-crosseval --only bert_2c_lam0_s42_lim64_ep1
+runs directory: /content/work/smoke/matrix
+data directory: /content/work/data
+[1/1] bert_2c_lam0_s42_lim64_ep1
+2026-11-23 06:02:11,660 numexpr.utils: NumExpr defaulting to 12 threads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4429.63it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+2026-11-23 06:02:19,651 hxrepro.train: bert_2c_lam0_s42_lim64_ep1 epoch 1/1: train loss 0.7046, val macro-F1 0.4832
+2026-11-23 06:02:19,889 hxrepro.train: bert_2c_lam0_s42_lim64_ep1: kept epoch 1, test macro-F1 0.5938
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4422.71it/s]
+[transformers] [1mSupervisedAttentionBert LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+1 runs, 0 failed steps
+the 5 smoke runs of the preflight are complete (in /content/work/smoke/matrix)
+$ python -c <the GPU of this session>
+GPU: NVIDIA A100-SXM4-80GB

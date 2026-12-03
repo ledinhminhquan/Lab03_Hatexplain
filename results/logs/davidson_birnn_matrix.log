@@ -1,0 +1,25 @@
+=== 2026-11-22 01:52:14 davidson_birnn attempt 1, commit 878d4cc
+runs directory: D:\ML KHMT2\Lab 03\runs
+data directory: D:\ML KHMT2\Lab 03\data
+[1/3] birnn_attn_3c_lam0_s42_davidson
+2026-11-22 01:54:17,657 hxrepro.train: birnn_attn_3c_lam0_s42_davidson epoch 1/5: train loss 0.8321, val macro-F1 0.6844
+2026-11-22 01:56:15,333 hxrepro.train: birnn_attn_3c_lam0_s42_davidson epoch 2/5: train loss 0.6882, val macro-F1 0.7312
+2026-11-22 01:58:12,695 hxrepro.train: birnn_attn_3c_lam0_s42_davidson epoch 3/5: train loss 0.6052, val macro-F1 0.6779
+2026-11-22 02:00:10,924 hxrepro.train: birnn_attn_3c_lam0_s42_davidson epoch 4/5: train loss 0.5698, val macro-F1 0.6437
+2026-11-22 02:02:09,434 hxrepro.train: birnn_attn_3c_lam0_s42_davidson epoch 5/5: train loss 0.5186, val macro-F1 0.6988
+2026-11-22 02:02:13,179 hxrepro.train: birnn_attn_3c_lam0_s42_davidson: kept epoch 2, test macro-F1 0.7024
+[2/3] birnn_attn_3c_lam0_s43_davidson
+2026-11-22 02:04:51,505 hxrepro.train: birnn_attn_3c_lam0_s43_davidson epoch 1/5: train loss 0.8236, val macro-F1 0.6717
+2026-11-22 02:06:49,948 hxrepro.train: birnn_attn_3c_lam0_s43_davidson epoch 2/5: train loss 0.6861, val macro-F1 0.7046
+2026-11-22 02:08:48,410 hxrepro.train: birnn_attn_3c_lam0_s43_davidson epoch 3/5: train loss 0.6285, val macro-F1 0.7033
+2026-11-22 02:10:48,663 hxrepro.train: birnn_attn_3c_lam0_s43_davidson epoch 4/5: train loss 0.5711, val macro-F1 0.6275
+2026-11-22 02:12:48,849 hxrepro.train: birnn_attn_3c_lam0_s43_davidson epoch 5/5: train loss 0.5210, val macro-F1 0.6930
+2026-11-22 02:12:52,757 hxrepro.train: birnn_attn_3c_lam0_s43_davidson: kept epoch 2, test macro-F1 0.6647
+[3/3] birnn_attn_3c_lam0_s44_davidson
+2026-11-22 02:15:30,976 hxrepro.train: birnn_attn_3c_lam0_s44_davidson epoch 1/5: train loss 0.8258, val macro-F1 0.6444
+2026-11-22 02:17:30,538 hxrepro.train: birnn_attn_3c_lam0_s44_davidson epoch 2/5: train loss 0.6713, val macro-F1 0.6913
+2026-11-22 02:19:31,296 hxrepro.train: birnn_attn_3c_lam0_s44_davidson epoch 3/5: train loss 0.6136, val macro-F1 0.6443
+2026-11-22 02:21:38,791 hxrepro.train: birnn_attn_3c_lam0_s44_davidson epoch 4/5: train loss 0.5584, val macro-F1 0.7059
+2026-11-22 02:23:37,862 hxrepro.train: birnn_attn_3c_lam0_s44_davidson epoch 5/5: train loss 0.5215, val macro-F1 0.7119
+2026-11-22 02:23:41,576 hxrepro.train: birnn_attn_3c_lam0_s44_davidson: kept epoch 5, test macro-F1 0.6845
+3 runs, 0 failed steps

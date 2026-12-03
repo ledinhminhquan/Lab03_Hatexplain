@@ -1,0 +1,78 @@
+=== 2026-11-22 02:24:22 opt2_birnn_best attempt 1, commit 878d4cc
+runs directory: D:\ML KHMT2\Lab 03\runs
+data directory: D:\ML KHMT2\Lab 03\data
+[1/12] birnn_hatexplain_3c_lam10_s42
+  training: done, skipped
+[2/12] birnn_hatexplain_3c_lam10_s43
+2026-11-22 02:25:52,915 hxrepro.train: birnn_hatexplain_3c_lam10_s43 epoch 1/5: train loss 30.4706, val macro-F1 0.5864
+2026-11-22 02:27:14,780 hxrepro.train: birnn_hatexplain_3c_lam10_s43 epoch 2/5: train loss 30.3975, val macro-F1 0.6320
+2026-11-22 02:28:37,378 hxrepro.train: birnn_hatexplain_3c_lam10_s43 epoch 3/5: train loss 30.3508, val macro-F1 0.6359
+2026-11-22 02:30:02,140 hxrepro.train: birnn_hatexplain_3c_lam10_s43 epoch 4/5: train loss 30.2973, val macro-F1 0.6134
+2026-11-22 02:31:24,619 hxrepro.train: birnn_hatexplain_3c_lam10_s43 epoch 5/5: train loss 30.2496, val macro-F1 0.6097
+2026-11-22 02:31:28,080 hxrepro.train: birnn_hatexplain_3c_lam10_s43: kept epoch 3, test macro-F1 0.6320
+[3/12] birnn_hatexplain_3c_lam10_s44
+2026-11-22 02:34:00,223 hxrepro.train: birnn_hatexplain_3c_lam10_s44 epoch 1/5: train loss 30.4750, val macro-F1 0.6083
+2026-11-22 02:35:21,576 hxrepro.train: birnn_hatexplain_3c_lam10_s44 epoch 2/5: train loss 30.3919, val macro-F1 0.6359
+2026-11-22 02:36:43,415 hxrepro.train: birnn_hatexplain_3c_lam10_s44 epoch 3/5: train loss 30.3419, val macro-F1 0.6381
+2026-11-22 02:38:06,060 hxrepro.train: birnn_hatexplain_3c_lam10_s44 epoch 4/5: train loss 30.2996, val macro-F1 0.6077
+2026-11-22 02:39:26,789 hxrepro.train: birnn_hatexplain_3c_lam10_s44 epoch 5/5: train loss 30.2323, val macro-F1 0.6138
+2026-11-22 02:39:29,780 hxrepro.train: birnn_hatexplain_3c_lam10_s44: kept epoch 3, test macro-F1 0.6294
+[4/12] birnn_hatexplain_2c_lam10_s42
+2026-11-22 02:42:06,047 hxrepro.train: birnn_hatexplain_2c_lam10_s42 epoch 1/5: train loss 30.1032, val macro-F1 0.6913
+2026-11-22 02:43:27,588 hxrepro.train: birnn_hatexplain_2c_lam10_s42 epoch 2/5: train loss 30.0417, val macro-F1 0.6889
+2026-11-22 02:44:50,317 hxrepro.train: birnn_hatexplain_2c_lam10_s42 epoch 3/5: train loss 30.0012, val macro-F1 0.7230
+2026-11-22 02:46:14,548 hxrepro.train: birnn_hatexplain_2c_lam10_s42 epoch 4/5: train loss 29.9656, val macro-F1 0.7039
+2026-11-22 02:47:39,683 hxrepro.train: birnn_hatexplain_2c_lam10_s42 epoch 5/5: train loss 29.9339, val macro-F1 0.7224
+2026-11-22 02:47:42,809 hxrepro.train: birnn_hatexplain_2c_lam10_s42: kept epoch 3, test macro-F1 0.7430
+[5/12] birnn_hatexplain_2c_lam10_s43
+2026-11-22 02:49:28,890 hxrepro.train: birnn_hatexplain_2c_lam10_s43 epoch 1/5: train loss 30.1067, val macro-F1 0.6844
+2026-11-22 02:50:50,883 hxrepro.train: birnn_hatexplain_2c_lam10_s43 epoch 2/5: train loss 30.0477, val macro-F1 0.7205
+2026-11-22 02:52:14,205 hxrepro.train: birnn_hatexplain_2c_lam10_s43 epoch 3/5: train loss 30.0090, val macro-F1 0.7398
+2026-11-22 02:53:38,579 hxrepro.train: birnn_hatexplain_2c_lam10_s43 epoch 4/5: train loss 29.9737, val macro-F1 0.7069
+2026-11-22 02:55:02,368 hxrepro.train: birnn_hatexplain_2c_lam10_s43 epoch 5/5: train loss 29.9344, val macro-F1 0.7312
+2026-11-22 02:55:05,467 hxrepro.train: birnn_hatexplain_2c_lam10_s43: kept epoch 3, test macro-F1 0.7409
+[6/12] birnn_hatexplain_2c_lam10_s44
+2026-11-22 02:56:50,599 hxrepro.train: birnn_hatexplain_2c_lam10_s44 epoch 1/5: train loss 30.1080, val macro-F1 0.7122
+2026-11-22 02:58:12,179 hxrepro.train: birnn_hatexplain_2c_lam10_s44 epoch 2/5: train loss 30.0453, val macro-F1 0.7250
+2026-11-22 02:59:34,245 hxrepro.train: birnn_hatexplain_2c_lam10_s44 epoch 3/5: train loss 30.0078, val macro-F1 0.7024
+2026-11-22 03:00:56,570 hxrepro.train: birnn_hatexplain_2c_lam10_s44 epoch 4/5: train loss 29.9634, val macro-F1 0.7022
+2026-11-22 03:02:20,474 hxrepro.train: birnn_hatexplain_2c_lam10_s44 epoch 5/5: train loss 29.9284, val macro-F1 0.7228
+2026-11-22 03:02:23,657 hxrepro.train: birnn_hatexplain_2c_lam10_s44: kept epoch 2, test macro-F1 0.7344
+[7/12] birnn_hatexplain_3c_lam1_s42_ce_tau0.2
+  training: done, skipped
+[8/12] birnn_hatexplain_3c_lam1_s43_ce_tau0.2
+2026-11-22 03:04:09,808 hxrepro.train: birnn_hatexplain_3c_lam1_s43_ce_tau0.2 epoch 1/5: train loss 3.8021, val macro-F1 0.5707
+2026-11-22 03:05:30,700 hxrepro.train: birnn_hatexplain_3c_lam1_s43_ce_tau0.2 epoch 2/5: train loss 3.7081, val macro-F1 0.6207
+2026-11-22 03:06:53,347 hxrepro.train: birnn_hatexplain_3c_lam1_s43_ce_tau0.2 epoch 3/5: train loss 3.6518, val macro-F1 0.6170
+2026-11-22 03:08:16,814 hxrepro.train: birnn_hatexplain_3c_lam1_s43_ce_tau0.2 epoch 4/5: train loss 3.5937, val macro-F1 0.6168
+2026-11-22 03:09:40,886 hxrepro.train: birnn_hatexplain_3c_lam1_s43_ce_tau0.2 epoch 5/5: train loss 3.5446, val macro-F1 0.5757
+2026-11-22 03:09:43,883 hxrepro.train: birnn_hatexplain_3c_lam1_s43_ce_tau0.2: kept epoch 2, test macro-F1 0.6389
+[9/12] birnn_hatexplain_3c_lam1_s44_ce_tau0.2
+2026-11-22 03:12:14,813 hxrepro.train: birnn_hatexplain_3c_lam1_s44_ce_tau0.2 epoch 1/5: train loss 3.8155, val macro-F1 0.6001
+2026-11-22 03:13:37,647 hxrepro.train: birnn_hatexplain_3c_lam1_s44_ce_tau0.2 epoch 2/5: train loss 3.7028, val macro-F1 0.6364
+2026-11-22 03:15:04,283 hxrepro.train: birnn_hatexplain_3c_lam1_s44_ce_tau0.2 epoch 3/5: train loss 3.6468, val macro-F1 0.6315
+2026-11-22 03:16:29,700 hxrepro.train: birnn_hatexplain_3c_lam1_s44_ce_tau0.2 epoch 4/5: train loss 3.5939, val macro-F1 0.6125
+2026-11-22 03:17:54,908 hxrepro.train: birnn_hatexplain_3c_lam1_s44_ce_tau0.2 epoch 5/5: train loss 3.5280, val macro-F1 0.6210
+2026-11-22 03:17:57,981 hxrepro.train: birnn_hatexplain_3c_lam1_s44_ce_tau0.2: kept epoch 2, test macro-F1 0.6314
+[10/12] birnn_hatexplain_2c_lam1_s42_ce_tau0.2
+2026-11-22 03:20:46,204 hxrepro.train: birnn_hatexplain_2c_lam1_s42_ce_tau0.2 epoch 1/5: train loss 3.4300, val macro-F1 0.7153
+2026-11-22 03:22:09,252 hxrepro.train: birnn_hatexplain_2c_lam1_s42_ce_tau0.2 epoch 2/5: train loss 3.3529, val macro-F1 0.6873
+2026-11-22 03:23:33,259 hxrepro.train: birnn_hatexplain_2c_lam1_s42_ce_tau0.2 epoch 3/5: train loss 3.3061, val macro-F1 0.7224
+2026-11-22 03:25:00,298 hxrepro.train: birnn_hatexplain_2c_lam1_s42_ce_tau0.2 epoch 4/5: train loss 3.2622, val macro-F1 0.7140
+2026-11-22 03:26:24,868 hxrepro.train: birnn_hatexplain_2c_lam1_s42_ce_tau0.2 epoch 5/5: train loss 3.2197, val macro-F1 0.7062
+2026-11-22 03:26:27,877 hxrepro.train: birnn_hatexplain_2c_lam1_s42_ce_tau0.2: kept epoch 3, test macro-F1 0.7292
+[11/12] birnn_hatexplain_2c_lam1_s43_ce_tau0.2
+2026-11-22 03:28:14,371 hxrepro.train: birnn_hatexplain_2c_lam1_s43_ce_tau0.2 epoch 1/5: train loss 3.4385, val macro-F1 0.6343
+2026-11-22 03:29:35,464 hxrepro.train: birnn_hatexplain_2c_lam1_s43_ce_tau0.2 epoch 2/5: train loss 3.3574, val macro-F1 0.7373
+2026-11-22 03:30:58,496 hxrepro.train: birnn_hatexplain_2c_lam1_s43_ce_tau0.2 epoch 3/5: train loss 3.3102, val macro-F1 0.7336
+2026-11-22 03:32:21,861 hxrepro.train: birnn_hatexplain_2c_lam1_s43_ce_tau0.2 epoch 4/5: train loss 3.2724, val macro-F1 0.7035
+2026-11-22 03:33:47,134 hxrepro.train: birnn_hatexplain_2c_lam1_s43_ce_tau0.2 epoch 5/5: train loss 3.2312, val macro-F1 0.7148
+2026-11-22 03:33:50,190 hxrepro.train: birnn_hatexplain_2c_lam1_s43_ce_tau0.2: kept epoch 2, test macro-F1 0.7438
+[12/12] birnn_hatexplain_2c_lam1_s44_ce_tau0.2
+2026-11-22 03:35:33,625 hxrepro.train: birnn_hatexplain_2c_lam1_s44_ce_tau0.2 epoch 1/5: train loss 3.4385, val macro-F1 0.6987
+2026-11-22 03:36:55,904 hxrepro.train: birnn_hatexplain_2c_lam1_s44_ce_tau0.2 epoch 2/5: train loss 3.3562, val macro-F1 0.7202
+2026-11-22 03:38:19,568 hxrepro.train: birnn_hatexplain_2c_lam1_s44_ce_tau0.2 epoch 3/5: train loss 3.3106, val macro-F1 0.6997
+2026-11-22 03:39:42,997 hxrepro.train: birnn_hatexplain_2c_lam1_s44_ce_tau0.2 epoch 4/5: train loss 3.2577, val macro-F1 0.7003
+2026-11-22 03:41:05,849 hxrepro.train: birnn_hatexplain_2c_lam1_s44_ce_tau0.2 epoch 5/5: train loss 3.2203, val macro-F1 0.7020
+2026-11-22 03:41:08,794 hxrepro.train: birnn_hatexplain_2c_lam1_s44_ce_tau0.2: kept epoch 2, test macro-F1 0.7283
+12 runs, 0 failed steps

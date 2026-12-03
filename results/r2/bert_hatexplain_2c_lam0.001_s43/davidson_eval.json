@@ -1,0 +1,72 @@
+{
+  "run_id": "bert_hatexplain_2c_lam0.001_s43",
+  "trained_on": "hatexplain",
+  "note": "not directly equivalent",
+  "data": {
+    "source_sha256": "fcb8bc7c68120ae4af04a5b9acd58585513ede11e1548ebf36a5c2040b6f6281",
+    "divisions_sha256": "8b41adab3198c948d3f43655dcd4e317f61d4c57a438c8701ba51838d4ccb6d0",
+    "cache_sha256": "a9b6fa2d6f2c0f4016ae3df2a6244c11c68e656dbf76f4db612b9194d564d92d",
+    "token_mode": "bert",
+    "dataset": "davidson"
+  },
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.6.1",
+    "pandas": "2.2.3",
+    "cuda": "13.0",
+    "device": "cuda",
+    "hardware": "NVIDIA A100-SXM4-80GB",
+    "torch_threads": 6,
+    "code": {
+      "git_commit": "878d4cc1a5eccb4961cf528e4e00cf81b13f6857",
+      "dirty": false,
+      "source": "BUNDLE_INFO.json"
+    },
+    "bert_revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+  },
+  "n_test": 2475,
+  "binary": {
+    "classes": [
+      "non-toxic",
+      "toxic"
+    ],
+    "p_toxic": "model",
+    "performance": {
+      "acc": 0.5862626262626263,
+      "macro_f1": 0.5490474909361107,
+      "precision_macro": 0.6168321928177799,
+      "recall_macro": 0.7072176093697463,
+      "auroc": 0.8356354139425413,
+      "confusion": [
+        [
+          370,
+          46
+        ],
+        [
+          978,
+          1081
+        ]
+      ]
+    },
+    "ci": {
+      "acc": [
+        0.5672626262626262,
+        0.6052626262626263
+      ],
+      "macro_f1": [
+        0.5288699628651491,
+        0.567904172118514
+      ],
+      "auroc": [
+        0.8128146633947676,
+        0.8576031905373301
+      ],
+      "n_boot": 1000,
+      "seed": 0
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "variant": "bert_hatexplain",
+  "criterion": "val macro-F1 of the epoch each run kept (result.json: the entry of epochs numbered best_epoch); a tie goes to lambda 100, then to the larger lambda; test scores are never read",
+  "num_classes": 3,
+  "seed": 42,
+  "lambda_grid": [
+    1.0,
+    10.0,
+    100.0
+  ],
+  "arms": {
+    "as_run": {
+      "selected_lambda": 10.0,
+      "grid": [
+        {
+          "att_lambda": 1.0,
+          "run_id": "bert_hatexplain_3c_lam1_s42",
+          "val_macro_f1": 0.6934140581917253
+        },
+        {
+          "att_lambda": 10.0,
+          "run_id": "bert_hatexplain_3c_lam10_s42",
+          "val_macro_f1": 0.6951183121013621
+        },
+        {
+          "att_lambda": 100.0,
+          "run_id": "bert_hatexplain_3c_lam100_s42",
+          "val_macro_f1": 0.6914158470892127
+        }
+      ]
+    },
+    "proposed": {
+      "selected_lambda": 10.0,
+      "grid": [
+        {
+          "att_lambda": 1.0,
+          "run_id": "bert_hatexplain_3c_lam1_s42_ce_tau0.2",
+          "val_macro_f1": 0.7013429008994342
+        },
+        {
+          "att_lambda": 10.0,
+          "run_id": "bert_hatexplain_3c_lam10_s42_ce_tau0.2",
+          "val_macro_f1": 0.7071937713182469
+        },
+        {
+          "att_lambda": 100.0,
+          "run_id": "bert_hatexplain_3c_lam100_s42_ce_tau0.2",
+          "val_macro_f1": 0.7064491063282542
+        }
+      ]
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "conditional_runs": [
+    "bert_hatexplain_3c_lam10_s42",
+    "bert_hatexplain_3c_lam10_s43",
+    "bert_hatexplain_3c_lam10_s44",
+    "bert_hatexplain_2c_lam10_s42",
+    "bert_hatexplain_2c_lam10_s43",
+    "bert_hatexplain_2c_lam10_s44",
+    "bert_hatexplain_3c_lam10_s42_ce_tau0.2",
+    "bert_hatexplain_3c_lam10_s43_ce_tau0.2",
+    "bert_hatexplain_3c_lam10_s44_ce_tau0.2",
+    "bert_hatexplain_2c_lam10_s42_ce_tau0.2",
+    "bert_hatexplain_2c_lam10_s43_ce_tau0.2",
+    "bert_hatexplain_2c_lam10_s44_ce_tau0.2"
+  ]
+}

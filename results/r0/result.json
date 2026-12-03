@@ -1,0 +1,102 @@
+{
+  "run_id": "bert_hatexplain_released_3c_lam0_s42",
+  "checkpoint": "Hate-speech-CNERG/bert-base-uncased-hatexplain",
+  "checkpoint_revision": "e487c81b768c7532bf474bd5e486dedea4cf3848",
+  "checkpoint_file": "pytorch_model.bin",
+  "config": {
+    "variant": "bert_hatexplain_released",
+    "model": "bert",
+    "num_classes": 3,
+    "mode": "faithful",
+    "tau": 1.0,
+    "train_att": false,
+    "att_lambda": 0.0,
+    "learning_rate": 0.0,
+    "batch_size": 32,
+    "epochs": 5,
+    "max_length": 128,
+    "seed": 42,
+    "hidden_size": null,
+    "seq_model": "lstm",
+    "drop_embed": 0.0,
+    "drop_fc": 0.0,
+    "drop_hidden": 0.0,
+    "train_embed": false,
+    "dropout_bert": 0.1,
+    "bert_name": "google-bert/bert-base-uncased",
+    "num_supervised_heads": 6,
+    "supervised_layer_pos": 11,
+    "class_weights": "train",
+    "device": "auto",
+    "limit": null
+  },
+  "env": {
+    "python": "3.13.5",
+    "torch": "2.9.0+cpu",
+    "transformers": "5.16.1",
+    "device": "cpu",
+    "hardware": "13th Gen Intel(R) Core(TM) i7-1360P"
+  },
+  "data": {
+    "dataset_sha256": "63bb3340fee0ec469b09690d04cb68f7c187787dd8b83807f071892c084967fb",
+    "divisions_sha256": "c2fb0d89862e7897b11ea3e9380753f15a793482b4b70ad0532dfb1212212835"
+  },
+  "test": {
+    "acc": 0.6741164241164241,
+    "macro_f1": 0.6669932818707554,
+    "precision_macro": 0.6677746678496111,
+    "recall_macro": 0.6666858272479893,
+    "auroc": 0.8459816898174468,
+    "confusion": [
+      [
+        439,
+        41,
+        114
+      ],
+      [
+        56,
+        558,
+        168
+      ],
+      [
+        89,
+        159,
+        300
+      ]
+    ]
+  },
+  "test_ci": {
+    "acc": [
+      0.6522869022869023,
+      0.6938669438669439
+    ],
+    "macro_f1": [
+      0.6443104934070651,
+      0.6867530388353529
+    ],
+    "auroc": [
+      0.8323552500186112,
+      0.8590401646164588
+    ],
+    "n_boot": 1000,
+    "seed": 0
+  },
+  "n_toxic_test": 1142,
+  "eraser": {
+    "iou_f1": 0.13780936497543236,
+    "token_f1": 0.4660458191469391,
+    "auprc": 0.713522155400157,
+    "comprehensiveness": 0.3992931572748175,
+    "sufficiency": 0.038816600977544184
+  },
+  "explanation_stats": {
+    "n_posts": 1142,
+    "n_empty_contrast": 2,
+    "empty_post_ids": [
+      "1177671086139478016_twitter",
+      "24230127_gab"
+    ],
+    "n_nan_guarded": 0,
+    "nan_guarded_post_ids": []
+  }
+}

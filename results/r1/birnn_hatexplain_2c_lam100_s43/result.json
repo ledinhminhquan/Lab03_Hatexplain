@@ -1,0 +1,194 @@
+{
+  "run_id": "birnn_hatexplain_2c_lam100_s43",
+  "config": {
+    "variant": "birnn_hatexplain",
+    "model": "birnn_attn",
+    "num_classes": 2,
+    "mode": "faithful",
+    "tau": 1.0,
+    "train_att": true,
+    "att_lambda": 100.0,
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "epochs": 5,
+    "max_length": 128,
+    "seed": 43,
+    "hidden_size": 64,
+    "seq_model": "lstm",
+    "drop_embed": 0.5,
+    "drop_fc": 0.2,
+    "drop_hidden": 0.1,
+    "train_embed": true,
+    "dropout_bert": 0.1,
+    "bert_name": "google-bert/bert-base-uncased",
+    "num_supervised_heads": 6,
+    "supervised_layer_pos": 11,
+    "class_weights": "train",
+    "device": "auto",
+    "limit": null
+  },
+  "env": {
+    "python": "3.13.5",
+    "torch": "2.9.0+cpu",
+    "transformers": "5.16.1",
+    "device": "cpu",
+    "hardware": "13th Gen Intel(R) Core(TM) i7-1360P"
+  },
+  "data": {
+    "dataset_sha256": "63bb3340fee0ec469b09690d04cb68f7c187787dd8b83807f071892c084967fb",
+    "divisions_sha256": "c2fb0d89862e7897b11ea3e9380753f15a793482b4b70ad0532dfb1212212835"
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 295.3131777947757,
+      "train_loss_cls": 0.637074484584733,
+      "train_loss_att": 2.946761035126113,
+      "val": {
+        "acc": 0.6373569198751301,
+        "macro_f1": 0.6330175051905228,
+        "precision_macro": 0.7096114996114996,
+        "recall_macro": 0.6816386326884901,
+        "auroc": 0.785485921664959,
+        "confusion": [
+          [
+            717,
+            64
+          ],
+          [
+            633,
+            508
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 295.15476767684714,
+      "train_loss_cls": 0.5949493565455296,
+      "train_loss_att": 2.9455981814687813,
+      "val": {
+        "acc": 0.7101977107180021,
+        "macro_f1": 0.7099602038331005,
+        "precision_macro": 0.7262065258575872,
+        "recall_macro": 0.7304647741440276,
+        "auroc": 0.7982148327780403,
+        "confusion": [
+          [
+            655,
+            126
+          ],
+          [
+            431,
+            710
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 295.09273917660147,
+      "train_loss_cls": 0.5626677969265381,
+      "train_loss_att": 2.945300724303152,
+      "val": {
+        "acc": 0.7325702393340271,
+        "macro_f1": 0.7307967740564203,
+        "precision_macro": 0.7350557183797517,
+        "recall_macro": 0.7434501038579497,
+        "auroc": 0.8157186285588601,
+        "confusion": [
+          [
+            626,
+            155
+          ],
+          [
+            359,
+            782
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 295.0380621452094,
+      "train_loss_cls": 0.5331154264308311,
+      "train_loss_att": 2.945049472261615,
+      "val": {
+        "acc": 0.7268470343392299,
+        "macro_f1": 0.7256867617662722,
+        "precision_macro": 0.7329700509290643,
+        "recall_macro": 0.7406496985257894,
+        "auroc": 0.8071698456214138,
+        "confusion": [
+          [
+            636,
+            145
+          ],
+          [
+            380,
+            761
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 294.98264812382246,
+      "train_loss_cls": 0.49382162924368017,
+      "train_loss_att": 2.9448882571872703,
+      "val": {
+        "acc": 0.7195629552549427,
+        "macro_f1": 0.7141285022402915,
+        "precision_macro": 0.712945380095515,
+        "recall_macro": 0.7189612858410923,
+        "auroc": 0.7992752948252819,
+        "confusion": [
+          [
+            559,
+            222
+          ],
+          [
+            317,
+            824
+          ]
+        ]
+      }
+    }
+  ],
+  "best_epoch": 3,
+  "test": {
+    "acc": 0.747920997920998,
+    "macro_f1": 0.7459139259394396,
+    "precision_macro": 0.7488180314103763,
+    "recall_macro": 0.7578226828689292,
+    "auroc": 0.8221644174307201,
+    "confusion": [
+      [
+        634,
+        148
+      ],
+      [
+        337,
+        805
+      ]
+    ]
+  },
+  "test_ci": {
+    "acc": [
+      0.7271179833679834,
+      0.7666450103950104
+    ],
+    "macro_f1": [
+      0.7246356747849357,
+      0.7652330668296201
+    ],
+    "auroc": [
+      0.8033905873943458,
+      0.8402663849552886
+    ],
+    "n_boot": 1000,
+    "seed": 0
+  },
+  "test_probs_path": "test_predictions.jsonl",
+  "seconds": 625.6
+}

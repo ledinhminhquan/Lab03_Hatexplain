@@ -1,0 +1,29 @@
+=== 2026-11-21 21:17:33 hx crosseval r0 attempt 1
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 35624.56it/s]
+{
+  "three_class": {
+    "acc": 0.654949494949495,
+    "macro_f1": 0.4844624615740232,
+    "precision_macro": 0.535357588845704,
+    "recall_macro": 0.5552487568216186,
+    "auroc": 0.7527522795271068
+  },
+  "binary": {
+    "acc": 0.724040404040404,
+    "macro_f1": 0.6554940288077242,
+    "precision_macro": 0.6564205015155691,
+    "recall_macro": 0.765088541861247,
+    "auroc": 0.8423099105241529
+  },
+  "faithfulness": {
+    "comprehensiveness": 0.21498005162415662,
+    "sufficiency": 0.0396235263810177,
+    "n_posts": 2059,
+    "n_empty_contrast": 9,
+    "n_nan_guarded": 0,
+    "without_empty": {
+      "comprehensiveness": 0.21415112938837605,
+      "sufficiency": 0.03963636037077624
+    }
+  }
+}

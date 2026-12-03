@@ -1,0 +1,72 @@
+{
+  "variant": "birnn_hatexplain",
+  "criterion": "val macro-F1 of the epoch each run kept (result.json: the entry of epochs numbered best_epoch); a tie goes to lambda 100, then to the larger lambda; test scores are never read",
+  "num_classes": 3,
+  "seed": 42,
+  "lambda_grid": [
+    1.0,
+    10.0,
+    100.0
+  ],
+  "arms": {
+    "as_run": {
+      "selected_lambda": 10.0,
+      "grid": [
+        {
+          "att_lambda": 1.0,
+          "run_id": "birnn_hatexplain_3c_lam1_s42",
+          "val_macro_f1": 0.6194146283541334
+        },
+        {
+          "att_lambda": 10.0,
+          "run_id": "birnn_hatexplain_3c_lam10_s42",
+          "val_macro_f1": 0.6271808561774097
+        },
+        {
+          "att_lambda": 100.0,
+          "run_id": "birnn_hatexplain_3c_lam100_s42",
+          "val_macro_f1": 0.6104754758270275
+        }
+      ]
+    },
+    "proposed": {
+      "selected_lambda": 1.0,
+      "grid": [
+        {
+          "att_lambda": 1.0,
+          "run_id": "birnn_hatexplain_3c_lam1_s42_ce_tau0.2",
+          "val_macro_f1": 0.6222562559331879
+        },
+        {
+          "att_lambda": 10.0,
+          "run_id": "birnn_hatexplain_3c_lam10_s42_ce_tau0.2",
+          "val_macro_f1": 0.5981038176993715
+        },
+        {
+          "att_lambda": 100.0,
+          "run_id": "birnn_hatexplain_3c_lam100_s42_ce_tau0.2",
+          "val_macro_f1": 0.5972349018939626
+        }
+      ]
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "conditional_runs": [
+    "birnn_hatexplain_3c_lam10_s42",
+    "birnn_hatexplain_3c_lam10_s43",
+    "birnn_hatexplain_3c_lam10_s44",
+    "birnn_hatexplain_2c_lam10_s42",
+    "birnn_hatexplain_2c_lam10_s43",
+    "birnn_hatexplain_2c_lam10_s44",
+    "birnn_hatexplain_3c_lam1_s42_ce_tau0.2",
+    "birnn_hatexplain_3c_lam1_s43_ce_tau0.2",
+    "birnn_hatexplain_3c_lam1_s44_ce_tau0.2",
+    "birnn_hatexplain_2c_lam1_s42_ce_tau0.2",
+    "birnn_hatexplain_2c_lam1_s43_ce_tau0.2",
+    "birnn_hatexplain_2c_lam1_s44_ce_tau0.2"
+  ]
+}

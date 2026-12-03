@@ -1,0 +1,26 @@
+[2026-11-21 21:12:33] campaign start at commit 878d4cc; torch threads 12
+[2026-11-21 21:12:33] start r1 (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/r1_crosseval_matrix.log
+[2026-11-21 21:17:33] end r1 (attempt 1) rc=0 summary='12 runs, 0 failed steps'
+[2026-11-21 21:17:33] start hx crosseval r0 (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/r0_crosseval.log
+[2026-11-21 21:34:28] end hx crosseval r0 (attempt 1) rc=0
+[2026-11-21 21:34:28] start normal attention birnn_attn_3c_lam0_s42 (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/r1_normal_attention.log
+[2026-11-21 21:34:34] end normal attention birnn_attn_3c_lam0_s42 (attempt 1) rc=0
+[2026-11-21 21:34:34] start normal attention birnn_attn_3c_lam0_s43 (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/r1_normal_attention.log
+[2026-11-21 21:34:39] end normal attention birnn_attn_3c_lam0_s43 (attempt 1) rc=0
+[2026-11-21 21:34:40] start normal attention birnn_attn_3c_lam0_s44 (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/r1_normal_attention.log
+[2026-11-21 21:34:45] end normal attention birnn_attn_3c_lam0_s44 (attempt 1) rc=0
+[2026-11-21 21:34:45] start normal attention birnn_hatexplain_3c_lam100_s42 (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/r1_normal_attention.log
+[2026-11-21 21:34:51] end normal attention birnn_hatexplain_3c_lam100_s42 (attempt 1) rc=0
+[2026-11-21 21:34:51] start normal attention birnn_hatexplain_3c_lam100_s43 (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/r1_normal_attention.log
+[2026-11-21 21:34:57] end normal attention birnn_hatexplain_3c_lam100_s43 (attempt 1) rc=0
+[2026-11-21 21:34:57] start normal attention birnn_hatexplain_3c_lam100_s44 (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/r1_normal_attention.log
+[2026-11-21 21:35:03] end normal attention birnn_hatexplain_3c_lam100_s44 (attempt 1) rc=0
+[2026-11-21 21:35:03] start ablation_birnn (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/ablation_birnn_matrix.log
+[2026-11-21 22:29:53] end ablation_birnn (attempt 1) rc=0 summary='6 runs, 0 failed steps'
+[2026-11-21 22:29:53] start opt2_birnn (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/opt2_birnn_matrix.log
+[2026-11-22 01:52:14] end opt2_birnn (attempt 1) rc=0 summary='16 runs, 0 failed steps'
+[2026-11-22 01:52:14] start davidson_birnn (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/davidson_birnn_matrix.log
+[2026-11-22 02:24:22] end davidson_birnn (attempt 1) rc=0 summary='3 runs, 0 failed steps'
+[2026-11-22 02:24:22] start opt2_birnn_best (attempt 1) -> D:/ML KHMT2/Lab 03/runs/logs/opt2_birnn_best_matrix.log
+[2026-11-22 03:41:31] end opt2_birnn_best (attempt 1) rc=0 summary='12 runs, 0 failed steps'
+[2026-11-22 03:41:34] campaign done; final dry runs in D:/ML KHMT2/Lab 03/runs/logs/task12_final_dryrun.log

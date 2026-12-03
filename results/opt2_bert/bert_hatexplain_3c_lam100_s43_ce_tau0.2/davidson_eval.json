@@ -1,0 +1,150 @@
+{
+  "run_id": "bert_hatexplain_3c_lam100_s43_ce_tau0.2",
+  "trained_on": "hatexplain",
+  "note": "not directly equivalent",
+  "data": {
+    "source_sha256": "fcb8bc7c68120ae4af04a5b9acd58585513ede11e1548ebf36a5c2040b6f6281",
+    "divisions_sha256": "8b41adab3198c948d3f43655dcd4e317f61d4c57a438c8701ba51838d4ccb6d0",
+    "cache_sha256": "a9b6fa2d6f2c0f4016ae3df2a6244c11c68e656dbf76f4db612b9194d564d92d",
+    "token_mode": "bert",
+    "dataset": "davidson"
+  },
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.6.1",
+    "pandas": "2.2.3",
+    "cuda": "13.0",
+    "device": "cuda",
+    "hardware": "NVIDIA A100-SXM4-80GB",
+    "torch_threads": 6,
+    "code": {
+      "git_commit": "878d4cc1a5eccb4961cf528e4e00cf81b13f6857",
+      "dirty": false,
+      "source": "BUNDLE_INFO.json"
+    },
+    "bert_revision": "86b5e0934494bd15c9632b12f734a8a67f723594"
+  },
+  "n_test": 2475,
+  "three_class": {
+    "classes": [
+      "hatespeech",
+      "normal",
+      "offensive"
+    ],
+    "performance": {
+      "acc": 0.6327272727272727,
+      "macro_f1": 0.5010093013171831,
+      "precision_macro": 0.5869964046493301,
+      "recall_macro": 0.5736848030172103,
+      "auroc": 0.7966402809236874,
+      "confusion": [
+        [
+          28,
+          28,
+          82
+        ],
+        [
+          5,
+          381,
+          30
+        ],
+        [
+          21,
+          743,
+          1157
+        ]
+      ]
+    },
+    "ci": {
+      "acc": [
+        0.6141414141414141,
+        0.6505050505050505
+      ],
+      "macro_f1": [
+        0.4703795400724657,
+        0.5307397606404314
+      ],
+      "auroc": [
+        0.7766100492045491,
+        0.8179408864908002
+      ],
+      "n_boot": 1000,
+      "seed": 0
+    },
+    "per_class": {
+      "hatespeech": {
+        "precision": 0.5185185185185185,
+        "recall": 0.2028985507246377,
+        "f1": 0.2916666666666667,
+        "support": 138
+      },
+      "normal": {
+        "precision": 0.3307291666666667,
+        "recall": 0.9158653846153846,
+        "f1": 0.48596938775510207,
+        "support": 416
+      },
+      "offensive": {
+        "precision": 0.9117415287628053,
+        "recall": 0.6022904737116085,
+        "f1": 0.7253918495297805,
+        "support": 1921
+      }
+    }
+  },
+  "binary": {
+    "classes": [
+      "non-toxic",
+      "toxic"
+    ],
+    "p_toxic": "p_hatespeech + p_offensive",
+    "performance": {
+      "acc": 0.677979797979798,
+      "macro_f1": 0.6263514057461086,
+      "precision_macro": 0.6525267069022622,
+      "recall_macro": 0.770973236634662,
+      "auroc": 0.8642737559308102,
+      "confusion": [
+        [
+          379,
+          37
+        ],
+        [
+          760,
+          1299
+        ]
+      ]
+    },
+    "ci": {
+      "acc": [
+        0.6597878787878788,
+        0.6961616161616162
+      ],
+      "macro_f1": [
+        0.6057664890332847,
+        0.6457962280389242
+      ],
+      "auroc": [
+        0.8437184853565519,
+        0.8831977466489753
+      ],
+      "n_boot": 1000,
+      "seed": 0
+    }
+  },
+  "faithfulness": {
+    "comprehensiveness": 0.4185280905930282,
+    "sufficiency": 0.12839370834224695,
+    "n_posts": 2059,
+    "n_empty_contrast": 9,
+    "n_nan_guarded": 0,
+    "without_empty": {
+      "comprehensiveness": 0.41777312014256307,
+      "sufficiency": 0.12875095014230953
+    }
+  }
+}

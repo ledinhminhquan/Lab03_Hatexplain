@@ -1,0 +1,69 @@
+=== 2026-11-22 03:41:32 final dry run r1
+runs directory: D:\ML KHMT2\Lab 03\runs
+data directory: D:\ML KHMT2\Lab 03\data
+done  birnn_attn_3c_lam0_s42  (+ explain done, crosseval done)
+done  birnn_attn_3c_lam0_s43  (+ explain done, crosseval done)
+done  birnn_attn_3c_lam0_s44  (+ explain done, crosseval done)
+done  birnn_attn_2c_lam0_s42  (+ bias done, crosseval done)
+done  birnn_attn_2c_lam0_s43  (+ bias done, crosseval done)
+done  birnn_attn_2c_lam0_s44  (+ bias done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s42  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s43  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s44  (+ explain done, crosseval done)
+done  birnn_hatexplain_2c_lam100_s42  (+ bias done, crosseval done)
+done  birnn_hatexplain_2c_lam100_s43  (+ bias done, crosseval done)
+done  birnn_hatexplain_2c_lam100_s44  (+ bias done, crosseval done)
+12 runs, 0 to train, 0 in conflict, 0 post-processing steps to do
+=== 2026-11-22 03:41:32 final dry run ablation_birnn
+runs directory: D:\ML KHMT2\Lab 03\runs
+data directory: D:\ML KHMT2\Lab 03\data
+done  birnn_hatexplain_3c_lam0_s42  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam0_s43  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam0_s44  (+ explain done, crosseval done)
+done  birnn_hatexplain_2c_lam0_s42  (+ bias done, crosseval done)
+done  birnn_hatexplain_2c_lam0_s43  (+ bias done, crosseval done)
+done  birnn_hatexplain_2c_lam0_s44  (+ bias done, crosseval done)
+6 runs, 0 to train, 0 in conflict, 0 post-processing steps to do
+=== 2026-11-22 03:41:33 final dry run opt2_birnn
+runs directory: D:\ML KHMT2\Lab 03\runs
+data directory: D:\ML KHMT2\Lab 03\data
+done  birnn_hatexplain_3c_lam100_s42_ce_tau0.2  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s43_ce_tau0.2  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s44_ce_tau0.2  (+ explain done, crosseval done)
+done  birnn_hatexplain_2c_lam100_s42_ce_tau0.2  (+ bias done, crosseval done)
+done  birnn_hatexplain_2c_lam100_s43_ce_tau0.2  (+ bias done, crosseval done)
+done  birnn_hatexplain_2c_lam100_s44_ce_tau0.2  (+ bias done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s42_ce  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s43_ce  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s44_ce  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s42_tau0.2  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s43_tau0.2  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam100_s44_tau0.2  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam1_s42  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam1_s42_ce_tau0.2  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam10_s42  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam10_s42_ce_tau0.2  (+ explain done, crosseval done)
+16 runs, 0 to train, 0 in conflict, 0 post-processing steps to do
+=== 2026-11-22 03:41:33 final dry run davidson_birnn
+runs directory: D:\ML KHMT2\Lab 03\runs
+data directory: D:\ML KHMT2\Lab 03\data
+done  birnn_attn_3c_lam0_s42_davidson  (+ crosseval done)
+done  birnn_attn_3c_lam0_s43_davidson  (+ crosseval done)
+done  birnn_attn_3c_lam0_s44_davidson  (+ crosseval done)
+3 runs, 0 to train, 0 in conflict, 0 post-processing steps to do
+=== 2026-11-22 03:41:34 final dry run opt2_birnn_best
+runs directory: D:\ML KHMT2\Lab 03\runs
+data directory: D:\ML KHMT2\Lab 03\data
+done  birnn_hatexplain_3c_lam10_s42  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam10_s43  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam10_s44  (+ explain done, crosseval done)
+done  birnn_hatexplain_2c_lam10_s42  (+ bias done, crosseval done)
+done  birnn_hatexplain_2c_lam10_s43  (+ bias done, crosseval done)
+done  birnn_hatexplain_2c_lam10_s44  (+ bias done, crosseval done)
+done  birnn_hatexplain_3c_lam1_s42_ce_tau0.2  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam1_s43_ce_tau0.2  (+ explain done, crosseval done)
+done  birnn_hatexplain_3c_lam1_s44_ce_tau0.2  (+ explain done, crosseval done)
+done  birnn_hatexplain_2c_lam1_s42_ce_tau0.2  (+ bias done, crosseval done)
+done  birnn_hatexplain_2c_lam1_s43_ce_tau0.2  (+ bias done, crosseval done)
+done  birnn_hatexplain_2c_lam1_s44_ce_tau0.2  (+ bias done, crosseval done)
+12 runs, 0 to train, 0 in conflict, 0 post-processing steps to do

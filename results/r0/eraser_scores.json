@@ -1,0 +1,110 @@
+{
+  "classification_scores": {
+    "accuracy": 0.6471103327495622,
+    "aopc_thresholds": null,
+    "comprehensiveness": 0.3992931572748175,
+    "comprehensiveness_aopc": null,
+    "comprehensiveness_aopc_points": null,
+    "comprehensiveness_entropy": -0.04921381582882842,
+    "comprehensiveness_kl": 0.9866035408031613,
+    "prf": {
+      "accuracy": 0.6471103327495622,
+      "hatespeech": {
+        "f1-score": 0.7825311942959001,
+        "precision": 0.8314393939393939,
+        "recall": 0.7390572390572391,
+        "support": 594.0
+      },
+      "macro avg": {
+        "f1-score": 0.4687439393321746,
+        "precision": 0.5186923583662714,
+        "recall": 0.4288341648438972,
+        "support": 1142.0
+      },
+      "normal": {
+        "f1-score": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0.0
+      },
+      "offensive": {
+        "f1-score": 0.6237006237006237,
+        "precision": 0.7246376811594203,
+        "recall": 0.5474452554744526,
+        "support": 548.0
+      },
+      "weighted avg": {
+        "f1-score": 0.7063147733797781,
+        "precision": 0.7801895352673925,
+        "recall": 0.6471103327495622,
+        "support": 1142.0
+      }
+    },
+    "sufficiency": 0.038816600977544184,
+    "sufficiency_aopc": null,
+    "sufficiency_aopc_points": null,
+    "sufficiency_entropy": 0.0014777927085949996,
+    "sufficiency_kl": 0.08738684537401112
+  },
+  "iou_scores": [
+    {
+      "macro": {
+        "f1": 0.13780936497543236,
+        "p": 0.08879159369527145,
+        "r": 0.3076474022183304
+      },
+      "micro": {
+        "f1": 0.13686057497638007,
+        "p": 0.08879159369527145,
+        "r": 0.29841082989994117
+      },
+      "threshold": 0.5
+    }
+  ],
+  "rationale_prf": {
+    "instance_macro": {
+      "f1": 0.01807334035880446,
+      "p": 0.012609457092819616,
+      "r": 0.03790134267367192
+    },
+    "instance_micro": {
+      "f1": 0.019435821298420836,
+      "p": 0.012609457092819614,
+      "r": 0.04237786933490288
+    }
+  },
+  "token_prf": {
+    "instance_macro": {
+      "f1": 0.4660458191469391,
+      "p": 0.6189141856392295,
+      "r": 0.4925198270677107
+    },
+    "instance_micro": {
+      "f1": 0.37987745888423086,
+      "p": 0.6189141856392294,
+      "r": 0.27403846153846156
+    }
+  },
+  "token_soft_metrics": {
+    "auprc": 0.713522155400157,
+    "average_precision": 0.7358766340086569,
+    "roc_auc_score": 0.6954916308960395
+  },
+  "summary": {
+    "iou_f1": 0.13780936497543236,
+    "token_f1": 0.4660458191469391,
+    "auprc": 0.713522155400157,
+    "comprehensiveness": 0.3992931572748175,
+    "sufficiency": 0.038816600977544184
+  },
+  "explanation_stats": {
+    "n_posts": 1142,
+    "n_empty_contrast": 2,
+    "empty_post_ids": [
+      "1177671086139478016_twitter",
+      "24230127_gab"
+    ],
+    "n_nan_guarded": 0,
+    "nan_guarded_post_ids": []
+  }
+}
