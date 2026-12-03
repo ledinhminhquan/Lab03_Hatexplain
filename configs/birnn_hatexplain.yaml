@@ -1,0 +1,14 @@
+# BiRNN-HateXplain: BiRNN-Attn trained with attention supervision (the original's "birnnscrat").
+# Values from third_party/HateXplain/best_model_json/bestModel_birnnscrat.json.
+variant: birnn_hatexplain
+model: birnn_attn
+seq_model: lstm
+hidden_size: 64
+drop_embed: 0.5
+drop_fc: 0.2
+drop_hidden: 0.1
+learning_rate: 0.001
+batch_size: 32
+train_embed: true
+train_att: true
+att_lambda: 100

@@ -1,0 +1,9 @@
+# BERT fine-tuned without attention supervision.
+# Values from third_party/HateXplain/best_model_json/bestModel_bert_base_uncased_Attn_train_FALSE.json;
+# its auto_weights is False, hence no class weights.
+variant: bert
+model: bert
+learning_rate: 5.0e-5
+batch_size: 16
+dropout_bert: 0.1
+class_weights: "none"

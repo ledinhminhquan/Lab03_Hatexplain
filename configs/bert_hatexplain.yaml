@@ -1,0 +1,12 @@
+# BERT-HateXplain: BERT with the [CLS] attention of 6 heads in the last layer supervised.
+# Values from third_party/HateXplain/best_model_json/bestModel_bert_base_uncased_Attn_train_TRUE.json,
+# except att_lambda: 100 is the paper's value (main run); that JSON and the repository notebooks
+# use 0.001 (override att_lambda to run it).
+variant: bert_hatexplain
+model: bert
+learning_rate: 2.0e-5
+batch_size: 16
+train_att: true
+att_lambda: 100
+num_supervised_heads: 6
+supervised_layer_pos: 11

@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hxrepro"
+version = "0.1.0"
+description = "Reproduction of HateXplain (Mathew et al., AAAI 2021)"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.40,<6",
+    "scikit-learn>=1.3",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.11",  # ttest_ind(...).confidence_interval (report's Welch intervals)
+    "pyyaml",
+    "tqdm",
+    "more-itertools",
+    "ekphrasis==0.5.4",
+]
+
+[project.optional-dependencies]
+lime = ["lime==0.2.0.1"]
+dev = ["pytest"]
+figures = ["matplotlib>=3.8"]  # scripts/make_figures.py (the report's figures); requirements.txt pins it
+
+[project.scripts]
+hx = "hxrepro.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The oracles are imported as `_original` (tests/ has no __init__.py): explicit, so that every launcher
+# (python -m pytest or a console-script pytest) finds them.
+pythonpath = ["tests"]
+markers = [
+    "data(*needs): needs the HateXplain files and the caches/GloVe it names; skipped while any is missing",
+    "slow: can take minutes (real data aligned anew, GloVe read, BERT models loaded); only with HX_RUN_SLOW=1",
+    "ekphrasis: needs ekphrasis's word statistics (~/.ekphrasis/stats, which hx data downloads); skipped while missing",
+    "git: needs the git program and a git checkout of this repository; skipped while either is missing",
+]
+filterwarnings = [
+    "ignore:datetime.datetime.utcfromtimestamp:DeprecationWarning:pytz",
+    # ekphrasis 0.5.4 compiles regexes that newer Python flags (harmless, third-party)
+    "ignore:Possible nested set:FutureWarning:ekphrasis",
+    # sentencepiece's SWIG types on Python 3.13, imported with transformers.optimization when peft is
+    # installed (harmless, third-party)
+    "ignore:builtin type swig:DeprecationWarning",
+]

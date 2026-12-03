@@ -1,0 +1,24 @@
+# The direct dependencies of hxrepro, pinned at the versions the team machine runs (Python 3.13.5, Windows 11;
+# each checked with `pip show` on 2026-11-22). From the repository root:
+#     python -m pip install -r requirements.txt
+# The last line installs hxrepro itself, editable. These pins install on Python 3.11-3.13 (the team used 3.13.5):
+# numpy 2.3 and scipy 1.16 need Python >= 3.11. On Python 3.10, install the ranges of pyproject.toml instead:
+# python -m pip install -e ".[dev,figures]".
+# torch 2.9.0 from PyPI is the CPU build on Windows; Linux gets a CUDA build from PyPI (for the CPU build, first
+# python -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu).
+# The whole pip freeze of the team machine's environment, for reference only: docs/requirements-freeze.txt.
+torch==2.9.0
+transformers==5.16.1
+tokenizers==0.23.1  # transformers' tokenizer backend: it cut the WordPiece ids of the BERT caches
+scikit-learn==1.5.2
+numpy==2.3.3
+pandas==2.3.2
+scipy==1.16.2
+ekphrasis==0.5.4
+PyYAML==6.0.2
+tqdm==4.67.1
+more-itertools==10.3.0
+matplotlib==3.10.6  # scripts/make_figures.py (the report's figures)
+fonttools==4.60.0  # matplotlib's font subsetter: it subsets the STIX font that each figure embeds
+pytest==9.0.2
+-e .

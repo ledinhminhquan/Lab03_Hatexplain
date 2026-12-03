@@ -1,0 +1,24 @@
+/data/
+/runs/
+.venv/
+dist/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+*.pt
+*.bin
+*.safetensors
+*.zip
+*.part
+.ipynb_checkpoints/
+*.log
+# what a compile of report/main.tex leaves in report/ (report/README.md); the PDF kept is HateXplain_Lab03_report.pdf
+report/main.pdf
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.xdv
+# Version the archived experiment logs kept in the source snapshot.
+!/results/logs/*.log

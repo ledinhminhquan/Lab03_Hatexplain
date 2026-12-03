@@ -1,0 +1,12 @@
+# BiRNN-Attn: bidirectional LSTM with additive attention, no attention supervision.
+# Values from third_party/HateXplain/best_model_json/bestModel_birnnatt.json.
+variant: birnn_attn
+model: birnn_attn
+seq_model: lstm
+hidden_size: 128
+drop_embed: 0.2
+drop_fc: 0.2
+drop_hidden: 0.2
+learning_rate: 0.001
+batch_size: 32
+train_embed: false

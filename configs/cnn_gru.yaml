@@ -1,0 +1,11 @@
+# CNN-GRU (hidden_size plays no part in this model).
+# Values from third_party/HateXplain/best_model_json/bestModel_cnn_gru.json.
+variant: cnn_gru
+model: cnn_gru
+seq_model: gru
+drop_embed: 0.2
+drop_fc: 0.1
+drop_hidden: 0.1
+learning_rate: 0.001
+batch_size: 32
+train_embed: false
