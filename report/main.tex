@@ -1,0 +1,168 @@
+% The IEEE conference report of Lab 03 (HateXplain). Compile from this folder with Tectonic: `tectonic --keep-logs
+% main.tex` downloads Tectonic's bundle on its first run; after that, `tectonic --only-cached --keep-logs main.tex`
+% compiles offline (report/README.md gives the commands, and how the generated tables and figures are rebuilt).
+
+% IEEEtran selects Times (ptm) by name while it loads, before fontspec exists: TU/ptm is TeX Gyre Termes, the Times
+% clone of the text, so that no font shape of the class is undefined (and no substitute is loaded).
+\DeclareFontFamily{TU}{ptm}{}
+\DeclareFontShape{TU}{ptm}{m}{n}{<->"[texgyretermes-regular.otf]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ptm}{bx}{n}{<->"[texgyretermes-bold.otf]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ptm}{m}{it}{<->"[texgyretermes-italic.otf]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{ptm}{bx}{it}{<->"[texgyretermes-bolditalic.otf]:mapping=tex-text"}{}
+\documentclass[conference]{IEEEtran}
+
+% Fonts, all in Tectonic's cache: TeX Gyre Termes (a Times clone, IEEE's text face) for the text and the sans family,
+% TeX Gyre Cursor (a Courier clone) for code, and TeX Gyre Termes Math; the figures embed STIX
+% (scripts/make_figures.py).
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic]
+\setsansfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,
+  BoldItalicFont=*-bolditalic]
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+% Up to two full-width floats at the top of a page, so that the tables and figures of a section stay near it.
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\floatpagefraction}{0.8}
+\usepackage{xcolor}
+\usepackage{url}
+\urlstyle{same}
+\usepackage[colorlinks=false,pdfborder={0 0 0.5},
+  linkbordercolor={1 0 0},citebordercolor={0 1 0},urlbordercolor={0 1 1}]{hyperref}
+% Where a path, a URL or a DOI may break. A long file path of the running text (\filepath, in the code face) also
+% breaks after a digit or a hyphen (no hyphen is added there): the dated design files of Section VI-A need the hyphen,
+% since without it they break inside a number of their date. The references print their URLs with \refurl and their
+% DOIs with \doiurl (ieeelite.bst links each, a DOI to https://doi.org/, with \href around them):
+% - a URL breaks after a slash, a dot, an underscore or a digit (so that a commit or revision hash can), never after a
+%   hyphen (a hyphen that ends a line reads as a word break, and a copied URL loses it), and never inside its
+%   https://, whose colon and slashes are ordinary characters there;
+% - a DOI breaks only after a slash, never inside one of its numbers;
+% - a line that ends at such a break, or just before the URL or the DOI (\refsep), ends ragged: the break point carries
+%   glue that stretches at the end of a line and cancels out inside one, so the justified list shows no wide gaps.
+\makeatletter
+\def\hx@digitbreaks{\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9\do\-}
+\DeclareUrlCommand\filepath{\urlstyle{tt}%
+  \expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\hx@digitbreaks}}
+\def\hx@raggedbreak{\hskip\z@\@plus4em\penalty\UrlBreakPenalty\hskip\z@\@plus-4em\relax}
+\def\hx@breakafter#1{\mathchar#1\hx@raggedbreak}
+\DeclareUrlCommand\refurl{\def\UrlBreaks{}\def\UrlBigBreaks{}%
+  \expandafter\def\expandafter\UrlSpecials\expandafter{\UrlSpecials\do\:{\hx@scheme}%
+    \do\/{\hx@breakafter{"002F}}\do\.{\hx@breakafter{"002E}}%
+    \do\_{\hx@breakafter{"005F}}\do\0{\hx@breakafter{"0030}}\do\1{\hx@breakafter{"0031}}%
+    \do\2{\hx@breakafter{"0032}}\do\3{\hx@breakafter{"0033}}\do\4{\hx@breakafter{"0034}}%
+    \do\5{\hx@breakafter{"0035}}\do\6{\hx@breakafter{"0036}}\do\7{\hx@breakafter{"0037}}%
+    \do\8{\hx@breakafter{"0038}}\do\9{\hx@breakafter{"0039}}}}
+\DeclareUrlCommand\doiurl{\def\UrlBreaks{}\def\UrlBigBreaks{}%
+  \expandafter\def\expandafter\UrlSpecials\expandafter{\UrlSpecials\do\/{\hx@breakafter{"002F}}}}
+\def\hx@scheme{\mathchar"003A\futurelet\hx@next\hx@slashes}
+\def\hx@slashes{\ifx\hx@next/\expandafter\hx@slash\fi}
+\def\hx@slash/{\mathchar"002F\futurelet\hx@next\hx@slashes}
+% The space before a URL or a DOI: a word space, or a ragged line end.
+\newcommand{\refsep}{\hskip\z@\@plus4em\penalty\z@\hskip\fontdimen2\font\@plus-4em\relax}
+\makeatother
+\hypersetup{pdftitle={HateXplain Revisited: Reproduction, Cross-Dataset Evaluation, and a Controlled Repair of Its
+  Attention Supervision},
+  pdfauthor={Dương Anh Kiệt, Nguyễn Quang Vinh, Lê Đình Minh Quân, Trần Vinh Quang, Tạ Văn Đức}}
+
+% Cells of the generated tables: a mean and its standard deviation over seeds (\msd), a difference and its interval
+% (\dci), a value and its interval (\mci), inline by default; \stackedcells, inside a float, puts the second part under
+% the first. The spreads and intervals carry the evidence: the second part is set in 6 pt (\cellnotesize), the
+% smallest text of a table, as are the superscripts of 7-pt text (the tables' marks). \welch marks a Welch interval
+% over seeds.
+\DeclareMathSizes{7}{7}{6}{5}
+\newcommand{\cellnotesize}{\fontsize{6}{7}\selectfont}
+\newcommand{\msd}[2]{#1{\cellnotesize\,±#2}}
+\newcommand{\dci}[2]{#1 #2}
+\newcommand{\mci}[3]{#1 [#2, #3]}
+\newcommand{\cellstack}[2]{\begin{tabular}[t]{@{}c@{}}#1\\[-0.45ex]{\cellnotesize #2}\end{tabular}}
+\newcommand{\stackedcells}{%
+  \renewcommand{\msd}[2]{\cellstack{##1}{±##2}}%
+  \renewcommand{\dci}[2]{\cellstack{##1}{##2}}%
+  \renewcommand{\mci}[3]{\cellstack{##1}{[##2, ##3]}}}
+\newcommand{\welch}{\textsuperscript{†}}
+% Names from the code (the arms of Option 2, run ids, files, modules, commands), in the code face and in their own
+% letter case, in a small-capitals context too (\ulcshape); a text font command, as \texttt is, so that it also works
+% in a formula. A long command wraps in the two columns of the PDF, so the README files give each command on one line
+% for copying.
+\DeclareTextFontCommand{\code}{\ttfamily\ulcshape}
+% An equation by its number, as IEEE writes it: (1).
+\newcommand{\eqr}[1]{(\ref{#1})}
+% Table captions: IEEEtran sets the text after the "TABLE N" label in small capitals. The captions of this report
+% explain their tables at length, so that text is set in normal type; the label, the centring and the spacing stay
+% IEEEtran's (its table branch of \@makecaption, conference mode, with \scshape left out). Figure captions are
+% IEEEtran's own.
+\makeatletter
+\let\hx@makecaption\@makecaption
+\long\def\@makecaption#1#2{%
+  \ifx\@captype\@IEEEtablestring
+    \footnotesize\bgroup\par\centering\@IEEEtabletopskipstrut{\normalfont\footnotesize #1}\\%
+    {\normalfont\footnotesize #2}\par\addvspace{0.5\baselineskip}\egroup
+    \@IEEEtablecaptionsepspace
+  \else
+    \hx@makecaption{#1}{#2}%
+  \fi}
+\makeatother
+
+% The numbers of the prose, written by scripts/report_tables.py from results/.
+\input{generated/numbers.tex}
+
+\begin{document}
+
+\title{HateXplain Revisited: Reproduction, Cross-Dataset Evaluation, and a Controlled Repair of Its Attention
+Supervision}
+
+\author{\IEEEauthorblockN{Dương Anh Kiệt (24127432), Nguyễn Quang Vinh (24127591),
+Lê Đình Minh Quân (23127460),\\
+Trần Vinh Quang (24127523), Tạ Văn Đức (23127528)}
+\IEEEauthorblockA{Faculty of Information Technology, University of Science, VNU-HCM, Ho Chi Minh City, Vietnam}}
+
+\maketitle
+
+\input{sections/abstract.tex}
+\input{sections/introduction.tex}
+\input{sections/related.tex}
+\input{sections/paper.tex}
+\input{sections/method.tex}
+\input{sections/implementation.tex}
+\input{sections/setup.tex}
+\input{sections/results.tex}
+\input{sections/conclusion.tex}
+\input{sections/statement.tex}
+% Every float of the main text before the appendices.
+\FloatBarrier
+
+\appendices
+% Each appendix numbers its tables and figures in a series of its own (Table A1, Table B1, Fig. B1, ...), in the order
+% of their first citation, as the main text numbers its own.
+\counterwithin*{table}{section}
+\counterwithin*{figure}{section}
+\renewcommand{\thetable}{\thesection\arabic{table}}
+\renewcommand{\thefigure}{\thesection\arabic{figure}}
+\renewcommand{\theHtable}{\theHsection.\arabic{table}}
+\renewcommand{\theHfigure}{\theHsection.\arabic{figure}}
+\input{sections/appendix.tex}
+% Every float of the appendices before the references, which start on a page of their own: the barrier ships the
+% stuck floats with a column room cut to the last float page's, and only a new page resets it (without it the first
+% column of the references is cut short and stretched).
+\FloatBarrier
+\clearpage
+
+% The two columns of the last page are balanced by IEEEtran's trigger: reference 41 opens the second column of that
+% page. Set it again whenever the references, or the pages before them, change.
+\IEEEtriggeratref{41}
+\bibliographystyle{ieeelite}
+\bibliography{references}
+
+\end{document}

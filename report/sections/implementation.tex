@@ -1,0 +1,209 @@
+\section{Implementation and Code Understanding}
+\label{sec:implementation}
+
+The original scripts use older versions of PyTorch and Transformers, compute class weights from test labels and
+evaluate the test set during training. The \code{hxrepro} package implements the pipeline in
+some thirty modules built on PyTorch~\cite{paszke2019pytorch}, Transformers~\cite{wolf2020transformers},
+scikit-learn~\cite{pedregosa2011scikit} and ekphrasis~\cite{baziotis2017datastories}. The authors' code files that
+\code{hxrepro} uses are vendored unmodified (\code{third\_party/HateXplain}, a subset of their
+repository~\cite{hatexplaincode} at commit 01d7422, MIT licence), and the original ERASER
+scorer~\cite{deyoung2020eraser} (Apache-2.0, vendored with that repository) runs unmodified, through a launcher that
+pins the labels of one scikit-learn call (needed only when a model never predicts normal) and forces UTF-8. The places
+where \code{hxrepro} follows the original code are tested against verbatim copies of the original functions, and on
+the same CPU machine a training run repeated with the same seed gives the same results bit for bit (checked by
+retraining one R1 run).
+
+\subsection{Execution Flow and Modules}
+\label{sec:flow}
+
+A command-line tool \code{hx} drives the pipeline, and a run matrix (\code{scripts/run\_matrix.py}) chains its steps
+for every planned run:
+\begin{enumerate}\raggedright
+\item \code{hx data} downloads the two pinned HateXplain files, preprocesses every post with ekphrasis and aligns the
+  annotators' rationales to the word tokens and to BERT's WordPiece tokens, writing one cache per token mode
+  (\code{data.preprocess}, \code{data.align}); \code{hx data --glove} builds the GloVe subset and
+  \code{hx data --davidson} the Davidson caches.
+\item \code{hx train} reads a YAML configuration, builds the vocabulary, the ground-truth attention of
+  \eqr{eq:gt} and the batches (\code{data.vocab}, \code{data.gt\_attention}, \code{data.batching}), trains the
+  model (\code{models}, \code{losses}, \code{train}) and scores the kept epoch on the test set once.
+\item \code{hx explain} (three-class runs) rebuilds the model, computes the [Attn] scores, the top-5 rationale and the
+  contrast inputs of \eqr{eq:faithfulness}, and scores them with ERASER's \code{metrics.py}
+  (\code{evaluate.explain}, \code{evaluate.eraser}).
+\item \code{hx bias} (two-class runs) computes the community AUCs and GMB (\code{evaluate.bias}).
+\item \code{hx r0} scores the released BERT-HateXplain checkpoint on the same evaluation and explanation path
+  (\code{r0\_checkpoint}).
+\item \code{hx crosseval} scores the run on the Davidson test split (\code{evaluate.crossdata}).
+\item \code{hx table} collects all runs into the result tables, with seed means, bootstrap intervals and the
+  paired comparisons of Option~2 (\code{report}, \code{analysis\_tables}, \code{evaluate.paired}).
+\item \code{scripts/error\_analysis.py}, \code{make\_figures.py}, \code{make\_examples.py} and
+  \code{report\_tables.py} turn the tables into this report (Section~\ref{sec:howto}).
+\end{enumerate}
+On a GPU, the BERT models run with the same commands in a Colab notebook, \filepath{notebooks/colab_gpu.ipynb}, which
+saves every finished run to cloud storage, so that an interrupted session resumes where it stopped.
+Table~\ref{tab:codemap} maps the equations of Sections~\ref{sec:paper} and~\ref{sec:method} to the functions and
+classes that compute them.
+
+\begin{table}[t]
+\caption{Implementation of the study's equations and procedures in \code{hxrepro}.}
+\label{tab:codemap}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}@{}}
+\toprule
+Equation or procedure & Function or class \\
+\midrule
+Ground truth (\ref{eq:gt}) & \code{data.gt\_attention.gt\_attention} \\
+BiRNN attention (\ref{eq:attention}) & \code{models.birnn\_attn.AttentionLBSA} \\
+BERT attention (\ref{eq:bert}) & \code{models.bert.SupervisedAttentionBert} \\
+Losses (\ref{eq:objective}), (\ref{eq:b1}), (\ref{eq:ce}) & \code{losses.attention\_loss}, \code{losses.total\_loss} \\
+GMB (\ref{eq:gmb}) & \code{evaluate.bias.gmb} \\
+Faithfulness (\ref{eq:faithfulness}) & \code{evaluate.explain.contrast\_inputs}; ERASER's \code{metrics.py}; on
+  Davidson, \code{evaluate.crossdata.eraser\_faithfulness} \\
+Paired intervals (Section~\ref{sec:metrics}) & \code{evaluate.paired.paired\_bootstrap} \\
+Welch intervals (Section~\ref{sec:metrics}) & \code{report.welch\_interval} (main tables, direction checks); for
+  the sensitivity analysis and the decomposition of Section~\ref{sec:ablation}, and the seed-paired intervals,
+  \code{scripts/report\_tables.py} \\
+$\lambda^*$ (Section~\ref{sec:option2-design}) & \code{selection.select\_lambda} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data and Input/Output Formats}
+\label{sec:data-io}
+
+The input is the authors' \code{dataset.json}, one record per post with its id, its word tokens, the class and target
+communities given by each annotator, and the rationale masks of its toxic annotations (two or three, not tied to
+annotators), plus the official split file of post ids. A post's class is the majority of the three annotations; for
+the two-class models toxic means a three-class majority of hate or offensive. Every post is preprocessed with the
+original's ekphrasis configuration (version 0.5.4 here, 0.5.1 in the original; 0.5.4 ignores \code{fix\_html}):
+ekphrasis lower-cases and tokenises it, replaces URLs, user names, e-mail addresses, numbers, dates, times, money
+amounts, percentages and phone numbers by tags such as \code{<url>} and \code{<user>}, splits hashtags and
+contractions and maps emoticons to tags, and the original then drops most of the annotation tags and, for the word
+models, punctuation. The caches store, per post and token mode, the tokens (ekphrasis words, or WordPiece ids), the
+aligned rationale masks, the label and the split, with a SHA-256 hash that every run of the second phase records
+(R1's runs record it in their Davidson evaluation, R0 not at all). A run writes these files; none of the archived ones
+contains the text of a post, so the archived copies of all runs could be committed with the code:
+\begin{itemize}\raggedright
+\item \code{model.pt}, the kept weights (not archived);
+\item \code{result.json}: configuration, environment, loss per epoch, the kept epoch, test scores with bootstrap
+  intervals;
+\item \code{test\_predictions.jsonl}: post id, label, class probabilities;
+\item \code{explanations\_top5.jsonl}, the ERASER input (soft scores, top-5 positions and the probabilities on the
+  contrast inputs), and \code{attention\_normal.jsonl}, the [Attn] scores of the normal test posts;
+\item the scores, \code{eraser\_scores.json}, \code{bias\_scores.json} and \code{davidson\_eval.json}, and
+  \code{test\_predictions\_davidson.jsonl}, the per-tweet probabilities and faithfulness drops on Davidson.
+\end{itemize}
+
+\subsection{Models and Key Parameters}
+\label{sec:models}
+
+Table~\ref{tab:hyperparams} lists the configuration of the four models, taken from the authors' best-model files
+with the three exceptions given in its caption. BiRNN-Attn and BiRNN-HateXplain are both a bidirectional LSTM over
+(row-shifted, Table~\ref{tab:quirks}) GloVe embeddings with the additive attention of \eqr{eq:attention} and two
+fully connected layers; BERT and BERT-HateXplain fine-tune \code{bert-base-uncased}~\cite{devlin2019bert}, loaded at
+the Hugging Face revision that the code pins (86b5e09~\cite{bertbaseuncased}), and the supervised version trains the
+\code{[CLS]} attention row of six heads of the last layer. The hidden size sets the capacity of the encoder, the
+dropout rates its regularisation, $\lambda$ the weight of the attention loss against the classification loss, and the
+number of supervised heads how much of BERT's last layer is constrained.
+
+\begin{table}[t]
+\caption{Configuration of the four models (HX: HateXplain): the authors' best-model files, except $\lambda = 100$ for
+BERT-HX (the paper's value; its file records 0.001), five epochs (set by the authors' training script; the files
+record 20) and class weights from the training labels (the original takes them from the test labels). The ablation,
+the $\lambda$ grid and Option~2 change $\lambda$, $\tau$ or the loss (Section~\ref{sec:option2-design}). The
+dropout after the embeddings zeroes a post's whole embedding matrix (Table~\ref{tab:quirks}); *: no effect on a
+one-layer LSTM; --: does not apply to the model.}
+\label{tab:hyperparams}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_hyperparams.tex}
+\end{table}
+
+\subsection{Training and Inference}
+\label{sec:training}
+
+Each run trains for five epochs with AdamW~\cite{loshchilov2019decoupled} ($\epsilon = 10^{-8}$) without weight decay,
+which makes it Adam~\cite{kingma2015adam}, the gradient norm clipped at 1.0 and, for BERT, a linear schedule whose first
+10\% of steps warm up, as in the original, on batches of the configured size; posts are padded or cut to 128 positions.
+The loss is the class-weighted cross-entropy plus $\lambda$ times the attention loss. After each epoch the model is
+scored on the validation set, and the epoch with the highest validation macro-F1 is kept (the earliest one on ties). The
+kept model is then evaluated once on the test set. At inference the class probabilities are the softmax of the logits
+and the predicted class is their arg-max; the explanation of a post is its attention vector ([Attn]), for BERT the mean
+over the twelve heads of the \code{[CLS]} row of the last layer. Bootstrap intervals over the test posts accompany the
+accuracy, macro-F1, AUROC and GMB of every run; the explanation scores rely on the spread over seeds, and on the paired
+bootstrap when the ablation and Option~2 compare two models.
+
+\subsection{Faithful Mode and Paper Mode}
+\label{sec:modes}
+
+The configuration field \code{mode} selects between two readings of the method. \emph{Faithful} (the default, and
+the mode of every experiment in this report) reproduces the original code, quirks included, except for the two
+leakage fixes and the seeding of Table~\ref{tab:quirks}. \emph{Paper} follows the paper's text where it is explicit
+(the mean over the real rationales, a true cross-entropy, the mean over the supervised heads of the arXiv appendix)
+and our reading where it is silent (\code{[CLS]} and \code{[SEP]} given no target, the post cut before the
+softmax, correctly indexed embeddings, empty contrast inputs scored without the NaN guard). The temperature $\tau$ is
+a separate setting of both modes (default 1). Because paper mode changes several things at once, it judges no single
+change. Option~2 instead adds two independent switches inside faithful mode, one per defect, so that each can be
+tested alone (Section~\ref{sec:option2-method}).
+
+\subsection{Verified Quirks of the Original Code}
+\label{sec:quirks}
+
+Reading the original code line by line and testing our port against it revealed the behaviours of
+Table~\ref{tab:quirks}. Faithful mode keeps all of them except the three changed at the bottom of the table: the two
+that touch the test set (the class weights and the per-epoch test scoring) and the seeding. The two that concern
+attention supervision, B1 and B2, are the subject of Option~2. Two tokenization details also affect the targets. The recurrent models construct target attention before
+truncation to 128 positions. BERT truncates the input to 127 WordPiece ids including \code{[CLS]} and \code{[SEP]}
+before constructing its targets, which can assign weight to both special tokens. The community selection procedure
+is implemented in \filepath{src/hxrepro/data/dataset.py}.
+
+\begin{table}[t]
+\caption{Verified behaviours of the original code and how faithful mode treats them.}
+\label{tab:quirks}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.49\linewidth}@{}}
+\toprule
+Original code & Effect, and our handling \\
+\midrule
+B1: the attention loss applies \code{LogSoftmax} to attention weights that are already probabilities &
+  the loss is nearly linear in $\alpha$ (Section~\ref{sec:option2-limitation}); kept, \code{att\_loss} switch \\
+B2: the configured \code{variance} $= 5$ ($\tau = 1/\code{variance} = 0.2$) is overwritten with 1, and would
+  only repeat a Python list it multiplies & the temperature is never applied, so the ground truth is nearly flat;
+  kept, \code{tau} switch \\
+The mean of \eqr{eq:gt} always divides by three, padding missing rationales with zeros & kept \\
+BERT sums the attention losses of its six supervised heads instead of averaging them & kept \\
+The hidden layer of both BiRNN models (the original's \code{BiAtt\_RNN}) is as wide as the batch size (32) & kept \\
+LSTM dropout is set on a one-layer LSTM, where it has no effect & kept \\
+Embedding dropout is \code{Dropout2d} on the $[1, B, T, E]$ view of a batch of $B$ posts & each training post's
+  whole embedding matrix is zeroed with probability $p$ (0.5 for BiRNN-HateXplain); kept \\
+The embedding matrix is shifted by one row against the vocabulary & id $k$ reads the vector of word $k+1$, the
+  padding id that of the first word and the last word zeros; with frozen GloVe (BiRNN-Attn) no word gets its own
+  vector; kept \\
+The BiLSTM is not packed & it also reads the padding positions, which frozen GloVe turns into copies of the first
+  word; kept \\
+An empty comprehensiveness input of a BiRNN model (attention over no position) yields NaN logits, replaced by the
+  probabilities $[0, 1, 0]$ (``certainly normal''); BERT's stays finite & kept; for the word models it concerns the
+  toxic test posts of at most five tokens \\
+BERT's [Attn] scores average all twelve heads although six are supervised & kept; per-head attention also saved \\
+Class weights are computed from the \emph{test} labels & changed: from the training labels \\
+The test set is scored after every epoch & changed: once, after selection on validation \\
+The seed is set after the model and the optimiser are built & changed: before, so it also fixes the initial weights;
+  the batches are shuffled by a seeded generator \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three differences lie between the paper and the authors' best-model files rather than in the code. The BiRNN-Attn
+hidden size (paper 64, file 128) and the BERT learning rate (paper $2 \times 10^{-5}$ for BERT models, file
+$5 \times 10^{-5}$, outside the arXiv Table~7 grid) follow the files. For BERT-HateXplain's $\lambda$, the paper
+reports 100, while its file records 0.001, the value under which the repository's notebooks load and evaluate that
+model; we take the paper's value for the main runs, and the run matrix also trains the model with 0.001 (the last
+BERT row of Table~\ref{tab:table5}, whose plausibility scores, unlike those at $\lambda = 100$, are close to the
+paper's; Section~\ref{sec:repro}). Our GloVe vocabulary holds \vocabOurs{} words,
+\vocabGap{} fewer than the \vocabOriginal{} that the authors' BiRNN-Attn file records; their BiRNN-HateXplain file
+records \vocabOriginalHx, so their vocabulary also varied between runs. The ekphrasis version (0.5.4 against the
+original's 0.5.1) is one candidate cause, which cannot be tested without the original environment.

@@ -1,0 +1,38 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+The \code{hxrepro} implementation follows the authors' code with the three protocol changes in
+Table~\ref{tab:quirks}. Unit tests compare key functions with the originals.
+It reproduces the BiRNN-Attn and BiRNN-HateXplain [Attn] rows of the paper's main results table: performance within
+\reproTolerance{} of the paper, and the plausibility gap of this pair in direction and size (token F1
+\dirTokenFOneDiff{} against \dirTokenFOnePaper{} in the paper). Of the BERT pair it reproduces the performance but not
+the explanation scores. In our runs supervision raises BERT's token F1 (by \bertAblTokenFOneDiff{} in the ablation,
+across seeds as well), where the paper reports a fall, and the paper's BERT-HateXplain row is close to our runs with
+the $\lambda = 0.001$ of the authors' file rather than to those with the $\lambda = 100$ it reports. In the authors'
+best-model files the two models of each pair also differ in more than supervision; our ablation shows that supervision
+alone accounts for \birnnPairTokenFOneSup{} of the BiRNN gap and \bertPairTokenFOneSup{} of BERT's, without a
+measurable effect on macro-F1 in either family. Nor does supervision help the transfer to a second dataset beyond the
+variation between seeds: for BiRNN it lowers the two-class score there on our test set, while the three-class difference
+on the full split holds zero, and the gains it brings BERT on the full split of our test set do not hold across seeds.
+On that dataset, Davidson et al., every model trained on HateXplain loses much of its macro-F1, BiRNN and BERT alike,
+mostly by calling offensive tweets normal; within each family the drop is larger than the differences between the
+models, and the confusions suggest that much of it comes from how differently the two datasets define offensive. The
+results are not directly equivalent. Read against the paper, the original attention supervision does not do what the
+paper describes: its loss is nearly linear in the attention, and its temperature is never applied. Repairing both in a
+pre-registered $2 \times 2$ design explained the mechanism, but at the paper's weight the BiRNN repair is a
+\birnnMainVerdict{} on this test set for these three seeds. Token F1 and AUPRC rise slightly (IOU F1 unchanged) and
+macro-F1 falls by more than the registered margin, so the rule is not met, while intervals that include the variation
+between seeds, paired by seed or not, hold zero. At this weight, B1's gain excludes zero across seeds at either
+temperature (\code{b1\_only} against \code{as\_run}, \code{proposed} against \code{b2\_only}) and B2 adds none, so the
+plausibility gain of both repairs comes from B1. B1 alone costs less macro-F1 than both repairs, but for these seeds
+only, and its interval too reaches below the margin; the harm of the authors' $\tau = 0.2$ with the CE loss also holds
+for these seeds only, while with the original loss $\tau = 0.2$ lowers plausibility across seeds as well. Against the
+original at its own $\lambda^* = \birnnLambdaStarAsRun$, the repair at $\lambda^* = \birnnLambdaStarProposed$ meets the
+rule in a secondary analysis, on intervals over the seeds too, and it reaches the plausibility that the original loss
+needs $\lambda = 100$ for. For BiRNN, the lesson is that the loss and its weight must be chosen together. For BERT, the
+repair raises token F1 and AUPRC across seeds without a measurable change in macro-F1, yet the rule is not met either:
+the lower end of the macro-F1 interval lies just below the margin (\emph{\bertMainVerdict}), and at the
+$\lambda^* = \bertLambdaStarAsRun$ that validation chose for both arms the gain shrinks and no longer holds across
+seeds. Here too the gain comes from B1, and with the CE loss and the flat target the six supervised heads follow their
+target almost exactly; but the explanation averages them with six unsupervised heads, so for BERT the next step is to
+supervise the heads that produce the explanation.

@@ -1,0 +1,206 @@
+\section{Further Results}
+\label{app:results}
+
+% The floats of this appendix come before its text, so that they are queued on the page where the appendix starts
+% and can fill the pages after it (a full-width float never appears on the page that defines it). Each figure holds
+% its BiRNN and its BERT version at the same size, and fits a page with both.
+\begin{figure*}[!tp]
+\centering
+\input{generated/fig_table5_reproduction.tex}
+\caption{Table~\ref{tab:table5} as a figure: our means over seeds (dots, with the standard deviation; R0: one
+evaluation) against the paper's numbers (diamonds; for R0, the paper's BERT-HateXplain row) for every metric; GMB from
+the two-class models, the other metrics from the three-class ones; Suff.~$\downarrow$: lower is better.}
+\label{fig:table5}
+\end{figure*}
+
+\begin{table*}[!tp]
+\caption{The runs of Table~\ref{tab:table5}: three-class runs (performance and explanations) above, two-class runs
+(performance and bias) below; Ep.\ is the epoch kept on validation, and each performance and GMB value has its
+bootstrap interval under it (valid resamples of \nResamples{} for GMB-Sub: \gmbValidSub, GMB-BPSN: \gmbValidBpsn,
+GMB-BNSP: \gmbValidBnsp); the ERASER scores have none. Suff.$\downarrow$: lower is better. R0's id carries the default
+fields of a configuration ($\lambda = 0$, seed 42), but R0 was not trained: it has no seed and no kept epoch (--).}
+\label{tab:runs}
+\centering
+\scriptsize
+\stackedcells
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_runs.tex}
+\end{table*}
+
+\begin{table*}[!tp]
+\caption{Sensitivity analysis, not registered. Each difference, $\Delta$ (of the unrounded means, so it can differ by
+0.001 from the difference of the printed means), has three 95\% intervals: that of the main tables (paired bootstrap
+over the test posts with the trained models fixed; \welch: Welch over the seeds; of these, only the paired bootstrap
+of the main comparison on macro-F1, token F1 and AUPRC is registered, and the others' kind was fixed during the
+analysis, before any table), Welch's $t$-interval over the three seeds of each side, and the seed-paired $t$-interval
+of the three per-seed differences (two degrees of freedom: the arms of a seed share their initial weights and batch
+order, Section~\ref{sec:metrics}). Main: \code{proposed} minus \code{as\_run} at $\lambda = 100$; secondary: each arm
+at its $\lambda^*$; ablation: \code{as\_run} minus $\lambda = 0$; the effect of each repair at each level of the other
+(Table~\ref{tab:option2-2x2}), only on the metrics of that table (--: not computed). GMB and the binary Davidson score
+come from the two-class models; Dav.: Davidson-test, and no RT/URL its tweets without retweet markers and links.
+Suff.$\downarrow$: lower is better. Macro-F1 of the two Option~2 comparisons to four decimals, the precision that the
+margin needs. Last rows: the decision rule of Section~\ref{sec:option2-design} on each kind of interval.
+BiRNN-HateXplain here, BERT-HateXplain in the second part of the table.}
+\label{tab:sensitivity}
+\centering
+\scriptsize
+\stackedcells
+\setlength{\tabcolsep}{2.8pt}
+\input{generated/tab_sensitivity_birnn.tex}
+\end{table*}
+
+% The BERT part of the sensitivity analysis is a float of its own under the same number (both parts together are
+% taller than a page), so the later tables keep their numbers; its link target gets a name of its own.
+\begin{table*}[!tp]
+\addtocounter{table}{-1}
+\renewcommand{\theHtable}{\theHsection.\arabic{table}.bert}
+\caption{(Continued) Sensitivity analysis, not registered, of BERT-HateXplain: the differences and intervals of the
+first part, with its rows and columns ($\Delta$ of the unrounded means; the intervals of the main tables, \welch: Welch
+over the seeds; Welch's $t$-interval over the three seeds of each side; the seed-paired $t$-interval of the three
+per-seed differences). GMB and the binary Davidson score come from the two-class models; Dav.: Davidson-test, and
+no RT/URL its tweets without retweet markers and links; --: not computed; Suff.$\downarrow$: lower is better.
+Macro-F1 of the two Option~2 comparisons to four decimals, the precision that the margin needs. Last rows: the
+decision rule of Section~\ref{sec:option2-design} on each kind of interval.}
+\label{tab:sensitivity-bert}
+\centering
+\scriptsize
+\stackedcells
+\setlength{\tabcolsep}{2.6pt}
+\input{generated/tab_sensitivity_bert.tex}
+\end{table*}
+
+\begin{figure}[!tbp]
+\centering
+\input{generated/fig_davidson_birnn.tex}
+\par\smallskip
+\input{generated/fig_davidson_bert.tex}
+\caption{Macro-F1 of the three-class models on HateXplain-test, on Davidson-test (out of domain for the models trained
+on HateXplain) and on its subset without retweet markers and links (mean and standard deviation over seeds; R0: one
+evaluation). The last row, below the horizontal rule, is the in-domain reference (BiRNN-Attn, or BERT, trained on
+Davidson), and the grey vertical line marks its macro-F1 on Davidson-test. BiRNN models above, BERT models below.}
+\label{fig:davidson}
+\end{figure}
+
+\begin{figure*}[!tp]
+\centering
+\input{generated/fig_attention_stats_birnn.tex}
+\par\smallskip
+\input{generated/fig_attention_stats_bert.tex}
+\caption{Attention statistics of the four arms and of the unsupervised model ($\lambda = 0$) on the test posts, mean
+and standard deviation over seeds: entropy of the attention $a$ (the $\alpha$ of \eqr{eq:attention} for BiRNN; for
+BERT the mean of the twelve \code{[CLS]} rows of \eqr{eq:bert}, which the explanation uses) and of its target $g$ on
+toxic posts, $\mathrm{KL}(g \Vert a)$, attention mass on the rationale, and $\mathrm{KL}(u \Vert a)$ on normal posts.
+BiRNN-HateXplain above, BERT-HateXplain below, where the triangles give the mean of the six supervised heads.}
+\label{fig:attention}
+\end{figure*}
+
+\begin{figure*}[!tp]
+\centering
+\input{generated/fig_lambda_sensitivity_birnn.tex}
+\par\smallskip
+\input{generated/fig_lambda_sensitivity_bert.tex}
+\caption{The $\lambda$ grid of \code{as\_run} and \code{proposed} (seed 42): validation macro-F1, which chooses
+$\lambda^*$ (circled), and the test macro-F1, token F1 and AUPRC, with the three-seed means at $\lambda = 100$ and at
+$\lambda^*$ (squares in the colour of their arm, with the standard deviation). BiRNN-HateXplain above, BERT-HateXplain
+below.}
+\label{fig:lambda}
+\end{figure*}
+
+\begin{table}[!tbp]
+\caption{The $\lambda$ grid of Option~2 (seed 42, three classes): macro-F1 on the validation split (Val), which
+chooses $\lambda^*$ (starred), the scores on HateXplain-test, and the macro-F1 on Davidson-test (Dav.);
+Suff.$\downarrow$: lower is better.}
+\label{tab:lambda}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\input{generated/tab_lambda_birnn.tex}
+\par\smallskip
+\input{generated/tab_lambda_bert.tex}
+\end{table}
+
+\begin{figure*}[!tp]
+\centering
+\input{generated/fig_community_auc_birnn.tex}
+\par\smallskip
+\input{generated/fig_community_auc_bert.tex}
+\caption{AUC per target community of the two-class models of each pair of AAAI Table~5 (Subgroup, BPSN, BNSP; mean
+over seeds with the standard deviation; grey line: AUC 0.5), with the toxic and non-toxic test posts of each community
+under its name. BiRNN-Attn against BiRNN-HateXplain above, BERT against BERT-HateXplain below.}
+\label{fig:community}
+\end{figure*}
+
+\begin{table}[!tbp]
+\caption{Per-class F1 of the three-class models on the two test splits (mean over seeds; HX: HateXplain; --: the
+models trained on Davidson are not scored on HateXplain-test).}
+\label{tab:perclass}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_per_class.tex}
+\end{table}
+
+This appendix gathers the tables and figures that support Section~\ref{sec:results}: the per-run results of the
+reproduction (Table~\ref{tab:runs}), the sensitivity analysis of the intervals (Table~\ref{tab:sensitivity}, in two
+parts), the $\lambda$ grid of Option~2 (Table~\ref{tab:lambda}), the per-class F1 (Table~\ref{tab:perclass}), and, as
+figures, Table~\ref{tab:table5} (Fig.~\ref{fig:table5}), the Davidson results (Fig.~\ref{fig:davidson}), the attention
+statistics (Fig.~\ref{fig:attention}), the $\lambda$ grid (Fig.~\ref{fig:lambda}) and the community AUCs
+(Fig.~\ref{fig:community}). Every interval of Table~\ref{tab:runs} is a 95\% bootstrap interval over the \nResamples{}
+resamples of the test posts (bounds without the leading zero), except that a GMB interval rests only on the resamples in
+which every community's AUC is defined (GMB-Sub: \gmbValidSub, GMB-BPSN: \gmbValidBpsn, GMB-BNSP: \gmbValidBnsp). The
+ERASER scores have no interval; their uncertainty is the spread over seeds.
+
+\section{Where the Report Answers the Assignment}
+\label{app:rubric}
+
+Table~\ref{tab:rubric} (p.~\pageref{tab:rubric}) maps each item of the assignment (its Sections 3.1 to 3.4, and the
+report structure that its Section 4 asks for) to the sections of this report that answer it; \code{report/README.md}
+holds the same map.
+
+% Every float of the first appendix before the table of this one, which would otherwise come out before the tall
+% one-column figure of the Davidson results there and the full-width figures after it.
+\FloatBarrier
+
+\begin{table*}[!tp]
+\caption{Where the report answers the assignment.}
+\label{tab:rubric}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.66\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\toprule
+Assignment item & Section \\
+\midrule
+3.1 Problem, learning setting, why ML; the paper (title, authors, year, venue, DOI); why it was chosen
+  & \ref{sec:intro} \\
+3.2.1 Problem and proposed method & \ref{sec:paper-problem} \\
+3.2.2 Related work and the paper's baselines & \ref{sec:related}, \ref{sec:paper-baselines} \\
+3.2.3 Model, theory, objective, equations, inputs and outputs & \ref{sec:paper-theory} \\
+3.2.4 Evaluation metrics, meaning and why they fit & \ref{sec:paper-metrics} \\
+3.2.5 Datasets, protocol, hyperparameters, environment of the paper & \ref{sec:paper-data} \\
+3.2.6 Results, comparisons, strengths, limitations, open problems & \ref{sec:paper-results} \\
+3.3.1 Implementation (reimplementation, reused code, differences from the paper)
+  & \ref{sec:implementation}, \ref{sec:quirks} \\
+3.3.2 Code understanding: flow, modules, data and I/O, models and parameters, training and inference, outputs
+  & \ref{sec:flow} to \ref{sec:quirks} \\
+3.3.3 Evaluation protocol, splits and leakage, metrics and their implementation, examples, strengths, errors
+  & \ref{sec:protocol}, \ref{sec:metrics}, \ref{sec:examples}, \ref{sec:errors} \\
+3.3.4 Reproduction of a key result; a new dataset (source, preparation, adaptation, ``not directly equivalent'')
+  & \ref{sec:repro} to \ref{sec:ablation}, \ref{sec:davidson} \\
+3.3.5 Framework, dependencies, hyperparameters, seeds, environment, how to run
+  & \ref{sec:env}, \ref{sec:howto}, Appendix~\ref{app:results} \\
+3.4 Option 2, items 1 to 3: limitation, hypothesis and rationale, implementation
+  & \ref{sec:method} (\ref{sec:option2-limitation} to \ref{sec:option2-method}) \\
+3.4 Option 2, item 4: comparison with repeated seeds, in tables and figures
+  & \ref{sec:option2-design} (design), \ref{sec:option2-results} (results) \\
+3.4 Option 2, items 5 and 6: results and explanation, trade-offs, remaining weaknesses, next experiments
+  & \ref{sec:option2-results}, \ref{sec:option2-future} \\
+Representative examples, error analysis, limitations & \ref{sec:examples}, \ref{sec:errors}, \ref{sec:limitations} \\
+Member responsibilities, self-assessment and tool use & Table~\ref{tab:contributions}, after \ref{sec:conclusion} \\
+Report structure of the assignment (Section 4): Abstract, Introduction, Related Work, Proposed Model/Method,
+  Experimental Setup, Results and Discussion, Conclusion, References
+  & Abstract, \ref{sec:intro}, \ref{sec:related}, \ref{sec:method} (the paper's method: \ref{sec:paper}; the
+  implementation: \ref{sec:implementation}), \ref{sec:setup}, \ref{sec:results}, \ref{sec:conclusion}, References \\
+\bottomrule
+\end{tabular}
+\end{table*}

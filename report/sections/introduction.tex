@@ -1,0 +1,59 @@
+\section{Introduction}
+\label{sec:intro}
+
+Hateful and offensive posts reach users of social platforms faster than human moderators can read
+them, and automatic detection has become a standard part of moderation. We study it as a supervised learning
+problem: a post, a sequence of at most 128 tokens, is to be classified as \emph{hate speech}, \emph{offensive} or
+\emph{normal}, from posts that annotators have already labelled. Three properties make the task harder than plain
+text classification. Abusive language changes quickly and is often coded, so a fixed lexicon misses much of it and
+flags harmless uses of the same words, such as in-group use of slurs; this is why a model has to be learnt from
+labelled data rather than written by hand. Moderators and the people affected ask for the reason behind a decision,
+which favours models whose evidence can be shown. And a model that learns ``identity word implies toxic'' treats
+the targeted communities unfairly~\cite{dixon2018measuring,sap2019risk,borkan2019nuanced}.
+
+The paper we study, \emph{HateXplain: A Benchmark Dataset for Explainable Hate Speech Detection} by B.~Mathew,
+P.~Saha, S.~M.~Yimam, C.~Biemann, P.~Goyal and A.~Mukherjee~\cite{mathew2021hatexplain}, appeared in the
+Proceedings of the 35th AAAI Conference on Artificial Intelligence (AAAI-21, Special Track on AI for Social Impact,
+2021; vol.~35, no.~17, pp.~14867--14875; DOI
+\href{https://doi.org/10.1609/aaai.v35i17.17745}{10.1609/aaai.v35i17.17745}); AAAI is ranked A* in ICORE2026, the
+current edition of the CORE conference ranking, as it was in CORE2023~\cite{coreaaai}. An extended version with an
+appendix is on arXiv~\cite{mathew2022hatexplainarxiv}. We follow the AAAI numbering of tables and figures and give the
+arXiv~v2 number where it differs: the main results table is Table~5 of the AAAI version and Table~6 of arXiv~v2. The
+learning setting of the paper is supervised multi-class classification with an auxiliary supervision signal: besides the
+class label, each toxic training post comes with human \emph{rationales}, and the model's attention over the tokens is
+trained to follow them. The model takes the tokens of a post and returns three class probabilities together with an
+importance score per token.
+
+We chose this paper for four reasons. It defines a complete benchmark, with data, code~\cite{hatexplaincode} and
+metrics on three axes (performance, bias towards target communities, explainability), so a reproduction can check
+far more than accuracy. Its attention-supervised BiRNN trains on a laptop CPU in minutes, so that every main
+experiment could be repeated over three seeds, while its BERT variants test the same idea on a pre-trained transformer.
+Its premise, that attention trained on human rationales gives more human-like explanations, and its stated findings,
+that rationales slightly improve performance and reduce unintended bias while the best classifiers do not give the most
+plausible explanations, are precise enough to be tested, and the supervision itself can be examined in the code.
+Finally, it is published at a CORE~A* venue, and its data and code are public.
+
+The study includes:
+\begin{itemize}
+\item \code{hxrepro}, a tested reimplementation of the pipeline. In its default \emph{faithful} mode it follows the
+  authors' code, quirks included, apart from the three protocol changes of Section~\ref{sec:quirks}; tests compare it
+  with verbatim copies of the original functions (Section~\ref{sec:implementation});
+\item a three-seed reproduction, with bootstrap intervals, of the BiRNN-Attn and BiRNN-HateXplain [Attn] rows of
+  AAAI Table~5 (R1, on a CPU) and of its BERT and BERT-HateXplain rows (R2, on a GPU), and an evaluation of the
+  BERT-HateXplain checkpoint that the authors released, R0 (Sections~\ref{sec:repro} and~\ref{sec:r0});
+\item a $\lambda = 0$ ablation that isolates the effect of attention supervision, which each pair of AAAI Table~5, as
+  configured in the authors' best-model files, mixes with other configuration differences
+  (Section~\ref{sec:ablation});
+\item an evaluation on a second dataset, Davidson et al.~\cite{davidson2017automated}, without retraining and
+  against in-domain baselines (Section~\ref{sec:davidson});
+\item a model improvement (Option~2 of the assignment): two verified defects of the original attention supervision,
+  repaired and tested in a pre-registered $2 \times 2$ design with a $\lambda = 0$ ablation, a $\lambda$ grid and a
+  decision rule based on paired bootstrap intervals; this proposed method is described in Section~\ref{sec:method}
+  and evaluated in Section~\ref{sec:option2};
+\item masked examples and an error analysis of the classes, communities and post lengths on which the models fail
+  (Sections~\ref{sec:examples} and~\ref{sec:errors}).
+\end{itemize}
+The reproduction (R0, R1 and the BERT runs R2) is the first phase of the study, though R2 ran on the GPU with the BERT
+runs of the second phase; the ablation, the evaluation on Davidson et al.\ and Option~2 form that second phase, planned
+in a design of their own (Section~\ref{sec:option2-design}). Table~\ref{tab:rubric} (Appendix~\ref{app:rubric}) maps
+each item of the assignment to the section that answers it.

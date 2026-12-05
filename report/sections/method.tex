@@ -1,0 +1,93 @@
+\section{Proposed Method: Repairing the Attention Supervision}
+\label{sec:method}
+
+Option~2 of the assignment asks for a model improvement. Ours repairs the mechanism that HateXplain proposes, the
+supervision of attention by human rationales, as the authors' code implements it. This section gives the two defects
+of that implementation, the hypothesis, the repair and the registered comparison; Section~\ref{sec:option2} gives the
+results.
+
+\subsection{Two Defects in the Original Supervision}
+\label{sec:option2-limitation}
+
+Equation~\eqr{eq:objective} describes a cross-entropy between the ground truth $g$ and the attention $\alpha$. The
+original code computes something else; both differences were verified on the code and on its outputs.
+
+\emph{B1, the loss.} The original attention loss applies a log-softmax to the attention weights, which are already
+probabilities. Writing $T$ for the number of tokens,
+\begin{equation}
+\begin{split}
+L_{\mathrm{att}}^{\mathrm{orig}} &= -\sum_{t} g_t \log \mathrm{softmax}(\alpha)_t
+= \log \sum_{s} e^{\alpha_s} - \sum_{t} g_t \alpha_t \\
+&\approx \log (T + 1) - \sum_{t} g_t \alpha_t ,
+\end{split}
+\label{eq:b1}
+\end{equation}
+because $0 \le \alpha_s \le 1$ and $\sum_s \alpha_s = 1$. The loss is nearly \emph{linear} in $\alpha$, so its minimum
+concentrates the attention on the few tokens with the largest $g_t$ (in the linear approximation, all of it on the
+largest), and drops the others, instead of matching $g$. Its variable part is smaller than one nat, so its gradient is
+weak. For a normal post, whose target is uniform, the linear term $\sum_t g_t \alpha_t = 1/T$ is constant, its gradient
+with respect to the attention scores is exactly zero, and only the weak pull of $\log \sum_s e^{\alpha_s}$ towards
+uniform remains. This weakness follows from \eqr{eq:b1} itself, not from the training curves. The attention loss of our
+three-class R1 BiRNN-HateXplain runs (mean over seeds) goes from \birnnLossAsRunEpochOne{} to \birnnLossAsRunEpochFive{}
+over five epochs. That agrees with the analysis but cannot show it alone, since a loss that is already at its floor is
+just as flat (Section~\ref{sec:option2-results} gives one).
+
+\emph{B2, the temperature.} All six of the authors' best-model files set \code{variance} $= 5$, i.e.,
+$\tau = 1/\code{variance} = 0.2$, but the training script overwrites it with 1, and the function that would apply it
+multiplies a Python list, which only repeats the list. The ground truth is therefore the softmax of the mean mask at
+$\tau = 1$, which is nearly flat: on the toxic test posts its largest weight is \birnnAttAsRunMaxG{} on average, against
+\birnnAttBTwoOnlyMaxG{} with $\tau = 0.2$.
+
+\subsection{Hypothesis and Rationale}
+\label{sec:option2-hypothesis}
+
+If attention is to follow the human rationales, the loss must be minimised by $\alpha = g$ (fixing B1) and $g$ must
+actually concentrate on the rationale (fixing B2). The hypothesis is that repairing both makes the attention match the
+rationales better, raising the plausibility metrics (token F1, AUPRC and IOU F1; the decision rule uses the first
+two), without lowering macro-F1 by more than \decisionMargin. The repair adds no new hyperparameter: $\tau = 0.2$ is
+the value the authors themselves configured, taken as it is rather than tuned.
+
+\subsection{Implementation of the Repair}
+\label{sec:option2-method}
+
+The improved supervision replaces \eqr{eq:b1} by the true cross-entropy on the visible tokens,
+\begin{equation}
+\begin{split}
+L_{\mathrm{att}}^{\mathrm{ce}} &= -\sum_{t} g_t \log \max(\alpha_t, 10^{-12}) \\
+&= \mathrm{KL}(g \,\Vert\, \alpha) + H(g),
+\end{split}
+\label{eq:ce}
+\end{equation}
+whose minimum is $\alpha = g$ (the floor keeps the logarithm finite), and applies the temperature of \eqr{eq:gt}
+with $\tau = 0.2$. Both changes are switches inside faithful mode, the mode that reproduces the original code
+(Section~\ref{sec:modes}): \code{att\_loss} selects the original or the CE loss (in \code{losses.attention\_loss}),
+and \code{tau} the temperature (in \code{data.gt\_attention.gt\_attention}). Everything else stays as in the original
+code: the mean over three masks, the summed loss of BERT's six heads, the embeddings, $\lambda = 100$, and the
+explanation and scoring protocol. With $\tau = 1$ the ground truth is bit-identical to the original's, and a test
+checks that the default path is unchanged. The four combinations are the four arms: \code{as\_run} (the original
+code: our R1 runs for BiRNN, our R2 runs of BERT-HateXplain with $\lambda = 100$ for BERT), \code{b1\_only} and
+\code{b2\_only} (one repair each) and \code{proposed} (both repairs).
+
+\subsection{Experimental Comparison (Pre-Registered)}
+\label{sec:option2-design}
+
+The original experiment repository records the Option~2 protocol on 21 November 2026, before the second-phase runs.
+It covers BiRNN-HateXplain on CPU and BERT-HateXplain on GPU. The \code{as\_run} arm reuses the reproduction runs:
+R1 for BiRNN predates the protocol, and R2 for BERT follows it. The
+design fixes the main comparison, \code{proposed} against \code{as\_run} at $\lambda = 100$ on three-class models with
+seeds 42--44, and the two single repairs that complete the $2 \times 2$ design. It adds the $\lambda = 0$ ablation
+(Section~\ref{sec:ablation}), a $\lambda$ grid $\{1, 10, 100\}$ for both arms with seed 42, and a conditional block that
+trains each arm at the $\lambda^*$ with the best \emph{validation} macro-F1 on that grid. Every arm uses the same split,
+seeds, evaluation and metrics; two-class runs exist for \code{as\_run}, \code{proposed} and $\lambda = 0$, while the
+single repairs are three-class only, as registered.
+
+The decision rule applies to the paired bootstrap intervals of \code{proposed} minus \code{as\_run} at
+$\lambda = 100$: the repair is an \emph{improvement} if token F1 and AUPRC both rise with intervals above zero, and
+macro-F1 is non-inferior, i.e., the lower end of its interval is above $-\decisionMargin$, a loss of macro-F1 fixed
+before the runs as negligible. Only this label is registered; faithfulness and GMB are reported with their
+intervals but enter no decision. To say which part of the rule fails, we use three descriptive labels:
+\emph{trade-off} (both plausibility metrics rise, and macro-F1 falls with an interval entirely below zero),
+\emph{worse} (both plausibility metrics fall, or macro-F1 is surely lower by more than the margin, its whole interval
+below $-\decisionMargin$, without both rising) and \emph{inconclusive} (any other case). These descriptive labels were
+fixed after a preview of the BiRNN tables and before any BERT run. They do not change the
+registered outcome. The comparison at $\lambda^*$ is a pre-registered \emph{secondary} analysis.

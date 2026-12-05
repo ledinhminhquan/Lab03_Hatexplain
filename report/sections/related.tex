@@ -1,0 +1,45 @@
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Hate speech datasets and detectors.} Davidson et al.~\cite{davidson2017automated} collected tweets with a
+hate-speech lexicon and annotated them with three classes, separating hate speech from merely offensive language;
+HateXplain adopts this label scheme, and its dataset is the second dataset of our study. Neural detectors range from
+convolutional--recurrent networks~\cite{zhang2018detecting} and bidirectional recurrent
+networks~\cite{schuster1997bidirectional,hochreiter1997long} to fine-tuned transformers such as
+BERT~\cite{devlin2019bert}. Arango et al.~\cite{arango2019hate} showed that results reported on one dataset often
+do not hold on another, which motivates the cross-dataset evaluation required by the assignment.
+
+\textbf{Unintended bias.} A classifier can learn that an identity term signals toxicity because toxic posts mention
+it often. Dixon et al.~\cite{dixon2018measuring} measured and mitigated this effect, Borkan et
+al.~\cite{borkan2019nuanced} proposed the threshold-free bias metrics that HateXplain reports, areas under the
+receiver operating characteristic (ROC) curve (AUCs) on chosen subsets of the posts: the Subgroup AUC and the
+Background Positive, Subgroup Negative (BPSN) and Background Negative, Subgroup Positive (BNSP) AUCs; and Sap et
+al.~\cite{sap2019risk} documented racial bias in hate speech datasets.
+
+\textbf{Rationales and explanation metrics.} Zaidan et al.~\cite{zaidan2007using} introduced annotator rationales,
+text spans that justify a label, as extra supervision. The ERASER benchmark~\cite{deyoung2020eraser} defines the
+explanation metrics that HateXplain uses: plausibility (agreement with human rationales) and faithfulness
+(comprehensiveness and sufficiency). Jacovi and Goldberg~\cite{jacovi2020towards} argue that these two properties are
+distinct and must be measured separately. LIME~\cite{ribeiro2016lime} explains any classifier by fitting a local
+linear model, and is HateXplain's second token method besides attention.
+
+\textbf{Attention as explanation.} Additive attention~\cite{bahdanau2015neural} and its use for classifying
+sequences~\cite{liu2016attention} assign a weight to every token, which invites reading the weights as an
+explanation. Jain and Wallace~\cite{jain2019attention} found that attention often does not track feature importance,
+and Wiegreffe and Pinter~\cite{wiegreffe2019attention} showed that whether it can depends on how the test is set up.
+HateXplain sidesteps part of the debate by \emph{training} attention towards human rationales; our Option~2 asks
+whether the original code actually does so, and what changes when it does.
+
+\textbf{Supervising attention with rationales.} Human rationales have also been used to steer what a model weighs.
+Zhang et al.~\cite{zhang2016rationale} train a sentence-level CNN to estimate which sentences of a document are
+rationales and weight each sentence's contribution to the document representation by that estimate. Bao et
+al.~\cite{bao2018deriving} learn, in domains with many annotations, a mapping from discrete human rationales to
+continuous attention, and transfer it to domains with few. Strout et al.~\cite{strout2019human} supervise the
+attention of a CNN text classifier with rationales and find that human judges prefer its explanations to those of
+unsupervised attention. HateXplain's attention loss belongs to this line, with a ground-truth distribution, a
+cross-entropy and a weight~$\lambda$; Option~2 examines how the original code implements that loss.
+
+\textbf{Position of this work.} This study reproduces HateXplain rather than proposing a new detector. What it adds
+is a controlled view of its central mechanism: a supervision-off ablation, a cross-dataset test, and a pre-registered
+repair of the supervision itself, each over three seeds of our own runs (R0, the released checkpoint, is a single
+model); the ablation and the repair are compared with paired bootstrap intervals over the test posts.

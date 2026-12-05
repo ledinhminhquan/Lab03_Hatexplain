@@ -1,0 +1,18 @@
+\begin{abstract}
+HateXplain pairs hate speech labels with the words annotators used to justify them. This study tests whether training
+attention on those words improves classification and explanation. Across three seeds, the attention-based BiRNN and
+BERT models reproduced the published macro-F1 scores within \reproTolerance{}. For BiRNN, the token F1 difference
+between the two published configurations was \dirTokenFOneDiff{}, close to the reported \dirTokenFOnePaper{}.
+An ablation attributed \birnnPairTokenFOneSup{} of that difference to attention supervision. For BERT, supervision
+increased token F1, reversing the direction in the published table. On the Davidson dataset, models trained on
+HateXplain scored below models trained on Davidson. The two datasets use different sampling and annotation protocols.
+A pre-registered factorial experiment tested two changes to the original code: computing cross-entropy directly on
+attention probabilities and applying the configured temperature to the target distribution. At the published loss
+weight, neither model met the improvement criterion. BiRNN lost macro-F1 on this test set, and BERT's interval crossed
+the non-inferiority margin. BiRNN met the criterion in the pre-registered secondary comparison, where validation
+macro-F1 selected a separate loss weight for each variant.
+\end{abstract}
+
+\begin{IEEEkeywords}
+hate speech detection, explainability, rationales, attention supervision, reproducibility, cross-dataset evaluation
+\end{IEEEkeywords}

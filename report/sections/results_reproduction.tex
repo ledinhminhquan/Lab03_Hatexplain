@@ -1,0 +1,180 @@
+\subsection{Reproduction of AAAI Table 5 (arXiv~v2 Table 6)}
+\label{sec:repro}
+
+\begin{table*}[t]
+\caption{Reproduction of the main results table of the paper (AAAI Table~5, arXiv~v2 Table~6), [Attn] explanations
+(HX: HateXplain). Our rows give the mean over seeds with the standard deviation under it in smaller type (Runs:
+three-class / two-class runs). The bias columns are the GMB of the Subgroup, BPSN and BNSP AUCs, from the two-class
+runs; Suff.$\downarrow$: lower is better. The paper's number is printed under each of our rows in the paper's
+configurations, so not under BERT-HX with the $\lambda = 0.001$ of the authors' file (Section~\ref{sec:quirks}); R0 is
+set against the BERT-HateXplain row of the paper and has no two-class model (--). Not directly equivalent: our runs
+take the class weights from the training labels (BERT has none), use current library versions and, for the BiRNN
+models, a vocabulary \vocabGap{} words smaller (Section~\ref{sec:quirks}); the paper reports one number per model,
+with no spread and no stated number of runs.}
+\label{tab:table5}
+\centering
+\scriptsize
+\stackedcells
+\setlength{\tabcolsep}{3.2pt}
+\input{generated/tab_table5.tex}
+\end{table*}
+
+Table~\ref{tab:table5} sets our runs against the paper. The reproduction covers both pairs of the table, three seeds
+each, trained anew with the authors' configurations: BiRNN-Attn and BiRNN-HateXplain with $\lambda = 100$ on
+the CPU (R1), and BERT and BERT-HateXplain with $\lambda = 100$ on a GPU (R2). Our criterion, fixed before the runs,
+was that the three-seed means of macro-F1 and AUROC lie within \reproTolerance{} of the paper's values: a practical
+tolerance for the sources of deviation that the design listed (the class weights, the library versions, the variation
+between seeds), which in hindsight is about twice the seed standard deviation of macro-F1 of BiRNN-Attn,
+BiRNN-HateXplain and BERT. All four models meet it: the differences are \tfiveBirnnAttnMacroFOneDeltaPaper{}
+(macro-F1) and \tfiveBirnnAttnAurocDeltaPaper{} (AUROC) for BiRNN-Attn, \tfiveBirnnHxMacroFOneDeltaPaper{} and
+\tfiveBirnnHxAurocDeltaPaper{} for BiRNN-HateXplain, \tfiveBertMacroFOneDeltaPaper{} and
+\tfiveBertAurocDeltaPaper{} for BERT, and \tfiveBertHxMacroFOneDeltaPaper{} and \tfiveBertHxAurocDeltaPaper{} for
+BERT-HateXplain. The explanation scores of the BiRNN pair are equally close; for BiRNN-HateXplain, token F1 is
+\tfiveBirnnHxTokenFOne{} against \paperBirnnHxTokenFOne{} and AUPRC \tfiveBirnnHxAuprc{} against \paperBirnnHxAuprc.
+Those of the BERT pair are not, as the end of this subsection discusses.
+
+The paper's explanation claim for the BiRNN pair is that BiRNN-HateXplain improves every plausibility metric over
+BiRNN-Attn, with both token methods. BiRNN-HateXplain exceeds BiRNN-Attn in token F1 by \dirTokenFOneDiff{} (paper:
+\dirTokenFOnePaper; Welch 95\% interval over seeds [\dirTokenFOneLo, \dirTokenFOneHi]) and in AUPRC by \dirAuprcDiff{}
+(paper: \dirAuprcPaper; [\dirAuprcLo, \dirAuprcHi]), so this result reproduces in direction and size; supervision alone
+accounts for \birnnPairTokenFOneSup{} of the token-F1 difference (Section~\ref{sec:ablation}). The paper also reports a
+comprehensiveness gain for BiRNN-HateXplain (\dirCompPaper). Our faithfulness differences have the paper's signs
+(comprehensiveness \dirCompDiff{} against \dirCompPaper, sufficiency \dirSuffDiff{} against \dirSuffPaper) but lie
+within seed noise ([\dirCompLo, \dirCompHi] and [\dirSuffLo, \dirSuffHi]); the paper's own comprehensiveness difference
+is smaller still. The three GMB differences have the signs of the paper's Table~5 (\dirGmbSubDiff, \dirGmbBpsnDiff,
+\dirGmbBnspDiff{} against \dirGmbSubPaper, \dirGmbBpsnPaper, \dirGmbBnspPaper), but every interval holds zero (GMB-Sub:
+[\dirGmbSubLo, \dirGmbSubHi]). The paper's Fig.~3, which breaks the bias AUCs down by community, disagrees with its
+Table~5 for BiRNN-HateXplain. The power mean of its bars, measured from the figure, gives 0.598, 0.487 and 0.699 for
+GMB-Sub, GMB-BPSN and GMB-BNSP, whereas AAAI Table~5 gives \paperBirnnHxGmbSub, \paperBirnnHxGmbBpsn{} and
+\paperBirnnHxGmbBnsp; for the other five models the figure matches the table within 0.002. The authors' bias notebook
+prints values close to the figure's for BiRNN-HateXplain (\notebookBirnnHxGmbSub, \notebookBirnnHxGmbBpsn,
+\notebookBirnnHxGmbBnsp), but for the other five models it departs from both (GMB-BPSN of CNN-GRU:
+\notebookCnnGruGmbBpsn{} against \paperCnnGruGmbBpsn), so it does not settle which of the paper's two values is right.
+By the figure, BiRNN-HateXplain has a lower GMB-Sub and GMB-BPSN than BiRNN-Attn, and our GMB-Sub difference has the
+opposite sign. The bias metrics are fragile on this test set: Hispanic, for example, has only
+\communityHispanicNonToxic{} non-toxic test posts against \communityHispanicToxic{} toxic ones, so many bootstrap
+resamples contain none of them and leave its Subgroup and BPSN AUCs undefined. The widest GMB-Sub interval of the R1
+BiRNN-HateXplain runs (Table~\ref{tab:runs}), that of seed \gmbWideSeed, spans [\gmbWideLo, \gmbWideHi] with
+\gmbWideValid{} valid resamples out of \gmbWideBoot. Fig.~\ref{fig:table5} in the appendix shows the same comparison
+graphically.
+
+\textbf{The BERT pair (R2).} Its explanation scores depart from the paper's, in opposite directions. Our BERT attends
+less plausibly than the paper's (token F1 \tfiveBertTokenFOne{} against \paperBertTokenFOne, AUPRC \tfiveBertAuprc{}
+against \paperBertAuprc), with a large spread over seeds (\tfiveBertTokenFOneStd{} in token F1), and our
+BERT-HateXplain at $\lambda = 100$ far more plausibly (\tfiveBertHxTokenFOne{} against \paperBertHxTokenFOne, AUPRC
+\tfiveBertHxAuprc{} against \paperBertHxAuprc). The paper's observation for this pair, that supervision lowers the
+plausibility of BERT's attention (token F1 \paperBertTokenFOne{} to \paperBertHxTokenFOne), is reversed in our runs:
+BERT-HateXplain exceeds BERT in token F1 by \bertPairTokenFOneTotal, and supervision alone raises it by
+\bertAblTokenFOneDiff{} [\bertAblTokenFOneLo, \bertAblTokenFOneHi], across seeds as well (Section~\ref{sec:ablation}).
+The paper's BERT-HateXplain row is close instead to our runs with the $\lambda = 0.001$ of the authors' file (the last
+BERT row of Table~\ref{tab:table5}: token F1 \tfiveBertHxLamMilliTokenFOne, AUPRC \tfiveBertHxLamMilliAuprc{} and IOU
+F1 \tfiveBertHxLamMilliIouFOne{} against \paperBertHxTokenFOne, \paperBertHxAuprc{} and \paperBertHxIouFOne), which are
+about as plausible as our runs without supervision (token F1 \bertAblTokenFOneUnsup{} at $\lambda = 0$). That would fit
+a row produced with the file's $\lambda$, under which the repository's notebooks also run that model
+(Section~\ref{sec:quirks}), rather than with the $\lambda = 100$ that the paper reports; neither the paper nor the
+repository says which $\lambda$ produced the row. The bias criterion of the design for this pair, BERT-HateXplain
+$\geq$ BERT on the three GMB metrics, is not shown. BERT-HateXplain's values are higher, as in the paper
+(\dirBertGmbSubDiff, \dirBertGmbBpsnDiff{} and \dirBertGmbBnspDiff{} against \dirBertGmbSubPaper, \dirBertGmbBpsnPaper{}
+and \dirBertGmbBnspPaper), but every Welch interval over the seeds holds zero ([\dirBertGmbSubLo, \dirBertGmbSubHi],
+[\dirBertGmbBpsnLo, \dirBertGmbBpsnHi], [\dirBertGmbBnspLo, \dirBertGmbBnspHi]): each check is
+\emph{\dirBertGmbSubOutcome}. As point estimates, the ablation puts most of the GMB-Sub and GMB-BPSN differences on the
+configuration rather than on supervision (Section~\ref{sec:ablation}).
+
+\subsection{The Released BERT-HateXplain Checkpoint (R0)}
+\label{sec:r0}
+
+The authors released a trained BERT-HateXplain checkpoint~\cite{hatexplaincheckpoint}, loaded at the revision that
+the code pins (e487c81). Our pipeline evaluates it (R0, last row of Table~\ref{tab:table5}): macro-F1 is
+\tfiveRzeroMacroFOne{} [\rzeroMacroFOneLo, \rzeroMacroFOneHi] against \paperBertHxMacroFOne{} in the paper, and AUROC
+\tfiveRzeroAuroc, \tfiveRzeroAurocDeltaPaper{} from the paper. Its explanations are more plausible than the paper
+reports for BERT-HateXplain (token F1 \tfiveRzeroTokenFOne{} against \paperBertHxTokenFOne, AUPRC \tfiveRzeroAuprc{}
+against \paperBertHxAuprc) and its sufficiency is lower (\tfiveRzeroSuff{} against \paperBertHxSuff), which is better.
+Nothing documents this checkpoint as the model behind AAAI Table~5, and R0 has no seeds and no two-class version for the
+bias metrics. We therefore use it as a reference run of our BERT evaluation path on the authors' own weights (the path
+itself was checked against the original code), not as a reproduction verdict.
+
+\subsection{Ablation: The Effect of Attention Supervision Alone}
+\label{sec:ablation}
+
+% The two families side by side, each half one column wide: stacked, they would be taller than a column.
+\begin{table*}[t]
+\caption{Ablation: BiRNN-HateXplain (left) and BERT-HateXplain (right) with attention supervision (\code{as\_run}, the
+original code, $\lambda = 100$) against the same configuration without it ($\lambda = 0$), mean over three seeds with
+the standard deviation under it; C is the number of classes of the runs, $\Delta$ the difference of the unrounded seed
+means (so it can differ by 0.001 from that of the printed means), with its paired bootstrap interval (\welch: Welch
+over seeds). Rows with ``no empty'' leave out the toxic test posts whose comprehensiveness input is empty (for the word
+models, those of at most five words; Section~\ref{sec:errors}); Dav.: Davidson-test, and ``no RT/URL'' its tweets
+without retweet markers or links (Section~\ref{sec:davidson}); Suff.$\downarrow$: lower is better.}
+\label{tab:ablation}
+\centering
+\scriptsize
+\stackedcells
+\setlength{\tabcolsep}{2.4pt}
+\begin{minipage}[t]{\columnwidth}
+\centering
+\input{generated/tab_ablation_birnn.tex}
+\end{minipage}\hfill
+\begin{minipage}[t]{\columnwidth}
+\centering
+\input{generated/tab_ablation_bert.tex}
+\end{minipage}
+\end{table*}
+
+As the authors' best-model files configure them (Table~\ref{tab:hyperparams}), the two models of each pair of AAAI
+Table~5 differ in more than supervision, so their difference is not the effect of the rationales alone.
+Table~\ref{tab:ablation} isolates that effect: the same configuration of BiRNN-HateXplain, and of BERT-HateXplain, is
+trained with and without the attention loss. For BiRNN, supervision raises every plausibility metric (token F1
+\birnnAblTokenFOneDiff{} [\birnnAblTokenFOneLo, \birnnAblTokenFOneHi], AUPRC \birnnAblAuprcDiff, IOU F1
+\birnnAblIouFOneDiff), across seeds as well (Table~\ref{tab:sensitivity}: every Welch and seed-paired interval of the
+three excludes zero), while macro-F1 changes by \birnnAblMacroFOneDiff{} with an interval
+[\birnnAblMacroFOneLo, \birnnAblMacroFOneHi] that holds zero. Of the pair's differences, supervision therefore accounts
+for \birnnPairTokenFOneSup{} of the \birnnPairTokenFOneTotal{} in token F1 and \birnnPairAuprcSup{} of the
+\birnnPairAuprcTotal{} in AUPRC. The configuration (hidden size, dropout, trained embeddings) accounts for the rest
+(\birnnPairTokenFOneConfig{} and \birnnPairAuprcConfig) and for the GMB-BNSP difference (\birnnPairGmbBnspConfig, Welch
+[\birnnPairGmbBnspConfigWelchLo, \birnnPairGmbBnspConfigWelchHi], against \birnnPairGmbBnspSup{} for supervision), while
+the GMB-Sub difference comes with supervision (\birnnPairGmbSubSup, against \birnnPairGmbSubConfig{} for the
+configuration). These are point estimates of a sequential split, with supervision measured in BiRNN-HateXplain's
+configuration (no run supervises BiRNN-Attn's), and the configuration's steps have Welch intervals only, since the two
+architectures do not pair by seed (Section~\ref{sec:metrics}). The macro-F1 difference (\birnnPairMacroFOneTotal) cannot
+be split: neither the configuration's step (\birnnPairMacroFOneConfig, Welch
+[\birnnPairMacroFOneConfigWelchLo, \birnnPairMacroFOneConfigWelchHi]) nor supervision's (\birnnPairMacroFOneSup)
+excludes zero. Comprehensiveness is lower with supervision in these runs (\birnnAblCompDiff{}
+[\birnnAblCompLo, \birnnAblCompHi]) but within the variation between seeds (Welch
+[\birnnAblCompWelchLo, \birnnAblCompWelchHi], seed-paired [\birnnAblCompSeedLo, \birnnAblCompSeedHi]). GMB-Sub rises by
+\birnnAblGmbSubDiff{} [\birnnAblGmbSubLo, \birnnAblGmbSubHi]\welch, the one bias difference whose Welch interval
+excludes zero, but its seed-paired interval does not ([\birnnAblGmbSubSeedLo, \birnnAblGmbSubSeedHi]); the BPSN interval
+is too wide to say anything. Supervision thus makes the attention more plausible without a measurable gain or loss in
+classification, which is a cleaner statement than AAAI Table~5 allows. On Davidson it does not help: the three-class
+difference holds zero (\birnnAblDavMacroFOneDiff{} [\birnnAblDavMacroFOneLo, \birnnAblDavMacroFOneHi]), and the
+two-class model loses binary macro-F1 on this test set (\birnnAblDavBinMacroFOneDiff{}
+[\birnnAblDavBinMacroFOneLo, \birnnAblDavBinMacroFOneHi]; across seeds Welch
+[\birnnAblDavBinMacroFOneWelchLo, \birnnAblDavBinMacroFOneWelchHi] excludes zero, though the seed-paired interval
+[\birnnAblDavBinMacroFOneSeedLo, \birnnAblDavBinMacroFOneSeedHi] does not). The loss comes from the decision threshold
+rather than from a worse ranking: the supervised model's accuracy is lower (\davBirnnHxAsRunTwoAllAcc{} against
+\davBirnnHxUnsupTwoAllAcc{} without supervision, on a mostly toxic test split), while its binary AUROC, which does not
+depend on a threshold, is not (\davBirnnHxAsRunTwoAllBinAuroc{} against \davBirnnHxUnsupTwoAllBinAuroc).
+
+For BERT-HateXplain (Table~\ref{tab:ablation}, right), supervision raises every plausibility metric, across seeds as
+well (Table~\ref{tab:sensitivity-bert}: every Welch and seed-paired interval of the three excludes zero): token F1 by
+\bertAblTokenFOneDiff{} [\bertAblTokenFOneLo, \bertAblTokenFOneHi] and AUPRC by \bertAblAuprcDiff{}
+[\bertAblAuprcLo, \bertAblAuprcHi], far more than for BiRNN on this test set, and IOU F1 by \bertAblIouFOneDiff{}
+[\bertAblIouFOneLo, \bertAblIouFOneHi]\welch. Macro-F1 changes by \bertAblMacroFOneDiff{} with an interval
+[\bertAblMacroFOneLo, \bertAblMacroFOneHi] that holds zero. Of the pair's differences, supervision accounts for
+\bertPairTokenFOneSup{} of the \bertPairTokenFOneTotal{} in token F1 and \bertPairAuprcSup{} of the
+\bertPairAuprcTotal{} in AUPRC, and the configuration (learning rate, class weights) for most of the GMB-Sub and
+GMB-BPSN differences (\bertPairGmbSubConfig{} and \bertPairGmbBpsnConfig, Welch
+[\bertPairGmbSubConfigWelchLo, \bertPairGmbSubConfigWelchHi] and
+[\bertPairGmbBpsnConfigWelchLo, \bertPairGmbBpsnConfigWelchHi], against \bertPairGmbSubSup{} and \bertPairGmbBpsnSup{}
+for supervision), point estimates of the same sequential split. Unlike BiRNN's, BERT's faithfulness improves with
+supervision on this test set: comprehensiveness rises by \bertAblCompDiff{} [\bertAblCompLo, \bertAblCompHi] and
+sufficiency changes by \bertAblSuffDiff{} [\bertAblSuffLo, \bertAblSuffHi], which is better since lower is better.
+Across seeds only the comprehensiveness gain's Welch interval excludes zero ([\bertAblCompWelchLo, \bertAblCompWelchHi];
+seed-paired [\bertAblCompSeedLo, \bertAblCompSeedHi]), and both of sufficiency's hold zero
+([\bertAblSuffWelchLo, \bertAblSuffWelchHi], [\bertAblSuffSeedLo, \bertAblSuffSeedHi]). No GMB interval, Welch or
+seed-paired, excludes zero. As for BiRNN, supervision thus makes the attention more plausible without a measurable
+change in macro-F1. On Davidson it helps BERT on the full split of this test set, on three classes
+(\bertAblDavMacroFOneDiff{} [\bertAblDavMacroFOneLo, \bertAblDavMacroFOneHi]) and as a binary detector
+(\bertAblDavBinMacroFOneDiff{} [\bertAblDavBinMacroFOneLo, \bertAblDavBinMacroFOneHi]), where its binary AUROC is higher
+too (\davBertHxAsRunTwoAllBinAuroc{} against \davBertHxUnsupTwoAllBinAuroc), but neither gain holds across seeds (Welch
+[\bertAblDavMacroFOneWelchLo, \bertAblDavMacroFOneWelchHi] and
+[\bertAblDavBinMacroFOneWelchLo, \bertAblDavBinMacroFOneWelchHi]; the seed-paired intervals hold zero as well).

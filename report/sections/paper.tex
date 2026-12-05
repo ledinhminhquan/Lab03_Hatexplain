@@ -1,0 +1,194 @@
+\section{Paper Analysis: The HateXplain Method}
+\label{sec:paper}
+
+\subsection{Problem and Proposed Method}
+\label{sec:paper-problem}
+
+HateXplain~\cite{mathew2021hatexplain} addresses two shortcomings of earlier hate speech resources: they label only
+the class of a post, so models cannot be checked on \emph{why} they decide, and they rarely record whom a post
+targets, so bias towards communities cannot be measured. The paper contributes a dataset in which each post has
+three annotations (the class: hate, offensive or normal; the target communities; and, for toxic posts, token-level
+rationales), and a training method that uses the rationales. The rationales are turned into a \emph{ground-truth
+attention} distribution over the tokens, and models that expose an attention vector are trained to make it close to
+that distribution, with a weight $\lambda$ on the extra loss. The supervised models are named
+BiRNN-HateXplain and BERT-HateXplain. What sets the work apart from prior detectors is that explanation is part of
+both training and evaluation: every model is scored on performance, bias and explainability, and the paper's message
+is that the best classifier does not necessarily give the most plausible or faithful explanations (its best
+classifier, BERT-HateXplain, is also the least biased).
+
+\subsection{Related Work and the Baselines of the Paper}
+\label{sec:paper-baselines}
+
+The paper situates itself among hate speech datasets that conflate hate and offence or lack rationales: its Table~2
+sets HateXplain against four datasets (Waseem and Hovy~\cite{waseem2016hateful}, Davidson
+et al.~\cite{davidson2017automated}, Founta et al.~\cite{founta2018large} and Ousidhoum
+et al.~\cite{ousidhoum2019multilingual}), of which only Ousidhoum et al.'s records targets and none has rationales. On
+the explanation side it builds on human rationales~\cite{zaidan2007using}, on rationales generated without annotation
+(Yessenalina et al.~\cite{yessenalina2010automatically}; Lei et al.~\cite{lei2016rationalizing}) and on the ERASER
+metrics~\cite{deyoung2020eraser}. It compares four architectures, each trained on labels only.
+CNN-GRU~\cite{zhang2018detecting}, which the paper modifies to windows of two, three and four tokens (100 filters
+each), feeds its one-dimensional convolutions to a gated recurrent unit (GRU)~\cite{cho2014learning} layer, whose
+max-pooled states pass through one fully connected layer. A bidirectional recurrent network
+(BiRNN)~\cite{schuster1997bidirectional} passes its last hidden state through two fully connected layers. BiRNN with an
+attention layer (BiRNN-Attn)~\cite{liu2016attention} and BERT~\cite{devlin2019bert} complete the set. The two models
+with attention also get a rationale-supervised version; the other two cannot have one, since they expose no attention.
+Explanations are extracted either from the attention weights ([Attn]) or with LIME~\cite{ribeiro2016lime} ([LIME]); the
+latter also covers the two models without attention.
+
+\subsection{Models and Theory}
+\label{sec:paper-theory}
+
+\textbf{Inputs and outputs.} A post is a token sequence $x = (w_1, \dots, w_T)$ with $T \le 128$. The model outputs
+class probabilities $\hat y = \mathrm{softmax}(z)$ over $\{$hate, normal, offensive$\}$ (two classes, toxic and
+non-toxic, for the bias evaluation) and a token importance vector, the attention $\alpha \in \Delta^{T-1}$.
+
+\textbf{Ground-truth attention.} For a toxic post, each of the $K$ annotators who marked a rationale gives a binary
+mask $r^{(k)} \in \{0, 1\}^T$ over the tokens. The $K$ masks are averaged and passed through a softmax with temperature
+$\tau$, so that the target sums to one like an attention vector and concentrates on the rationale as $\tau$ decreases:
+\begin{equation}
+\bar r = \frac{1}{K} \sum_{k=1}^{K} r^{(k)}, \qquad
+g_t = \frac{\exp(\bar r_t / \tau)}{\sum_{s=1}^{T} \exp(\bar r_s / \tau)} .
+\label{eq:gt}
+\end{equation}
+For a normal post the target is uniform, $g_t = 1/T$. The paper says that $\tau$ is tuned on the validation set but
+does not report its value.
+
+\textbf{BiRNN-Attn.} Word embeddings feed a bidirectional long short-term memory (LSTM)
+network~\cite{hochreiter1997long}. Its state at token $t$, $h_t = [\overrightarrow{h}_t; \overleftarrow{h}_t]$, is
+scored against a learnt context vector $q$, and the scores are normalised into the attention:
+\begin{equation}
+\begin{split}
+u_t &= \tanh(W h_t + b), \quad \alpha_t = \frac{\exp(u_t^{\top} q)}{\sum_{s} \exp(u_s^{\top} q)}, \\
+v &= \sum_{t} \alpha_t h_t ,
+\end{split}
+\label{eq:attention}
+\end{equation}
+and the sentence vector $v$ passes through two fully connected layers to the logits $z$.
+
+\textbf{BERT.} BERT-base~\cite{devlin2019bert} stacks twelve layers of twelve self-attention heads, and a
+classification layer is fine-tuned on its \code{[CLS]} representation. Head $n$ of a layer turns query--key
+products into a matrix $A^{(n)}$ over the WordPiece tokens whose rows are softmax distributions. The attention to be
+supervised is the \code{[CLS]} row of $A^{(n)}$ in the last layer, for each head of a set $\mathcal{S}$ of
+supervised heads, and the attention loss averages their cross-entropies with the ground truth:
+\begin{equation}
+\alpha^{(n)} = A^{(n)}_{\mathrm{CLS},\,:}, \qquad
+L_{\mathrm{att}} = \frac{1}{|\mathcal{S}|} \sum_{n \in \mathcal{S}}
+  \Bigl( -\sum_{t=1}^{T} g_t \log \alpha^{(n)}_t \Bigr).
+\label{eq:bert}
+\end{equation}
+The arXiv appendix lists 1, 6 or 12 supervised heads as candidates~\cite{mathew2022hatexplainarxiv}; the authors'
+configuration file supervises six, and their code sums the six losses instead of averaging them
+(Section~\ref{sec:quirks}). The ground truth lives on WordPiece tokens: in the authors' code, each run of equal
+rationale value is tokenised on its own and all of its sub-tokens take that value.
+
+\textbf{Objective.} Classification uses cross-entropy $L_{\mathrm{pred}}$, and the attention is trained by the
+cross-entropy between the ground truth and the model's attention (for BERT, \eqr{eq:bert}):
+\begin{equation}
+\begin{split}
+L &= L_{\mathrm{pred}} + \lambda L_{\mathrm{att}}, \\
+L_{\mathrm{att}} &= -\sum_{t=1}^{T} g_t \log \alpha_t = \mathrm{KL}(g \,\Vert\, \alpha) + H(g) ,
+\end{split}
+\label{eq:objective}
+\end{equation}
+where KL is the Kullback--Leibler divergence, $H(g)$ the entropy of $g$ and $\log$ the natural logarithm (so entropies
+and divergences are in nats). Since $H(g)$ does not depend on the model, minimising $L_{\mathrm{att}}$ moves $\alpha$
+towards $g$. The paper reports $\lambda = 100$ as the best value for both supervised models, chosen on validation
+performance.
+
+\subsection{Evaluation Metrics}
+\label{sec:paper-metrics}
+
+\textbf{Performance.} Accuracy, macro-F1 (the unweighted mean of the per-class F1) and AUROC, the area under the ROC
+curve of the class probabilities (the code averages one-vs-one AUCs over class pairs), measure how well the class of a
+post is recovered. Macro-F1 weighs the smaller hate and offensive classes, which moderation must catch, as much as the
+normal one, and AUROC needs no threshold, which each platform sets for itself.
+
+\textbf{Bias.} The test posts are reduced to toxic versus non-toxic. For each of the ten target communities $c$, three
+AUCs are computed on different subsets~\cite{borkan2019nuanced}. \emph{Subgroup} uses the posts that mention $c$: can
+the model separate toxic from non-toxic within the community? \emph{BPSN} sets the non-toxic posts that mention $c$
+against the toxic posts that do not; low values mean false positives triggered by the community. \emph{BNSP} sets the
+toxic posts that mention $c$ against the non-toxic posts that do not; low values mean missed toxicity. Each is
+summarised over the $N = 10$ communities by the generalised mean of bias AUCs (GMB) of the Jigsaw
+competition~\cite{jigsawbias}, with its $p = -5$, where $\mathrm{AUC}_c$ is the AUC of community $c$:
+\begin{equation}
+\mathrm{GMB} = \Bigl( \frac{1}{N} \sum_{c=1}^{N} \mathrm{AUC}_c^{\,p} \Bigr)^{1/p},
+\label{eq:gmb}
+\end{equation}
+which is pulled towards the worst community, so one poorly served group lowers the score. They matter here because a
+model that takes an identity term for toxicity silences the communities it should protect.
+
+\textbf{Explainability.} Following ERASER~\cite{deyoung2020eraser}, the predicted rationale $\hat r_i$ of post $x_i$
+is its five highest-scoring tokens, the average length of a human span. \emph{Plausibility} compares it with the
+annotators' rationale: token F1 (precision and recall over tokens), IOU F1 (an F1 over spans, in which a predicted
+span counts as a match when its intersection over union, IOU, with a human span exceeds one half; the ERASER code
+accepts equality) and the area under the precision--recall curve of the soft token scores (AUPRC).
+\emph{Faithfulness} asks whether the model relies on its rationale: with $j$ the predicted class and $m(\cdot)_j$ the
+model's probability of it,
+\begin{equation}
+\mathrm{comp} = m(x_i)_j - m(x_i \mathbin{\backslash} \hat r_i)_j, \qquad \mathrm{suff} = m(x_i)_j - m(\hat r_i)_j .
+\label{eq:faithfulness}
+\end{equation}
+High comprehensiveness means that removing the rationale hurts the prediction; low sufficiency means that the
+rationale alone keeps it. Plausibility suits a task whose moderators check a decision against their own reading of the
+post, and faithfulness one in which an explanation that the model does not use would mislead them; the two can
+disagree.
+
+\subsection{Datasets and Experiments}
+\label{sec:paper-data}
+
+The posts come from Twitter and Gab, sampled with a lexicon that merges those of Davidson
+et al.~\cite{davidson2017automated}, Ousidhoum et al.~\cite{ousidhoum2019multilingual} and Mathew
+et al.~\cite{mathew2019spread}; reposts, duplicates and posts with links or media were left out, and user names were
+replaced by a \code{<user>} token. Each post was annotated by three Amazon Mechanical Turk workers selected in a pilot
+round, and the class is the majority vote. Of the 20{,}148 annotated posts (9{,}055 from Twitter, 11{,}093 from Gab),
+919 received three different classes and were dropped, leaving 19{,}229 posts: 5{,}935 hate (30.9\%), 5{,}480 offensive
+(28.5\%) and 7{,}814 normal (40.6\%). The hateful posts come mostly from Gab (88\%); the Twitter part holds only 708
+of them (Table~3 of~\cite{mathew2021hatexplain}; Table~4 of arXiv~v2). Agreement is moderate (Krippendorff's
+$\alpha = 0.46$). Two or three annotators marked rationales on each toxic post, and the ten communities that are
+targets in at least one hundred posts form the bias evaluation. The data are split 8:1:1, stratified by class; the
+validation set serves for hyperparameter choice and the test set for reporting. Non-BERT models use 300-dimensional
+GloVe vectors trained on 840B tokens of Common Crawl~\cite{pennington2014glove,glove840b}, posts are cut at 128 tokens,
+and training uses Adam~\cite{kingma2015adam} with a learning rate of $10^{-3}$ (non-BERT) or $2 \times 10^{-5}$ (BERT).
+The paper gives an LSTM hidden size of 64 for BiRNN-Attn and 128 for BiRNN; the arXiv appendix lists the hyperparameter
+grid (arXiv~v2, Table~7). The paper reports neither its hardware nor its software, nor the number of epochs, the batch
+size, the number of runs or seeds, the final $\tau$, or its final choices within the arXiv grid (supervised heads,
+dropout rates, frozen or trained embeddings).
+
+\subsection{Results and Discussion of the Paper}
+\label{sec:paper-results}
+
+AAAI Table~5 (arXiv~v2 Table~6) reports one number per model and metric. BERT-HateXplain [Attn] has the best
+performance and bias scores (macro-F1 \paperBertHxMacroFOne, GMB-Sub \paperBertHxGmbSub), while BiRNN-HateXplain [Attn]
+has the most plausible explanations (token F1 \paperBirnnHxTokenFOne, AUPRC \paperBirnnHxAuprc). Its two baselines
+without attention classify worse than every attention model (macro-F1 \paperCnnGruMacroFOne{} for CNN-GRU and
+\paperBirnnMacroFOne{} for BiRNN, against \paperBirnnAttnMacroFOne{} to \paperBertHxMacroFOne), yet the paper names
+CNN-GRU [LIME] the best on sufficiency (\paperCnnGruSuff) and BERT-HateXplain [LIME] the best on comprehensiveness
+(0.500): the best classifier falls short on plausibility and sufficiency, but not on comprehensiveness. The authors
+conclude that rationale supervision slightly improves performance and reduces unintended bias, that LIME explanations
+are more faithful than attention, and that performance alone does not identify the best model. They also report that
+raising $\lambda$ improves performance, plausibility and sufficiency at the cost of comprehensiveness, and they name the
+lack of external context (user profile, history) and the restriction to English as limitations. The paper's strengths
+are a dataset that, unlike the others of its Table~2, annotates the class and the targets of every post and the
+rationales of every toxic one; an evaluation on three axes rather than on accuracy alone; public data and code with a
+released checkpoint; and a per-community breakdown of bias (its Fig.~3).
+
+Read against its own table, the evidence is thinner than the conclusions. The gains from supervision are small (macro-F1
+\paperBirnnAttnMacroFOne{} to \paperBirnnHxMacroFOne{} for BiRNN, \paperBertMacroFOne{} to \paperBertHxMacroFOne{} for
+BERT) and come with no reported spread, number of runs or intervals. The bias claim does not hold on every metric:
+BiRNN-HateXplain has a lower GMB-BPSN than BiRNN-Attn (\paperBirnnHxGmbBpsn{} against \paperBirnnAttnGmbBpsn), and, by
+the paper's Fig.~3, a lower GMB-Sub as well (Section~\ref{sec:repro}). For BERT, supervision lowers the plausibility of
+attention explanations (token F1 \paperBertTokenFOne{} to \paperBertHxTokenFOne), as the paper itself acknowledges. On
+BiRNN its effect is the opposite (\paperBirnnAttnTokenFOne{} to \paperBirnnHxTokenFOne). Sufficiency of attention
+explanations, where lower is better, worsens with supervision in both families (\paperBertSuff{} to \paperBertHxSuff{}
+for BERT, \paperBirnnAttnSuff{} to \paperBirnnHxSuff{} for BiRNN); with LIME it improves for BERT (0.008 to 0.004) and
+stays at $-0.075$ for BiRNN. This sits uneasily, without strictly contradicting it, with the paper's report that
+raising a positive $\lambda$ improves sufficiency. Finally, in the authors' configuration files the two models of each
+pair differ in more than the supervision: BiRNN-Attn and BiRNN-HateXplain in hidden size, dropout and trained embeddings
+(which also decide whether the row shift of Section~\ref{sec:quirks} can be undone), BERT and BERT-HateXplain in
+learning rate and class weights (Section~\ref{sec:models}). The table therefore does not isolate the effect of the
+rationales. Beyond the limitations the authors name, the paper leaves open how to choose $\lambda$ and $\tau$ for the
+quality of the explanations rather than for performance (its footnote~15 notes that the dataset allows this) and whether
+rationale supervision helps a pre-trained transformer at all. Our ablation (Section~\ref{sec:ablation}) measures what
+the supervision itself adds for BiRNN and for BERT-HateXplain, and Option~2 (Sections~\ref{sec:method}
+and~\ref{sec:option2}) shows how plausibility moves with the loss, $\lambda$ and $\tau$; how to choose $\lambda$ and
+$\tau$ for the quality of the explanations stays open (Section~\ref{sec:option2-future}).

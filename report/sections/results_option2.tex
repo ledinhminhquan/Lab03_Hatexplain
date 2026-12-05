@@ -1,0 +1,298 @@
+\subsection{Option 2: Results of the Repair}
+\label{sec:option2}
+
+This subsection gives the results of the repair of Section~\ref{sec:method}, compared as registered in
+Section~\ref{sec:option2-design}.
+
+\begin{table*}[t]
+\caption{Option 2: \code{proposed} (both repairs) against \code{as\_run} (the original code), three-class test scores
+unless C says two classes, mean over three seeds with the standard deviation in smaller type. $\Delta$ is the difference
+of the unrounded means (so it can differ by 0.001 from that of the printed means), with its paired bootstrap 95\%
+interval (\welch: Welch interval over seeds). BiRNN-HateXplain above, BERT-HateXplain below, each with the
+registered main comparison at $\lambda = 100$ on the left and the secondary comparison, each arm at the $\lambda^*$
+chosen on validation, on the right. Rows with ``no empty'' leave out the toxic test posts whose comprehensiveness input
+is empty (for the word models, those of at most five words; Section~\ref{sec:errors}); Dav.: Davidson-test, and
+``no RT/URL'' its tweets without retweet markers or links (Section~\ref{sec:davidson});
+Suff.$\downarrow$: lower is better. The last row of each family: the decision rule of Section~\ref{sec:option2-design}
+applied to each comparison; only its left cell is the registered outcome, and ``improvement'' is its only registered
+label.}
+\label{tab:option2-main}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_option2_main_birnn.tex}
+\par\smallskip
+\input{generated/tab_option2_main_bert.tex}
+\end{table*}
+
+\begin{table*}[t]
+\caption{The $2 \times 2$ design at $\lambda = 100$ (three classes), BiRNN-HateXplain above and BERT-HateXplain
+below. In each family, the upper part gives the four arms, mean over three seeds with the standard deviation under it
+(Loss: the original attention loss, or CE, which repairs B1; $\tau = 0.2$ repairs B2), and the lower part the effect of
+each repair with its paired 95\% interval under it, from the unrounded means of the arms: a main effect averages over
+the two levels of the other repair, and the interaction is the effect of B1 with B2 repaired minus its effect without.
+Suff.$\downarrow$: lower is better.}
+\label{tab:option2-2x2}
+\centering
+\scriptsize
+\stackedcells
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_option2_2x2_birnn.tex}
+\par\smallskip
+\input{generated/tab_option2_2x2_bert.tex}
+\end{table*}
+
+% Both families' figures together are taller than a top float may be: the figure may take a page of its own.
+\begin{figure*}[!tp]
+\centering
+\input{generated/fig_option2_arms_birnn.tex}
+\par\smallskip
+\input{generated/fig_option2_arms_bert.tex}
+\caption{The four arms of Option 2 at $\lambda = 100$ (top row of each family: mean and standard deviation over
+seeds) and the paired differences with their 95\% intervals (bottom row; black line: no difference; grey line on
+macro-F1: the $-\decisionMargin$ margin of the decision rule). BiRNN-HateXplain above, BERT-HateXplain below.}
+\label{fig:option2-arms}
+\end{figure*}
+
+\subsubsection{Results and explanation}
+\label{sec:option2-results}
+
+\textbf{The registered outcome for BiRNN.} At $\lambda = 100$ (Table~\ref{tab:option2-main}, top left;
+Table~\ref{tab:option2-2x2} lists all four arms), the repair raises token F1 by \birnnMainTokenFOneDiff{}
+[\birnnMainTokenFOneLo, \birnnMainTokenFOneHi] and AUPRC by \birnnMainAuprcDiff{}
+[\birnnMainAuprcLo, \birnnMainAuprcHi], but changes macro-F1 by \birnnMainMacroFOneDiff{}
+[\birnnMainMacroFOneLo, \birnnMainMacroFOneHi]. The lower end of that interval is below $-\decisionMargin$, so the
+registered rule is \birnnMainOutcome; since the whole interval lies below zero, the descriptive label is
+\emph{\birnnMainVerdict}. IOU F1, the third plausibility metric of the hypothesis, shows no change
+(\birnnMainIouFOneDiff{} [\birnnMainIouFOneLo, \birnnMainIouFOneHi]\welch). This is the result of Option~2 for BiRNN,
+and it holds on this test set for these three seeds, since the paired intervals hold the trained models fixed. Across
+seeds (Table~\ref{tab:sensitivity}) none of the three decision metrics excludes zero, whether the seeds are treated as
+independent (Welch: macro-F1 [\birnnMainMacroFOneWelchLo, \birnnMainMacroFOneWelchHi], token F1
+[\birnnMainTokenFOneWelchLo, \birnnMainTokenFOneWelchHi], AUPRC [\birnnMainAuprcWelchLo, \birnnMainAuprcWelchHi]) or
+paired (macro-F1 [\birnnMainMacroFOneSeedLo, \birnnMainMacroFOneSeedHi], token F1
+[\birnnMainTokenFOneSeedLo, \birnnMainTokenFOneSeedHi], AUPRC [\birnnMainAuprcSeedLo, \birnnMainAuprcSeedHi]). Applied
+to either kind, the rule's outcome stays the same (\birnnMainWelchOutcome; seed-paired: \birnnMainSeedOutcome), but the
+label becomes \emph{\birnnMainWelchVerdict} (seed-paired: \emph{\birnnMainSeedVerdict}), so the trade-off is not shown
+beyond these seeds.
+
+\textbf{The secondary analysis for BiRNN.} On the validation set, \code{as\_run} peaks at
+$\lambda^* = \birnnLambdaStarAsRun$ (validation macro-F1 \birnnValAsRunLamOne, \birnnValAsRunLamTen,
+\birnnValAsRunLamHundred{} at $\lambda = 1, 10, 100$) and \code{proposed} at $\lambda^* = \birnnLambdaStarProposed$
+(\birnnValProposedLamOne, \birnnValProposedLamTen, \birnnValProposedLamHundred). With each arm at its $\lambda^*$
+(Table~\ref{tab:option2-main}, top right), token F1 rises by \birnnCondTokenFOneDiff{}
+[\birnnCondTokenFOneLo, \birnnCondTokenFOneHi], AUPRC by \birnnCondAuprcDiff{} [\birnnCondAuprcLo, \birnnCondAuprcHi],
+and macro-F1 changes by \birnnCondMacroFOneDiff{} [\birnnCondMacroFOneLo, \birnnCondMacroFOneHi]: the same rule is
+\birnnCondOutcome{} in this secondary comparison. This secondary result does not replace the registered one; it shows
+where the cost at $\lambda = 100$ comes from. The growth of the gain from $\lambda = 100$ to $\lambda^*$ comes from
+\code{as\_run}, whose plausibility falls at its smaller $\lambda^*$ (token F1 \birnnCondTokenFOneAsRun{} against
+\birnnMainTokenFOneAsRun, AUPRC \birnnCondAuprcAsRun{} against \birnnMainAuprcAsRun), while \code{proposed} keeps its
+own (\birnnCondTokenFOneProposed{} against \birnnMainTokenFOneProposed); what $\lambda^* = \birnnLambdaStarProposed$
+gives the repair is its macro-F1 back (\birnnCondMacroFOneProposed{} against \birnnMainMacroFOneProposed). The corrected
+loss reaches at $\lambda = \birnnLambdaStarProposed$ the plausibility that the original loss needs $\lambda = 100$ for.
+Both kinds of interval over the seeds support this result. Token F1 (Welch
+[\birnnCondTokenFOneWelchLo, \birnnCondTokenFOneWelchHi], seed-paired
+[\birnnCondTokenFOneSeedLo, \birnnCondTokenFOneSeedHi]) and AUPRC ([\birnnCondAuprcWelchLo, \birnnCondAuprcWelchHi],
+[\birnnCondAuprcSeedLo, \birnnCondAuprcSeedHi]) exclude zero, and the rule is met on both (\birnnCondWelchOutcome,
+\birnnCondSeedOutcome), but narrowly with Welch: its macro-F1 interval starts at \birnnCondMacroFOneWelchLo, only just
+above the margin, where the seed-paired interval ([\birnnCondMacroFOneSeedLo, \birnnCondMacroFOneSeedHi]) clears it. It
+has costs as well: IOU F1 shows no change at $\lambda^*$ either (\birnnCondIouFOneDiff{}
+[\birnnCondIouFOneLo, \birnnCondIouFOneHi]\welch, an interval that just reaches zero), comprehensiveness is lower in
+these runs (\birnnCondCompDiff{} [\birnnCondCompLo, \birnnCondCompHi]) though within the variation between seeds (Welch
+[\birnnCondCompWelchLo, \birnnCondCompWelchHi], seed-paired [\birnnCondCompSeedLo, \birnnCondCompSeedHi]), sufficiency
+improves (\birnnCondSuffDiff, on both kinds of interval as well), and no GMB interval of any kind excludes zero.
+
+\textbf{Which repair does what for BiRNN.} The $2 \times 2$ design (Table~\ref{tab:option2-2x2},
+Fig.~\ref{fig:option2-arms}) separates the two repairs. The main effect of B1 (the CE loss) raises token F1 by
+\birnnEffBOneMainTokenFOneDiff{} [\birnnEffBOneMainTokenFOneLo, \birnnEffBOneMainTokenFOneHi] and AUPRC by
+\birnnEffBOneMainAuprcDiff{}, and changes macro-F1 by \birnnEffBOneMainMacroFOneDiff{}
+[\birnnEffBOneMainMacroFOneLo, \birnnEffBOneMainMacroFOneHi]. The main effect of B2 (the temperature) lowers all three:
+token F1 \birnnEffBTwoMainTokenFOneDiff, AUPRC \birnnEffBTwoMainAuprcDiff, macro-F1 \birnnEffBTwoMainMacroFOneDiff{}
+[\birnnEffBTwoMainMacroFOneLo, \birnnEffBTwoMainMacroFOneHi]. The interaction is positive on token F1
+(\birnnEffInteractionTokenFOneDiff{} [\birnnEffInteractionTokenFOneLo, \birnnEffInteractionTokenFOneHi]): the sharp
+target costs less token F1 with the correct loss (\birnnEffBTwoWithCeTokenFOneDiff) than with the original one
+(\birnnEffBTwoWithFaithfulTokenFOneDiff), but it never helps. These are paired intervals: like the main comparison's,
+they hold on this test set for these seeds. Across seeds, Table~\ref{tab:sensitivity} gives the simple effects with both
+kinds of interval. On both kinds, B1 raises token F1 and AUPRC at either temperature (token F1 at $\tau = 1$: Welch
+[\birnnEffBOneAtTauOneTokenFOneWelchLo, \birnnEffBOneAtTauOneTokenFOneWelchHi], seed-paired
+[\birnnEffBOneAtTauOneTokenFOneSeedLo, \birnnEffBOneAtTauOneTokenFOneSeedHi]), and B2 lowers them with the original loss
+([\birnnEffBTwoWithFaithfulTokenFOneWelchLo, \birnnEffBTwoWithFaithfulTokenFOneWelchHi],
+[\birnnEffBTwoWithFaithfulTokenFOneSeedLo, \birnnEffBTwoWithFaithfulTokenFOneSeedHi]). B2's loss with the CE loss
+([\birnnEffBTwoWithCeTokenFOneWelchLo, \birnnEffBTwoWithCeTokenFOneWelchHi],
+[\birnnEffBTwoWithCeTokenFOneSeedLo, \birnnEffBTwoWithCeTokenFOneSeedHi]), and each simple effect on macro-F1, hold zero
+on both kinds; the main effects and the interaction have paired intervals only. B1's plausibility gain excludes zero
+across seeds at either temperature and B2 adds none, so the gain of both repairs at $\lambda = 100$ comes from B1 alone.
+
+\begin{table}[!t]
+\caption{Attention on the test posts, mean over three seeds (standard deviations in Fig.~\ref{fig:attention});
+entropies and KL in nats, Mass and $\max g$ as fractions of one. Toxic posts: entropy of the attention $a$ (the
+$\alpha$ of \eqr{eq:attention} for BiRNN; for BERT the mean of the twelve \code{[CLS]} rows of \eqr{eq:bert}, which the
+explanation uses) and of the target $g$, $\mathrm{KL}(g \Vert a)$, attention mass on the annotators' rationale (Mass),
+largest target weight ($\max g$). Normal posts: entropy of $a$ and $\mathrm{KL}(u \Vert a)$ to the uniform target $u$
+(mean $\log T$ over these posts: \birnnAttAsRunNormalLogN{} over BiRNN's word tokens, \bertAttAsRunNormalLogN{} over
+BERT's WordPieces).}
+\label{tab:attention}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\input{generated/tab_attention_birnn.tex}
+\par\smallskip
+\input{generated/tab_attention_bert.tex}
+\end{table}
+
+\textbf{Mechanism for BiRNN.} The attention statistics (Table~\ref{tab:attention}; Fig.~\ref{fig:attention} in the
+appendix) match the analysis of B1 and B2. With the CE loss and the flat original target, attention follows its target
+almost exactly ($\mathrm{KL}(g \Vert a)$ \birnnAttBOneOnlyKl{} for \code{b1\_only} against
+\birnnAttAsRunKl{} for \code{as\_run}), which spreads it (mass on the rationale \birnnAttBOneOnlyMass{} against
+\birnnAttAsRunMass) yet raises plausibility: token F1 and AUPRC depend on the \emph{ranking} of the tokens, and a flat
+target that still ranks the rationale first orders the whole post correctly, while the near-linear original loss
+concentrates on a few tokens and leaves the rest of the ranking unconstrained. The training loss of \code{b1\_only}, the
+true cross-entropy under the same flat target, is as flat as the original loss of Section~\ref{sec:option2-limitation}
+because it starts near its floor: it goes from \birnnLossBOneOnlyEpochOne{} to \birnnLossBOneOnlyEpochFive{} over the
+five epochs, against a floor $H(g)$ of \birnnLossBOneOnlyFloorEpochFive. With the original loss and the sharp target,
+attention collapses onto the target's largest weights: \code{b2\_only} attends more narrowly than its own target
+(entropy \birnnAttBTwoOnlyHA{} against \birnnAttBTwoOnlyHG) and puts \birnnAttBTwoOnlyMass{} of its mass on the
+rationale, but its ranking beyond those few tokens is poor, so token F1 falls; this is the minimum of a linear loss
+predicted by \eqr{eq:b1}. With both repairs, attention is broader than the sharp target (entropy \birnnAttProposedHA{}
+against \birnnAttProposedHG, KL \birnnAttProposedKl), and the KL part of the training loss falls from
+\birnnLossProposedKlEpochOne{} to \birnnLossProposedKlEpochFive{} over the five epochs, so the model is still moving
+towards the target when training stops. This training KL includes the posts whose whole embedding matrix dropout zeroed
+(Table~\ref{tab:quirks}), so its level is not that of the test KL. On normal posts, as the zero gradient of the linear
+term predicts, the original loss leaves the attention far from uniform ($\mathrm{KL}(u \Vert a)$
+\birnnAttAsRunNormalKl), while the CE loss brings it close to uniform (\birnnAttBOneOnlyNormalKl{} for \code{b1\_only},
+which differs from \code{as\_run} only in the loss; \birnnAttProposedNormalKl{} for \code{proposed}).
+
+\textbf{Why BiRNN's macro-F1 falls at $\lambda = 100$.} The CE loss towards the sharp target is far stronger than
+the original one, so at the weight chosen for the original loss it dominates the classification loss. With the flat
+target the CE loss is nearly met (KL \birnnAttBOneOnlyKl), and \code{b1\_only} loses no measurable macro-F1
+(\birnnEffBOneAtTauOneMacroFOneDiff{} [\birnnEffBOneAtTauOneMacroFOneLo, \birnnEffBOneAtTauOneMacroFOneHi]); the
+interaction, \birnnEffInteractionMacroFOneDiff{} [\birnnEffInteractionMacroFOneLo, \birnnEffInteractionMacroFOneHi], is
+suggestive only. The $\lambda$ grid (Fig.~\ref{fig:lambda} and Table~\ref{tab:lambda} in the appendix) shows the
+strength of the CE loss: the test macro-F1 of \code{proposed} (seed 42) falls from \birnnSensProposedLamOneMacroFOne{}
+at $\lambda = 1$ to \birnnSensProposedLamHundredMacroFOne{} at $\lambda = 100$ while its token F1 stays near
+\birnnSensProposedLamOneTokenFOne, whereas \code{as\_run} needs $\lambda = 100$ to reach a token F1 of
+\birnnSensAsRunLamHundredTokenFOne{} (\birnnSensAsRunLamOneTokenFOne{} at $\lambda = 1$). The errors shift accordingly:
+\code{proposed} predicts offensive more often, labelling \confShareBirnnHxProposedHxNormalOffensive{} of the normal test
+posts offensive against \confShareBirnnHxAsRunHxNormalOffensive{} for \code{as\_run}.
+
+\textbf{Secondary metrics for BiRNN.} Faithfulness moves in both directions on this test set: comprehensiveness
+changes by \birnnMainCompDiff{} [\birnnMainCompLo, \birnnMainCompHi] and sufficiency by \birnnMainSuffDiff{}
+[\birnnMainSuffLo, \birnnMainSuffHi], which is better since lower is better, but neither change goes beyond the
+variation between seeds (Welch [\birnnMainCompWelchLo, \birnnMainCompWelchHi] and
+[\birnnMainSuffWelchLo, \birnnMainSuffWelchHi]; seed-paired [\birnnMainCompSeedLo, \birnnMainCompSeedHi] and
+[\birnnMainSuffSeedLo, \birnnMainSuffSeedHi]). One reading is that broader attention makes the top five tokens matter
+less when removed but suffice more when kept alone. Of the three GMB differences, only GMB-BNSP excludes zero, and only
+on its seed-paired interval (\birnnMainGmbBnspDiff{} [\birnnMainGmbBnspSeedLo, \birnnMainGmbBnspSeedHi]; Welch
+[\birnnMainGmbBnspWelchLo, \birnnMainGmbBnspWelchHi]), so we claim nothing about bias. On Davidson the repaired model
+transfers better at $\lambda = 100$ on this test set (macro-F1 \birnnMainDavMacroFOneDiff{}
+[\birnnMainDavMacroFOneLo, \birnnMainDavMacroFOneHi]; across seeds, Welch
+[\birnnMainDavMacroFOneWelchLo, \birnnMainDavMacroFOneWelchHi] excludes zero but the seed-paired interval
+[\birnnMainDavMacroFOneSeedLo, \birnnMainDavMacroFOneSeedHi] does not), but not at $\lambda^*$
+(\birnnCondDavMacroFOneDiff{} [\birnnCondDavMacroFOneLo, \birnnCondDavMacroFOneHi]); the shift towards the offensive
+class, which dominates Davidson, is a more likely cause of this gain than better attention.
+
+\textbf{The registered outcome for BERT.} At $\lambda = 100$ (Table~\ref{tab:option2-main}, bottom left), the repair
+raises token F1 by \bertMainTokenFOneDiff{} [\bertMainTokenFOneLo, \bertMainTokenFOneHi] and AUPRC by
+\bertMainAuprcDiff{} [\bertMainAuprcLo, \bertMainAuprcHi], and changes macro-F1 by \bertMainMacroFOneDiff{}
+[\bertMainMacroFOneLo, \bertMainMacroFOneHi]. The lower end of that interval lies just below $-\decisionMargin$, so the
+registered rule is \bertMainOutcome{} here too; since the interval holds zero, the descriptive label is
+\emph{\bertMainVerdict}. IOU F1 shows no change (\bertMainIouFOneDiff{} [\bertMainIouFOneLo, \bertMainIouFOneHi]\welch).
+Unlike BiRNN's, BERT's plausibility gain holds across seeds (Table~\ref{tab:sensitivity-bert}): token F1 (Welch
+[\bertMainTokenFOneWelchLo, \bertMainTokenFOneWelchHi], seed-paired
+[\bertMainTokenFOneSeedLo, \bertMainTokenFOneSeedHi]) and AUPRC ([\bertMainAuprcWelchLo, \bertMainAuprcWelchHi],
+[\bertMainAuprcSeedLo, \bertMainAuprcSeedHi]) exclude zero. Macro-F1 holds zero on both kinds and reaches below the
+margin as well (Welch [\bertMainMacroFOneWelchLo, \bertMainMacroFOneWelchHi], seed-paired
+[\bertMainMacroFOneSeedLo, \bertMainMacroFOneSeedHi]), so the outcome stays the same (\bertMainWelchOutcome;
+seed-paired: \bertMainSeedOutcome), and so does the label (\emph{\bertMainWelchVerdict}; seed-paired:
+\emph{\bertMainSeedVerdict}). The repair thus makes BERT's attention more plausible on every kind of interval, while its
+macro-F1 is shown neither non-inferior nor lower.
+
+\textbf{The secondary analysis for BERT.} On the validation set, \code{as\_run} peaks at
+$\lambda^* = \bertLambdaStarAsRun$ (\bertValAsRunLamOne, \bertValAsRunLamTen, \bertValAsRunLamHundred{} at
+$\lambda = 1, 10, 100$) and \code{proposed} at $\lambda^* = \bertLambdaStarProposed$ (\bertValProposedLamOne,
+\bertValProposedLamTen, \bertValProposedLamHundred), so the conditional block trains both arms at the same $\lambda$.
+There, token F1 rises by \bertCondTokenFOneDiff{} [\bertCondTokenFOneLo, \bertCondTokenFOneHi], AUPRC by
+\bertCondAuprcDiff{} [\bertCondAuprcLo, \bertCondAuprcHi], and macro-F1 changes by \bertCondMacroFOneDiff{}
+[\bertCondMacroFOneLo, \bertCondMacroFOneHi]: the rule is \bertCondOutcome{} in this secondary comparison either
+(\emph{\bertCondVerdict}), and across seeds the plausibility gain holds zero (token F1: Welch
+[\bertCondTokenFOneWelchLo, \bertCondTokenFOneWelchHi], seed-paired
+[\bertCondTokenFOneSeedLo, \bertCondTokenFOneSeedHi]). The gain is smaller than at $\lambda = 100$ because
+\code{as\_run} attends more plausibly at its $\lambda^*$ (token F1 \bertCondTokenFOneAsRun{} against
+\bertMainTokenFOneAsRun), while \code{proposed} keeps its own (\bertCondTokenFOneProposed{} against
+\bertMainTokenFOneProposed). Faithfulness moves both ways on this test set (comprehensiveness \bertCondCompDiff{}
+[\bertCondCompLo, \bertCondCompHi], sufficiency \bertCondSuffDiff{} [\bertCondSuffLo, \bertCondSuffHi], which is worse),
+both within the variation between seeds. GMB-Sub and GMB-BPSN are lower with the repair (\bertCondGmbSubDiff{}
+[\bertCondGmbSubLo, \bertCondGmbSubHi]\welch{} and \bertCondGmbBpsnDiff{}
+[\bertCondGmbBpsnLo, \bertCondGmbBpsnHi]\welch), but their seed-paired intervals hold zero
+([\bertCondGmbSubSeedLo, \bertCondGmbSubSeedHi], [\bertCondGmbBpsnSeedLo, \bertCondGmbBpsnSeedHi]). The $\lambda$ grid
+(Fig.~\ref{fig:lambda} and Table~\ref{tab:lambda}, bottom) shows that $\lambda$ matters less for BERT than for BiRNN in
+this range: from $\lambda = 1$ to $\lambda = 100$, the test token F1 of seed 42 stays near
+\bertSensProposedLamOneTokenFOne{} for \code{proposed} and near \bertSensAsRunLamOneTokenFOne{} for \code{as\_run}
+(\bertSensProposedLamHundredTokenFOne{} and \bertSensAsRunLamHundredTokenFOne{} at $\lambda = 100$), and its macro-F1
+moves by less than \decisionMargin{} in either arm.
+
+\textbf{Which repair does what for BERT.} In the $2 \times 2$ design (Table~\ref{tab:option2-2x2}, bottom), the main
+effect of B1 raises token F1 by \bertEffBOneMainTokenFOneDiff{} [\bertEffBOneMainTokenFOneLo,
+\bertEffBOneMainTokenFOneHi] and AUPRC by \bertEffBOneMainAuprcDiff, with no measurable change in macro-F1
+(\bertEffBOneMainMacroFOneDiff{} [\bertEffBOneMainMacroFOneLo, \bertEffBOneMainMacroFOneHi]). The main effect of B2
+lowers all three slightly (token F1 \bertEffBTwoMainTokenFOneDiff, AUPRC \bertEffBTwoMainAuprcDiff, macro-F1
+\bertEffBTwoMainMacroFOneDiff{} [\bertEffBTwoMainMacroFOneLo, \bertEffBTwoMainMacroFOneHi]), and the interaction on
+token F1 is small and positive (\bertEffInteractionTokenFOneDiff{} [\bertEffInteractionTokenFOneLo,
+\bertEffInteractionTokenFOneHi]). Like BiRNN's, these paired intervals hold on this test set for these seeds. Across
+seeds (Table~\ref{tab:sensitivity-bert}), B1 raises token F1 and AUPRC at either temperature (token F1 at $\tau = 1$:
+Welch [\bertEffBOneAtTauOneTokenFOneWelchLo, \bertEffBOneAtTauOneTokenFOneWelchHi], seed-paired
+[\bertEffBOneAtTauOneTokenFOneSeedLo, \bertEffBOneAtTauOneTokenFOneSeedHi]; at $\tau = 0.2$:
+[\bertEffBOneAtTauLowTokenFOneWelchLo, \bertEffBOneAtTauLowTokenFOneWelchHi],
+[\bertEffBOneAtTauLowTokenFOneSeedLo, \bertEffBOneAtTauLowTokenFOneSeedHi]). Alone, B1 changes macro-F1 by
+\bertEffBOneAtTauOneMacroFOneDiff{} [\bertEffBOneAtTauOneMacroFOneLo, \bertEffBOneAtTauOneMacroFOneHi], an interval that
+also reaches just below the margin. B2's losses hold zero across seeds with the original loss, while with the CE loss
+its AUPRC loss excludes zero on both kinds of interval
+([\bertEffBTwoWithCeAuprcWelchLo, \bertEffBTwoWithCeAuprcWelchHi],
+[\bertEffBTwoWithCeAuprcSeedLo, \bertEffBTwoWithCeAuprcSeedHi]). As for BiRNN, the plausibility gain comes from B1, and
+the authors' $\tau = 0.2$ raises neither plausibility nor macro-F1.
+
+\textbf{Mechanism for BERT.} BERT's explanation averages the twelve heads of the supervised layer, of which the loss
+supervises six (Table~\ref{tab:quirks}), and the six supervised heads, whose mean Fig.~\ref{fig:attention} (bottom)
+sets beside the explanation, show the analysis of B1 and B2 more sharply. Under the original loss they collapse onto a
+few tokens (entropy \bertAttAsRunHeadsMeanHA{} against the target's \bertAttAsRunHG, $\mathrm{KL}(g \Vert a)$
+\bertAttAsRunHeadsMeanKl, mass on the rationale \bertAttAsRunHeadsMeanMass), and more so with the sharp target
+(\code{b2\_only}: entropy \bertAttBTwoOnlyHeadsMeanHA{} against \bertAttBTwoOnlyHG), the minimum of a linear loss that
+\eqr{eq:b1} predicts. With the CE loss and the flat target they follow it almost exactly (\code{b1\_only}: KL
+\bertAttBOneOnlyHeadsMeanKl), and with both repairs they stay broader than the sharp target (entropy
+\bertAttProposedHeadsMeanHA{} against \bertAttProposedHG, KL \bertAttProposedHeadsMeanKl). The twelve-head explanation
+(Table~\ref{tab:attention}, bottom) dilutes these differences (KL \bertAttAsRunKl{} for \code{as\_run},
+\bertAttBOneOnlyKl{} for \code{b1\_only}, \bertAttProposedKl{} for \code{proposed}), and it is the ranking of this
+explanation that token F1 and AUPRC score. On normal posts the supervised heads of \code{as\_run} stay far from uniform
+($\mathrm{KL}(u \Vert a)$ \bertAttAsRunNormalHeadsMeanKl), as the zero gradient of the linear term predicts, while the
+CE loss brings them close to uniform (\bertAttBOneOnlyNormalHeadsMeanKl{} for \code{b1\_only},
+\bertAttProposedNormalHeadsMeanKl{} for \code{proposed}).
+
+\textbf{Secondary metrics for BERT.} At $\lambda = 100$, comprehensiveness falls on this test set
+(\bertMainCompDiff{} [\bertMainCompLo, \bertMainCompHi]) but within the variation between seeds (Welch
+[\bertMainCompWelchLo, \bertMainCompWelchHi], seed-paired [\bertMainCompSeedLo, \bertMainCompSeedHi]), sufficiency shows
+no change (\bertMainSuffDiff{} [\bertMainSuffLo, \bertMainSuffHi]), and no GMB interval of either kind excludes zero
+(GMB-Sub \bertMainGmbSubDiff{} [\bertMainGmbSubLo, \bertMainGmbSubHi]\welch), so we claim nothing about bias. On
+Davidson the repaired two-class model loses binary macro-F1 on this test set (\bertMainDavBinMacroFOneDiff{}
+[\bertMainDavBinMacroFOneLo, \bertMainDavBinMacroFOneHi]) but not across seeds (Welch
+[\bertMainDavBinMacroFOneWelchLo, \bertMainDavBinMacroFOneWelchHi]), and the three-class difference holds zero
+(\bertMainDavMacroFOneDiff{} [\bertMainDavMacroFOneLo, \bertMainDavMacroFOneHi]).
+
+\subsubsection{Limitations and future work}
+\label{sec:option2-future}
+
+The registered comparison fixes $\lambda = 100$, the value the authors chose for the defective loss; since the repair
+changes the scale of the loss, this setting can disadvantage it, as it did for BiRNN, which is why we pre-registered the
+$\lambda$ grid. The grid and $\lambda^*$ rest on one seed and three values, and for BiRNN the secondary analysis
+compares two arms at different $\lambda$. The ground truth averages over three masks with zero padding even when a
+post has two rationales, a quirk we kept to change one thing at a time. The $2 \times 2$ design points to the next
+steps. For BiRNN at $\lambda = 100$, B1's own plausibility gain (\code{b1\_only} against \code{as\_run}: token F1
+\birnnEffBOneAtTauOneTokenFOneDiff, AUPRC \birnnEffBOneAtTauOneAuprcDiff) holds across seeds, at a smaller macro-F1 cost
+than both repairs (\birnnEffBOneAtTauOneMacroFOneDiff{} against \birnnMainMacroFOneDiff), which holds for these seeds
+only, though its interval too reaches below the margin; and the authors' $\tau = 0.2$ lowers plausibility with the
+original loss, across seeds as well, and with the CE loss on this test set for these seeds. For BERT, B1 alone gives a
+plausibility gain that holds across seeds (token F1 \bertEffBOneAtTauOneTokenFOneDiff) with no measurable change in
+macro-F1 (\bertEffBOneAtTauOneMacroFOneDiff), and $\tau = 0.2$ lowers AUPRC with the CE loss, across seeds as well. In
+both families $\tau$ should therefore be tuned on validation, as the paper describes. Fairer next experiments would
+train B1 alone at its own $\lambda^*$, train longer or stop early on the validation attention loss (BiRNN's KL was still
+falling after five epochs), normalise the attention loss (for instance by $\log T$) or choose $\lambda$ per loss on
+several validation seeds, test whether plausibility gains carry over to human judgements of the explanations, and, for
+BERT, supervise the heads that produce the explanation.

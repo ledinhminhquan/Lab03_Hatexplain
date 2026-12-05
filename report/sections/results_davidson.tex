@@ -1,0 +1,99 @@
+\subsection{A New Dataset: Davidson et al. (2017)}
+\label{sec:davidson}
+
+\begin{table*}[t]
+\caption{Three-class models (BiRNN-HX, BERT-HX: the HateXplain models) on HateXplain-test and on Davidson-test, means
+over three seeds (standard deviation under the macro-F1 values; the per-class and binary columns give the mean; R0: one
+evaluation). $\Delta$ is the macro-F1 on Davidson-test minus that on HateXplain-test, and Gap the macro-F1 on
+Davidson-test minus that of the in-domain model of the same family (BiRNN-Attn trained on Davidson for the BiRNN models,
+BERT trained on Davidson for the BERT models, R0 among them), both of the unrounded means (so they can differ by 0.001
+from the difference of the printed means). The per-class F1, the macro-F1 on the subset without retweet markers and
+links (no RT/URL) and the binary columns (hate and offensive probabilities added) are on Davidson-test; --: does not
+apply. Not directly equivalent: the two datasets differ in label definitions, annotation, platform, time and class
+balance.}
+\label{tab:davidson}
+\centering
+\scriptsize
+\stackedcells
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_davidson.tex}
+\end{table*}
+
+\textbf{Source.} The second dataset is the tweet corpus of Davidson et al.~\cite{davidson2017automated}, the work
+whose three classes HateXplain adopts. We use the file \code{data/labeled\_data.csv} of the authors' repository at a
+pinned commit (MIT licence)~\cite{davidsondata}, checked by its SHA-256 hash. It holds \davidsonTweets{} tweets, each
+labelled by at least three CrowdFlower annotators (HateXplain's Table~2~\cite{mathew2021hatexplain} lists 24{,}802 for
+this dataset; the released file has fewer); the majority labels are \davidsonHate{} hate speech
+(\davidsonShareHate), \davidsonOffensive{} offensive (\davidsonShareOffensive) and \davidsonNormal{} neither
+(\davidsonShareNormal).
+
+\textbf{Preparation.} The labels map to HateXplain's: hate to hate speech, offensive to offensive, neither to normal,
+and toxic is hate or offensive for the two-class models. Each tweet is HTML-unescaped, split on whitespace and passed
+through HateXplain's own ekphrasis preprocessing, which turns mentions into \code{<user>} and links into
+\code{<url>} as in HateXplain. Davidson has no rationales, so its masks are all zero and it cannot be used to train
+attention supervision. We split it 80/10/10, stratified by class with seed 2026 (\nDavidsonTest{} test tweets); tweets
+that are identical after preprocessing go to the same split, and tweets identical to a HateXplain post are kept out of
+the test split (none fell there). Unlike HateXplain, whose sampling excluded reposts and links, Davidson keeps
+retweet markers and URLs (\davidsonShareRt{} of its tweets contain \code{rt} and \davidsonShareUrl{}
+\code{<url>}). Rather than redraw the registered split, we pre-registered a subset of \nNoRtUrl{} test tweets
+without either token, and, for the in-domain models, the test set without the \nNearDup{} tweets that have a
+near-duplicate in training; both subsets were registered in the pre-run review that Section~\ref{sec:protocol}
+describes, before any run of the second phase.
+
+\textbf{Model adaptation.} The models trained on HateXplain are evaluated without retraining. Each run encodes the
+Davidson test split as it encoded its training data: a word model rebuilds its vocabulary from its own training split,
+checks that it reproduces the run's HateXplain test scores exactly, and maps unknown words to its unknown token
+(out-of-vocabulary rate \davBirnnAttnThreeAllOov{} for the BiRNN models); BERT uses its WordPiece tokeniser.
+Three-class models are scored on the three classes and, by adding the probabilities of hate and offensive, as binary
+toxic detectors; two-class models are scored as binary detectors. Comprehensiveness and sufficiency use each model's own
+top-5 tokens. As in-domain references, BiRNN-Attn (with its own GloVe vocabulary) and BERT are trained on Davidson's
+training split, each with three seeds, the epoch chosen on Davidson's validation split and one test evaluation.
+
+\textbf{Results.} Table~\ref{tab:davidson} and Fig.~\ref{fig:davidson} (appendix) show a large drop. BiRNN-Attn
+trained on HateXplain reaches a macro-F1 of \davBirnnAttnThreeAllDavMacroFOne{} on Davidson against
+\davBirnnAttnThreeAllHxMacroFOne{} on HateXplain ($\Delta = \davBirnnAttnThreeAllDelta$), while the same architecture
+trained on Davidson reaches \davInBirnnAttnThreeAllDavMacroFOne{} (gap \davBirnnAttnThreeAllGap). The supervised
+BiRNN-HateXplain (\code{as\_run}) transfers worse than BiRNN-Attn on this test set
+(\davBirnnHxAsRunThreeAllDavMacroFOne). Against its own configuration without supervision ($\lambda = 0$,
+Section~\ref{sec:ablation}), the three-class difference is \birnnAblDavMacroFOneDiff{}
+[\birnnAblDavMacroFOneLo, \birnnAblDavMacroFOneHi] on the full split and \birnnAblDavNoRtMacroFOneDiff{}
+[\birnnAblDavNoRtMacroFOneLo, \birnnAblDavNoRtMacroFOneHi] on the registered subset without RT/URL; across seeds both
+hold zero (Welch [\birnnAblDavMacroFOneWelchLo, \birnnAblDavMacroFOneWelchHi] and
+[\birnnAblDavNoRtMacroFOneWelchLo, \birnnAblDavNoRtMacroFOneWelchHi]; Table~\ref{tab:sensitivity}), and
+Section~\ref{sec:ablation} gives the two-class models. The BERT models drop as well, from a higher level. BERT trained
+on HateXplain reaches \davBertThreeAllDavMacroFOne{} on Davidson against \davBertThreeAllHxMacroFOne{} on HateXplain
+($\Delta = \davBertThreeAllDelta$), BERT trained on Davidson \davInBertThreeAllDavMacroFOne{} (gap \davBertThreeAllGap),
+above BiRNN-Attn's in-domain score, and the released R0 checkpoint \davRzeroThreeAllDavMacroFOne{} (gap
+\davRzeroThreeAllGap). Unlike BiRNN-HateXplain, the supervised BERT-HateXplain (\code{as\_run},
+\davBertHxAsRunThreeAllDavMacroFOne) transfers better than its configuration without supervision
+(\davBertHxUnsupThreeAllDavMacroFOne) on the full split of this test set, by \bertAblDavMacroFOneDiff{}
+[\bertAblDavMacroFOneLo, \bertAblDavMacroFOneHi] (on the registered subset without RT/URL \bertAblDavNoRtMacroFOneDiff{}
+[\bertAblDavNoRtMacroFOneLo, \bertAblDavNoRtMacroFOneHi]), but not across seeds (Welch
+[\bertAblDavMacroFOneWelchLo, \bertAblDavMacroFOneWelchHi]; Table~\ref{tab:sensitivity-bert}). The main error is the
+same for every model trained on HateXplain: offensive tweets are predicted normal,
+\confShareBirnnAttnDavOffensiveNormal{} of them for BiRNN-Attn, \confShareBirnnHxAsRunDavOffensiveNormal{} for
+BiRNN-HateXplain, \confShareBertDavOffensiveNormal{} for BERT and \confShareBertHxAsRunDavOffensiveNormal{} for
+BERT-HateXplain (both \code{as\_run}), against \confShareInBirnnAttnDavOffensiveNormal{} and
+\confShareInBertDavOffensiveNormal{} for the in-domain models. Hate tweets are mostly predicted normal or offensive as
+well (\confShareBirnnAttnDavHateHate{} correct for BiRNN-Attn, \confShareBertDavHateHate{} for BERT). Removing the
+tweets with retweet markers or links raises BiRNN-Attn only to \davBirnnAttnThreeNoRtDavMacroFOne{} and BERT to
+\davBertThreeNoRtDavMacroFOne, so these tokens are not the main cause, and removing the near-duplicates leaves the
+in-domain scores practically unchanged (\davInBirnnAttnThreeNoNearDavMacroFOne{} against
+\davInBirnnAttnThreeAllDavMacroFOne{} for BiRNN-Attn, \davInBertThreeNoNearDavMacroFOne{} against
+\davInBertThreeAllDavMacroFOne{} for BERT). The faithfulness of the explanations also transfers poorly: the
+comprehensiveness of the cross-domain BiRNN-Attn is \davBirnnAttnThreeAllComp, against \davInBirnnAttnThreeAllComp{} for
+the in-domain model (BERT: \davBertThreeAllComp{} against \davInBertThreeAllComp). Part of the BiRNN gap follows from
+the predictions: comprehensiveness is taken for the predicted class, and the cross-domain model predicts normal for
+\davPredBirnnAttnNormalShare{} of the toxic tweets, where it is \davPredBirnnAttnNormalComp; on the tweets that each
+model predicts offensive the gap remains (\davPredBirnnAttnOffensiveComp{} against \davPredInBirnnAttnOffensiveComp).
+
+\textbf{Why the results are not directly equivalent.} The drop measures how well one operationalisation of the
+three labels carries over to another, not a model's absolute quality. The two datasets define the classes with
+different guidelines: the confusions suggest that much of what Davidson's annotators call offensive, often casual
+profanity, would be normal under HateXplain's. They were annotated on different platforms (CrowdFlower against Amazon
+Mechanical Turk) and come from different periods (Davidson et al.\ published in 2017; HateXplain's tweets date from
+2019--2020) and social platforms (Twitter only, against Twitter and Gab). Their samples were drawn with overlapping
+lexicons, since HateXplain's merges Davidson et al.'s with two others. Their class balances differ widely:
+\davidsonShareOffensive{} of Davidson's tweets are offensive, against 28.5\% of HateXplain's labelled posts, whose
+Twitter part holds only 708 hateful posts~\cite{mathew2021hatexplain}. We therefore compare the models with each other
+on the same Davidson test split, and read the absolute numbers only against the in-domain reference of each family.

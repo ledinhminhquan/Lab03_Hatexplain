@@ -1,0 +1,102 @@
+\subsection{Masked Examples}
+\label{sec:examples}
+
+\begin{figure}[!tb]
+{\sloppy\small
+\input{generated/examples.tex}
+\par}
+\caption{Three explained toxic test posts (masked; content warning inside). For each, the prediction of
+\code{as\_run} and \code{proposed} (BiRNN-HateXplain, $\lambda = 100$, seed 42), the annotators' rationale
+(underlined, masked) and each model's five most attended tokens (bold).}
+\label{fig:examples}
+\end{figure}
+
+Fig.~\ref{fig:examples} shows three toxic test posts with the explanations of the two main arms of Option~2. A script
+chooses them by fixed rules among the posts that can be shown safely, and masks every word that an annotator marked
+as rationale down to its first letter; it prints only post ids, and its output was read before it was included. The
+first post is the correct prediction whose top tokens match the rationale best: both arms predict hate speech, and their
+five most attended tokens all lie in the rationale. The second is the most confident error: an offensive post that both
+arms call hate speech while attending partly to the rationale, so a plausible explanation does not guarantee a correct
+label. It errs on the hardest class, offensive, but in the rarer direction: the dominant error of the test set
+(Section~\ref{sec:errors}) is to call offensive posts normal, which \code{as\_run} does to
+\confShareBirnnHxAsRunHxOffensiveNormal{} of them, against \confShareBirnnHxAsRunHxOffensiveHate{} called hate speech.
+The third is the post on which the two arms' top tokens overlap least: the original supervision attends to none of the
+rationale and predicts normal, the repaired one attends to part of it and predicts offensive, and neither recovers the
+true class, hate speech.
+
+\subsection{Error Analysis}
+\label{sec:errors}
+
+\textbf{Classes.} The models are strongest on hate speech and normal posts: BiRNN-HateXplain (\code{as\_run}) reaches
+an F1 of \clsBirnnHxAsRunHxHateFOne{} on hate speech and \clsBirnnHxAsRunHxNormalFOne{} on normal posts, and its
+explanations match the annotators' as closely as the paper's do (token F1 \tfiveBirnnHxTokenFOne{} against
+\paperBirnnHxTokenFOne). On HateXplain-test, offensive is the hardest class for every model, the BERT models included
+(Table~\ref{tab:perclass} in the appendix): \code{as\_run} reaches an F1 of \clsBirnnHxAsRunHxOffensiveFOne{} on it,
+BERT \clsBertHxOffensiveFOne{} and BERT-HateXplain (\code{as\_run}) \clsBertHxAsRunHxOffensiveFOne, and R0
+\clsRzeroHxOffensiveFOne. When misclassified, offensive posts are mostly called normal: \code{as\_run} labels
+\confShareBirnnHxAsRunHxOffensiveNormal{} of them normal and \confShareBirnnHxAsRunHxOffensiveHate{} hate speech,
+BiRNN-Attn \confShareBirnnAttnHxOffensiveNormal{} and \confShareBirnnAttnHxOffensiveHate, BERT
+\confShareBertHxOffensiveNormal{} and \confShareBertHxOffensiveHate, and BERT-HateXplain
+\confShareBertHxAsRunHxOffensiveNormal{} and \confShareBertHxAsRunHxOffensiveHate. Whether a crude post is offensive or
+normal often depends on context and intent that the text alone does not reveal, which also makes this boundary hard for
+annotators. The repaired BiRNN supervision moves the errors rather than removing them: \code{proposed} calls fewer
+offensive posts normal (\confShareBirnnHxProposedHxOffensiveNormal) but more normal posts offensive
+(\confShareBirnnHxProposedHxNormalOffensive, against \confShareBirnnHxAsRunHxNormalOffensive). For BERT these two shares
+move little (\code{proposed}: \confShareBertHxProposedHxOffensiveNormal{} and \confShareBertHxProposedHxNormalOffensive,
+against \confShareBertHxAsRunHxOffensiveNormal{} and \confShareBertHxAsRunHxNormalOffensive{} for \code{as\_run}).
+
+\textbf{Communities.} Fig.~\ref{fig:community} (appendix) breaks the bias metrics down by target community, as the
+paper's Fig.~3 does. Within-community separation (Subgroup AUC) of BiRNN-HateXplain (\code{as\_run}) ranges from
+\aucBirnnHxAsRunHispanicSubgroup{} (Hispanic) to \aucBirnnHxAsRunHomosexualSubgroup{} (Homosexual: the name in the
+data and on the x-axis of the paper's Fig.~3; the AAAI text calls it LGBTQ, which arXiv~v2 corrects). The BPSN AUCs
+are lowest for Hispanic (\aucBirnnHxAsRunHispanicBpsn), Arab (\aucBirnnHxAsRunArabBpsn), African
+(\aucBirnnHxAsRunAfricanBpsn) and Jewish (\aucBirnnHxAsRunJewishBpsn): non-toxic posts that mention these communities
+receive high toxicity scores, the false positives that unintended bias predicts. Against the same configuration
+without supervision ($\lambda = 0$), supervision raises the Subgroup AUC of most communities (African
+\aucBirnnHxUnsupAfricanSubgroup{} to \aucBirnnHxAsRunAfricanSubgroup) and also the BPSN AUC of Hispanic
+(\aucBirnnHxUnsupHispanicBpsn{} to \aucBirnnHxAsRunHispanicBpsn); the higher value of BiRNN-Attn
+(\aucBirnnAttnHispanicBpsn) comes with the configuration change. These three Hispanic BPSN values rest on
+\communityHispanicNonToxic{} non-toxic test posts and move GMB strongly because of its exponent $p = -5$. For the BERT
+pair (Fig.~\ref{fig:community}, bottom), the Subgroup AUC of BERT-HateXplain (\code{as\_run}) ranges from
+\aucBertHxAsRunAsianSubgroup{} (Asian) to \aucBertHxAsRunHomosexualSubgroup{} (Homosexual), and the BPSN AUCs of both
+models are again lowest for Arab (\aucBertArabBpsn{} for BERT, \aucBertHxAsRunArabBpsn{} for BERT-HateXplain), Hispanic
+(\aucBertHispanicBpsn, \aucBertHxAsRunHispanicBpsn) and Jewish (\aucBertJewishBpsn, \aucBertHxAsRunJewishBpsn).
+Against $\lambda = 0$, supervision moves BERT's community AUCs in both directions (Subgroup AUC of Women
+\aucBertHxUnsupWomenSubgroup{} to \aucBertHxAsRunWomenSubgroup, of Asian \aucBertHxUnsupAsianSubgroup{} to
+\aucBertHxAsRunAsianSubgroup), in line with its GMB differences, which hold zero (Section~\ref{sec:ablation}).
+
+\textbf{Post length.} Of the test posts, \lenBirnnHxAsRunThreeShortNPosts{} have at most five words, among them
+\lenBirnnHxAsRunThreeShortNToxic{} toxic posts that are explained. For a word model their top five tokens are the
+whole post, so token F1 is the same for every word model (\lenBirnnHxAsRunThreeShortTokenFOne) and the comprehensiveness
+input is empty. The original code scores an empty input as certainly normal (Table~\ref{tab:quirks}), which inflates
+the comprehensiveness of these posts (\lenBirnnHxAsRunThreeShortComp{} for \code{as\_run}, against
+\lenBirnnHxAsRunThreeLongComp{} on longer posts). Faithful mode keeps this behaviour, so the comprehensiveness of the
+word models must be read with it in mind; we also report it without these posts (Table~\ref{tab:option2-main}).
+BERT explains WordPieces, so a short post can keep tokens outside its top five, and an empty input stays finite
+(Table~\ref{tab:quirks}). On this test set, both BERT models are more accurate on the short posts than on the longer
+ones (accuracy \lenBertThreeShortAcc{} against \lenBertThreeLongAcc{} for BERT, \lenBertHxAsRunThreeShortAcc{} against
+\lenBertHxAsRunThreeLongAcc{} for BERT-HateXplain), on only \lenBertThreeShortNPosts{} short posts and with no interval,
+and their token F1 is higher on them (\lenBertThreeShortTokenFOne{} against \lenBertThreeLongTokenFOne, and
+\lenBertHxAsRunThreeShortTokenFOne{} against \lenBertHxAsRunThreeLongTokenFOne), in part by construction: five tokens
+cover much of a short post.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+With three seeds, intervals that include the variation between seeds (Welch, or paired by seed with two degrees of
+freedom) are wide, while the paired bootstrap intervals of the main tables, those behind the Option~2 decision among
+them, are narrow because they hold the trained models fixed: they describe these runs on this test set, not what a new
+set of seeds would give. The bias metrics in particular rest on communities with very few non-toxic test posts. Our
+reproduction follows the original code but not its environment: library versions differ, the class weights come from the
+training labels, and the BiRNN vocabulary is slightly smaller, so the reproduction is of the method rather than of the
+exact numbers. For the BERT pair it holds for performance only: the paper's explanation scores differ from ours in both
+directions, and its BERT-HateXplain row may come from another $\lambda$ than the one it reports
+(Section~\ref{sec:repro}). We keep the official split despite its few duplicates across splits, and the Davidson test
+split was once scored by mistake before the runs of the second phase (Section~\ref{sec:protocol}), although no decision
+used those scores. Explanations are evaluated with attention only. LIME and the two models without attention, CNN-GRU
+and BiRNN, were not run. Their explanation rows need LIME, which is outside our compute budget. Their performance and
+bias rows need no LIME, but they answer no question of this study, since the paper's claims that we test and Option~2
+concern attention supervision; the CPU time went to the ablation and the arms of Option~2 instead. Both models are
+implemented and tested against the original classes. The Davidson evaluation cannot measure plausibility, because the
+dataset has no rationales, and its labels follow other guidelines. The masked examples are three posts chosen by rules,
+which illustrate the metrics but do not represent the test set.

@@ -1,0 +1,144 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Evaluation Protocol and Leakage Measures}
+\label{sec:protocol}
+
+We keep the authors' official split so that our numbers can be compared with theirs: \nHxTrain{} training,
+\nHxVal{} validation and \nHxTest{} test posts. Its test set holds \clsBirnnAttnHxHateSupport{} hate,
+\clsBirnnAttnHxNormalSupport{} normal and \clsBirnnAttnHxOffensiveSupport{} offensive posts; the explanation metrics
+are computed on its \clsBirnnAttnHxToxicSupport{} toxic posts, the only ones with rationales. The training set fits the
+weights and the class weights, the validation set chooses the epoch to keep and, in Option~2, the value $\lambda^*$,
+and the test set is scored once per run, after every choice is made. The original code violates this protocol twice,
+and we correct both: it computes the class weights from the test labels, and it scores the test set after every
+epoch. The study protocol fixed the reproduction configurations and seeds in advance. The second-phase protocol specified
+the Davidson evaluation, the Option~2 arms and the decision rule (Section~\ref{sec:option2-design}). During planning,
+R0 and R1 were evaluated once on the Davidson test split before validation resumed. Those scores informed no model
+selection or design decision. Both Davidson subsets described in Section~\ref{sec:davidson} were specified during
+that review, before the second-phase runs. The official split has a known flaw that we report rather
+than repair: \nHxTestInTrain{} of the \nHxTest{} test posts and \nHxValInTrain{} of the \nHxVal{} validation posts have
+an exact duplicate (the same preprocessed tokens) in the training set, and \nHxTestInVal{} test post has one in the
+validation set, so a few test predictions are not fully independent of training. The new dataset is split by us
+(Section~\ref{sec:davidson}) with duplicates kept together.
+
+Every configuration of the main comparisons is trained with three seeds (42, 43, 44); the values of the $\lambda$
+grid that are not chosen are trained with seed 42 only, and R0 is a single released checkpoint. Tables give the mean
+and the sample standard deviation over seeds. A run is identified by its configuration and seed, and the run matrix
+refuses to mix a stored run with a configuration that differs from the planned one.
+
+\subsection{Metrics and Their Implementation}
+\label{sec:metrics}
+
+Predictions are the arg-max of the class probabilities and are compared with the majority label of the post.
+Accuracy, macro-F1 and AUROC (one-vs-one, macro average over class pairs) come from scikit-learn, with a 95\%
+bootstrap interval from \nResamples{} resamples of the test posts. The bias metrics use a separate two-class model
+per seed, rank the posts by its probability of toxic, and compute the Subgroup, BPSN and BNSP AUCs of each of the ten
+communities and their GMB \eqr{eq:gmb}. As in the authors' notebook, posts with no top-10 community (by
+annotator majority) are left out of every set, so BPSN and BNSP compare a community with the posts of the other nine.
+When a resample holds no post of a needed kind, its AUC is undefined, so the interval rests on fewer valid resamples
+(Table~\ref{tab:runs} gives their number). Explanations are scored by ERASER's own \code{metrics.py}, unmodified and
+run through the launcher of Section~\ref{sec:implementation}, against the union of the annotators' rationales. On
+Davidson, which has no rationales, comprehensiveness and sufficiency are computed directly from
+\eqr{eq:faithfulness}. All metrics are better when higher, except sufficiency (marked $\downarrow$).
+
+In the ablation, in Option~2 and on Davidson, two models are compared with a paired
+bootstrap~\cite{koehn2004statistical}: the test posts are resampled \nResamples{} times (seed \bootSeed), with the
+same draw for both sides; on each draw the metric is computed for every seed of a side and averaged over its seeds, and
+the interval of the difference is the 2.5th to 97.5th percentile of the draws. Accuracy and macro-F1 are recomputed on
+each draw from the per-post predictions, and token F1, AUPRC, comprehensiveness and sufficiency, which are means of
+per-post scores, are averaged over each draw; AUROC, IOU F1 and GMB, which the bootstrap does not recompute, get a Welch
+$t$-interval~\cite{welch1947generalization} over the seeds instead, marked~\welch{} in the tables. Of these intervals,
+only the paired bootstrap of \code{proposed} minus \code{as\_run} at $\lambda = 100$ on the three metrics of the
+decision rule is registered (Section~\ref{sec:option2-design}); the kind of every other interval of the main tables was
+fixed during the analysis, before any table was made. The paired bootstrap resamples the test posts with the trained
+models fixed: it covers the sampling of the test posts, not the variation between training seeds, and pairing removes
+the part of that sampling that both sides share. The seeds pair as well: within each comparison of Option~2 and of the
+ablation, for BiRNN and for BERT, the same seed gives the two arms the same initial weights and the same order of
+training batches under the same libraries. \code{scripts/check\_seed\_pairing.py} checks it: it rebuilds each arm's
+model with its seed from the code of the commit that trained it, on the CPU under one set of libraries, and in every
+comparison the two arms of a seed have the same initial state and the same first epoch of batches
+(\code{results/seed\_pairing.md}). For BERT this shows that a seed starts both arms alike, not that the check rebuilds
+the weights of the GPU runs, which used Colab's libraries (Section~\ref{sec:env}); the two arms of every BERT comparison
+ran in the same Colab session with the same libraries. Two intervals therefore count the variation between training
+seeds on this test set: Welch's, which treats each side's three seeds as independent samples, and a seed-paired
+$t$-interval of the three per-seed differences (two degrees of freedom), which removes what a seed does to both arms.
+With three seeds both are wide, and either can be the wider. As an unregistered sensitivity analysis,
+Table~\ref{tab:sensitivity} sets both beside the interval of the main tables, for the two Option~2 comparisons, the
+ablation and the four simple effects of the $2 \times 2$ design. The two BiRNN models of AAAI Table~5 differ in
+architecture, so the same seed does not give them the same initial weights, and no check pairs the seeds of its two BERT
+models, which differ in learning rate and class weights: the differences of both pairs, the direction checks of the
+reproduction (Section~\ref{sec:repro}) among them, get Welch intervals over the seeds only, for every metric.
+
+\subsection{Environment, Seeds and Hyperparameters}
+\label{sec:env}
+
+All CPU runs used one laptop (\envHardware) with Python \envPython, PyTorch \envTorch{} and Transformers
+\envTransformers; the \nRunsEnvFull{} runs of the second phase also record \envThreads{} PyTorch threads, NumPy
+\envNumpy, SciPy \envScipy, scikit-learn \envSklearn, pandas \envPandas{} and the commit of the code
+(\envCommit). The BERT runs ran on a Colab GPU (\envGpuHardware) from the same commit, with Python \envGpuPython,
+PyTorch \envGpuTorch{} (CUDA \envGpuCuda) and Transformers \envGpuTransformers. The archive holds \nRunsCpu{} CPU runs
+(R0, the \nRunsRone{} runs of the reproduction R1 and the \nRunsPhaseTwo{} runs of the second phase) and \nRunsGpu{}
+GPU runs (the \nRunsRtwo{} runs of R2 and the \nRunsPhaseTwoGpu{} BERT runs of the second phase). R0 and R1 ran from
+an earlier experiment commit (\code{bbc2a0c}), before \code{result.json} recorded its
+commit; the later commits keep the default path, which tests check, and a retrained R1 run matches the original bit
+for bit. Each training run took \runMinutesMin{} to \runMinutesMax{} minutes on the CPU and \runMinutesGpuMin{} to
+\runMinutesGpuMax{} minutes on the GPU, where the \nRunsGpu{} runs took \runHoursGpuTotal{} hours in all.
+Table~\ref{tab:hyperparams} gives the hyperparameters, and Option~2 adds $\tau \in \{1, 0.2\}$ and the grid
+$\lambda \in \{1, 10, 100\}$. The other direct dependencies are pinned in \code{requirements.txt}, ekphrasis 0.5.4
+among them (its version is one candidate cause of the vocabulary gap of Section~\ref{sec:quirks}).
+
+\subsection{Reproducibility and How to Run}
+\label{sec:howto}
+
+The code and archived results for this report are in the
+\href{https://github.com/ledinhminhquan/Lab03_Hatexplain/tree/f2c21981e121fb6f7446ee464d0391d03790f33d}{Group~13 GitHub repository}.
+The code snapshot at \code{f2c2198} includes the model configurations, training and evaluation scripts, notebooks,
+and the outputs of \nRunsCpu{} CPU and \nRunsGpu{} GPU runs. This snapshot was imported from experiment revision
+\code{51bc168}. The training revisions \code{bbc2a0c} and \code{\envCommit} refer to that original repository.
+Rebuilding the seed-pairing check at those revisions requires its history. The archived check is available as
+\filepath{results/seed_pairing.md}.
+
+The root README gives the commands for a fresh checkout. They fetch the HateXplain files~\cite{hatexplaincode},
+the Davidson data~\cite{davidsondata} and the GloVe vectors~\cite{pennington2014glove,glove840b} from pinned
+sources. The loader checks the input file hashes and the size of the GloVe archive. Unit tests compare the
+\emph{faithful} implementation with reference functions from the original code.
+
+% The steps are paragraphs of the full column width, not list items, so that the longest run id of step 3 fits on a
+% line of its own: a path breaks only after a slash, never inside a name.
+{\raggedright
+1)~Install and prepare the data: \code{pip install -r requirements.txt}; save the file
+  \code{data/labeled\_data.csv} of~\cite{davidsondata} at commit cb50f7e as \code{data/davidson/labeled\_data.csv}
+  as described in the root README; then \code{hx data --glove --davidson} downloads the two pinned HateXplain files and the
+  GloVe vectors (about 2~GB), builds the word and BERT caches, checks the SHA-256 of the Davidson file, and builds
+  the Davidson split and caches.
+
+2)~Train and score: \code{python scripts/run\_matrix.py --preset r1} for the reproduction, then the presets
+  \code{ablation\_birnn}, \code{opt2\_birnn}, \code{davidson\_birnn} and \code{opt2\_birnn\_best}; for R0,
+  \code{hx r0}, then \code{hx crosseval --run runs/r0}. The BERT presets run on a GPU through
+  \code{notebooks/colab\_gpu.ipynb}, which executes the same commands, in this order: \code{r2}, \code{opt2\_bert},
+  \code{davidson\_bert}, \code{opt2\_bert\_2x2}, \code{ablation\_bert}, \code{opt2\_bert\_lambda}, then
+  \code{opt2\_bert\_best}, planned once its $\lambda$ grid exists. Before running the notebook, use
+  \filepath{scripts/package_for_kaggle.py} in a prepared Git checkout to build the code and data bundle. The notebook's
+  opening cell gives the upload and runtime instructions.
+
+3)~Tables and error analysis, from the committed copies of the runs: \code{hx table --runs results/r0 results/r1
+  results/r2 results/ablation\_birnn results/opt2\_birnn results/davidson\_birnn results/opt2\_birnn\_best
+  results/ablation\_bert results/opt2\_bert results/opt2\_bert\_2x2 results/opt2\_bert\_lambda results/davidson\_bert
+  results/opt2\_bert\_best}, and
+  \code{python scripts/error\_analysis.py} with the same \code{--runs}; without \code{--runs}, both read \code{runs/},
+  which is not committed. The committed tables were built with exactly these commands. Then the figures,
+  \code{python scripts/make\_figures.py}, and the masked examples, \code{python scripts/make\_examples.py --runs
+  results/r1/\allowbreak birnn\_hatexplain\_3c\_lam100\_s42
+  results/opt2\_birnn/\allowbreak birnn\_hatexplain\_3c\_lam100\_s42\_ce\_tau0.2}, which also need the
+  \code{dataset.json} and the word cache of step~1.
+
+4)~This report: \code{python scripts/report\_tables.py} writes its tables and the macros of its numbers; Tectonic
+  compiles it, offline once its cache holds the bundle that its first run downloads (\code{report/README.md}).\par}
+Since the run folders are too large for the repository, a small copy of every run (its JSON files and its per-post
+predictions and explanations, which contain ids and numbers but no text) is committed, and every table of this report
+can be rebuilt from it without training, with the commands of steps~3 and~4, once step~1 has prepared the data
+(\code{hx data --davidson} is enough: only training reads GloVe). Every table of results, and every number in the text
+that comes from a run or a dataset count, is generated by \filepath{scripts/report_tables.py} from those sources.
+The reporting tests in the original experiment workspace check these values independently. Numbers quoted from the paper or measured from its Fig.~3, from the original code or from a
+dataset's documentation are typed and attributed, and so are the settings of the design (seeds, the $\lambda$ grid, the
+split ratios, the interval levels).

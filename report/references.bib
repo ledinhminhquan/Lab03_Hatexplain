@@ -1,0 +1,556 @@
+% References of the report. Each entry's data comes from the page named in its comment, read on 2026-11-23: the ACL
+% Anthology page of an ACL paper, the Crossref record of a DOI (https://api.crossref.org/works/<DOI>), the publisher's,
+% the conference's or the authors' repository page, the arXiv page, or the page of the pinned version of a repository
+% or a model (its commit or revision date, read from the GitHub or Hugging Face API, gives the year); a few fields come
+% from the local sources named with them (the AAAI paper's reference list, the course textbooks). A field that no
+% source confirms (a place, pages, a DOI) is left out. A URL is never wrapped. A conference paper names its publisher
+% only when its proceedings are a volume of a publisher's book series (Springer's LNCS); the other proceedings are cited
+% by their venue alone. As IEEE prints references, "Proceedings" is abbreviated "Proc." and a journal's name takes its
+% ISO 4 abbreviation; a page or a repository read on the web gives the date it was read as "Accessed: ...".
+
+% Crossref record of doi:10.1609/aaai.v35i17.17745 (AAAI's own article page refuses automated reads).
+@article{mathew2021hatexplain,
+  author  = {Binny Mathew and Punyajoy Saha and Seid Muhie Yimam and Chris Biemann and Pawan Goyal and
+             Animesh Mukherjee},
+  title   = {{HateXplain}: A Benchmark Dataset for Explainable Hate Speech Detection},
+  journal = {Proc. AAAI Conference on Artificial Intelligence},
+  volume  = {35},
+  number  = {17},
+  pages   = {14867--14875},
+  year    = {2021},
+  doi     = {10.1609/aaai.v35i17.17745}
+}
+
+% arXiv page https://arxiv.org/abs/2012.10289v2: version 2 (12 Apr. 2022) is the extended version with the appendix.
+@misc{mathew2022hatexplainarxiv,
+  author       = {Binny Mathew and Punyajoy Saha and Seid Muhie Yimam and Chris Biemann and Pawan Goyal and
+                  Animesh Mukherjee},
+  title        = {{HateXplain}: A Benchmark Dataset for Explainable Hate Speech Detection},
+  howpublished = {arXiv:2012.10289v2 (extended version with appendix)},
+  year         = {2022},
+  doi          = {10.48550/arXiv.2012.10289}
+}
+
+% GitHub page of the pinned commit (owner hate-alert, repository HateXplain); the year: the date of that commit,
+% 2022-08-07, in https://api.github.com/repos/hate-alert/HateXplain/commits/01d742279dac941981f53806154481c0e15ee686;
+% the MIT licence: the repository's README.
+@misc{hatexplaincode,
+  author       = {{hate-alert}},
+  title        = {{HateXplain}},
+  howpublished = {GitHub repository (code and data of the AAAI paper), commit 01d7422},
+  year         = {2022},
+  note         = {Accessed: Nov. 23, 2026},
+  url          = {https://github.com/hate-alert/HateXplain/tree/01d742279dac941981f53806154481c0e15ee686}
+}
+
+% Hugging Face page of the model at the revision that src/hxrepro/r0_checkpoint.py pins (CHECKPOINT_REVISION) and
+% results/r0/result.json records (checkpoint_revision); the year: that revision's lastModified, 2021-05-25, in
+% https://huggingface.co/api/models/Hate-speech-CNERG/bert-base-uncased-hatexplain/revision/e487c81b768c7532bf474bd5e486dedea4cf3848.
+@misc{hatexplaincheckpoint,
+  author       = {{Hate-speech-CNERG}},
+  title        = {bert-base-uncased-hatexplain},
+  howpublished = {Hugging Face model, revision e487c81},
+  year         = {2021},
+  note         = {Accessed: Nov. 23, 2026},
+  url = {https://huggingface.co/Hate-speech-CNERG/bert-base-uncased-hatexplain/tree/e487c81b768c7532bf474bd5e486dedea4cf3848}
+}
+
+% Hugging Face page of the model at the revision that src/hxrepro/models/factory.py pins (BERT_REVISION); the year:
+% that revision's lastModified, 2024-02-19, in
+% https://huggingface.co/api/models/google-bert/bert-base-uncased/revision/86b5e0934494bd15c9632b12f734a8a67f723594.
+@misc{bertbaseuncased,
+  author       = {{google-bert}},
+  title        = {bert-base-uncased},
+  howpublished = {Hugging Face model, revision 86b5e09},
+  year         = {2024},
+  note         = {Accessed: Nov. 23, 2026},
+  url          = {https://huggingface.co/google-bert/bert-base-uncased/tree/86b5e0934494bd15c9632b12f734a8a67f723594}
+}
+
+% The official ICORE (formerly CORE) portal's entry of AAAI, https://portal.core.edu.au/conf-ranks/1629/, read in a web
+% browser on 2026-11-23, since the portal refuses automated reads: A* in ICORE2026, its current edition, as in CORE2023.
+@misc{coreaaai,
+  author       = {{ICORE}},
+  title        = {National Conference of the American Association for Artificial Intelligence ({AAAI})},
+  howpublished = {ICORE Conference Portal, entry 1629: rank A* in ICORE2026, the current edition, as in CORE2023},
+  note         = {Accessed: Nov. 23, 2026},
+  url          = {https://portal.core.edu.au/conf-ranks/1629/}
+}
+
+% ACL Anthology, https://aclanthology.org/2020.acl-main.408/.
+@inproceedings{deyoung2020eraser,
+  author    = {Jay DeYoung and Sarthak Jain and Nazneen Fatema Rajani and Eric Lehman and Caiming Xiong and
+               Richard Socher and Byron C. Wallace},
+  title     = {{ERASER}: A Benchmark to Evaluate Rationalized {NLP} Models},
+  booktitle = {Proc. 58th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  address   = {Online},
+  year      = {2020},
+  pages     = {4443--4458},
+  doi       = {10.18653/v1/2020.acl-main.408}
+}
+
+% Crossref record of doi:10.1609/icwsm.v11i1.14955; the place: the AAAI paper's reference list.
+@inproceedings{davidson2017automated,
+  author    = {Thomas Davidson and Dana Warmsley and Michael Macy and Ingmar Weber},
+  title     = {Automated Hate Speech Detection and the Problem of Offensive Language},
+  booktitle = {Proc. International AAAI Conference on Web and Social Media (ICWSM)},
+  volume    = {11},
+  number    = {1},
+  address   = {Montr\'eal, Canada},
+  year      = {2017},
+  pages     = {512--515},
+  doi       = {10.1609/icwsm.v11i1.14955}
+}
+
+% GitHub page of the pinned commit (owner t-davidson); the year: the date of that commit, 2023-06-12, in
+% https://api.github.com/repos/t-davidson/hate-speech-and-offensive-language/commits/cb50f7e9eb855a99abc51423bf40df0e26d6fe30;
+% the file and its MIT licence: design spec of phase 2, section 3.1.
+@misc{davidsondata,
+  author       = {{t-davidson}},
+  title        = {hate-speech-and-offensive-language},
+  howpublished = {GitHub repository, file data/labeled\_data.csv at commit cb50f7e},
+  year         = {2023},
+  note         = {Accessed: Nov. 23, 2026},
+  url = {https://github.com/t-davidson/hate-speech-and-offensive-language/tree/cb50f7e9eb855a99abc51423bf40df0e26d6fe30}
+}
+
+% ACL Anthology, https://aclanthology.org/N16-2013.bib (San Diego, California).
+@inproceedings{waseem2016hateful,
+  author    = {Zeerak Waseem and Dirk Hovy},
+  title     = {Hateful Symbols or Hateful People? Predictive Features for Hate Speech Detection on {Twitter}},
+  booktitle = {Proc. {NAACL} Student Research Workshop},
+  address   = {San Diego, CA, USA},
+  year      = {2016},
+  pages     = {88--93},
+  doi       = {10.18653/v1/N16-2013}
+}
+
+% Crossref record of doi:10.1609/icwsm.v12i1.14991 (nine authors; it gives no pages); the pages and the place: the AAAI
+% paper's reference list (12th ICWSM, pp. 491-500, Stanford, California, USA).
+@inproceedings{founta2018large,
+  author    = {Antigoni Founta and Constantinos Djouvas and Despoina Chatzakou and Ilias Leontiadis and
+               Jeremy Blackburn and Gianluca Stringhini and Athena Vakali and Michael Sirivianos and
+               Nicolas Kourtellis},
+  title     = {Large Scale Crowdsourcing and Characterization of {Twitter} Abusive Behavior},
+  booktitle = {Proc. International AAAI Conference on Web and Social Media (ICWSM)},
+  volume    = {12},
+  number    = {1},
+  address   = {Stanford, CA, USA},
+  year      = {2018},
+  pages     = {491--500},
+  doi       = {10.1609/icwsm.v12i1.14991}
+}
+
+% ACL Anthology, https://aclanthology.org/D19-1474.bib (the AAAI paper's list prints pp. 4667-4676; the Anthology's
+% pages are used).
+@inproceedings{ousidhoum2019multilingual,
+  author    = {Nedjma Ousidhoum and Zizheng Lin and Hongming Zhang and Yangqiu Song and Dit-Yan Yeung},
+  title     = {Multilingual and Multi-Aspect Hate Speech Analysis},
+  booktitle = {Proc. 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International
+               Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  address   = {Hong Kong, China},
+  year      = {2019},
+  pages     = {4675--4684},
+  doi       = {10.18653/v1/D19-1474}
+}
+
+% Crossref record of doi:10.1145/3292522.3326034: the title of its proceedings (the 10th) and its event, WebSci '19,
+% the 11th ACM Conference on Web Science, Boston, Massachusetts, USA. The lexicon source that the AAAI paper names
+% (Mathew, Dutt, Goyal and Mukherjee, 2019a, in its reference list).
+@inproceedings{mathew2019spread,
+  author    = {Binny Mathew and Ritam Dutt and Pawan Goyal and Animesh Mukherjee},
+  title     = {Spread of Hate Speech in Online Social Media},
+  booktitle = {Proc. 10th ACM Conference on Web Science (WebSci '19)},
+  address   = {Boston, MA, USA},
+  year      = {2019},
+  pages     = {173--182},
+  doi       = {10.1145/3292522.3326034}
+}
+
+% ACL Anthology, https://aclanthology.org/P10-2062.bib (the Anthology gives no DOI).
+@inproceedings{yessenalina2010automatically,
+  author    = {Ainur Yessenalina and Yejin Choi and Claire Cardie},
+  title     = {Automatically Generating Annotator Rationales to Improve Sentiment Classification},
+  booktitle = {Proc. {ACL} 2010 Conference Short Papers},
+  address   = {Uppsala, Sweden},
+  year      = {2010},
+  pages     = {336--341},
+  url       = {https://aclanthology.org/P10-2062/}
+}
+
+% ACL Anthology, https://aclanthology.org/D16-1011.bib (Austin, Texas).
+@inproceedings{lei2016rationalizing,
+  author    = {Tao Lei and Regina Barzilay and Tommi Jaakkola},
+  title     = {Rationalizing Neural Predictions},
+  booktitle = {Proc. 2016 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  address   = {Austin, TX, USA},
+  year      = {2016},
+  pages     = {107--117},
+  doi       = {10.18653/v1/D16-1011}
+}
+
+% ACL Anthology, https://aclanthology.org/N19-1423/.
+@inproceedings{devlin2019bert,
+  author    = {Jacob Devlin and Ming-Wei Chang and Kenton Lee and Kristina Toutanova},
+  title     = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  booktitle = {Proc. 2019 Conference of the North American Chapter of the Association for Computational Linguistics:
+               Human Language Technologies (NAACL-HLT), Volume 1},
+  address   = {Minneapolis, MN, USA},
+  year      = {2019},
+  pages     = {4171--4186},
+  doi       = {10.18653/v1/N19-1423}
+}
+
+% ACL Anthology, https://aclanthology.org/D14-1162/.
+@inproceedings{pennington2014glove,
+  author    = {Jeffrey Pennington and Richard Socher and Christopher Manning},
+  title     = {{GloVe}: Global Vectors for Word Representation},
+  booktitle = {Proc. 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  address   = {Doha, Qatar},
+  year      = {2014},
+  pages     = {1532--1543},
+  doi       = {10.3115/v1/D14-1162}
+}
+
+% The file that src/hxrepro/data/glove.py downloads at revision 1db2080b of this Hugging Face repository, which the code
+% pins (glove.URL) and checks by its SHA-256 and size (glove.SHA256, glove.EXPECTED_BYTES):
+% https://huggingface.co/api/models/stanfordnlp/glove gives the author stanfordnlp, the file glove.840B.300d.zip, and
+% the main branch's revision 1db2080, lastModified 2021-08-14 (the revision's date, and the year); what the file holds:
+% the README of the GloVe project, https://github.com/stanfordnlp/GloVe ("Common Crawl (840B tokens, 2.2M vocab, cased,
+% 300d vectors, 2.03 GB download)").
+@misc{glove840b,
+  author       = {{stanfordnlp}},
+  title        = {glove},
+  howpublished = {Hugging Face model, file glove.840B.300d.zip (Common Crawl, 840B tokens, cased, 300 dimensions) at
+                  revision 1db2080b (\mbox{2021-08-14})},
+  year         = {2021},
+  note         = {Accessed: Nov. 23, 2026},
+  url          = {https://huggingface.co/stanfordnlp/glove/tree/1db2080b2d94def6e5b0386a523102f9d8849e9d}
+}
+
+% Crossref record of doi:10.1145/2939672.2939778 (KDD '16, San Francisco, California, USA).
+@inproceedings{ribeiro2016lime,
+  author    = {Marco Tulio Ribeiro and Sameer Singh and Carlos Guestrin},
+  title     = {`Why Should {I} Trust You?': Explaining the Predictions of Any Classifier},
+  booktitle = {Proc. 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD)},
+  address   = {San Francisco, CA, USA},
+  year      = {2016},
+  pages     = {1135--1144},
+  doi       = {10.1145/2939672.2939778}
+}
+
+% ACL Anthology, https://aclanthology.org/N19-1357/.
+@inproceedings{jain2019attention,
+  author    = {Sarthak Jain and Byron C. Wallace},
+  title     = {Attention is not Explanation},
+  booktitle = {Proc. 2019 Conference of the North American Chapter of the Association for Computational Linguistics:
+               Human Language Technologies (NAACL-HLT), Volume 1},
+  address   = {Minneapolis, MN, USA},
+  year      = {2019},
+  pages     = {3543--3556},
+  doi       = {10.18653/v1/N19-1357}
+}
+
+% ACL Anthology, https://aclanthology.org/D19-1002/.
+@inproceedings{wiegreffe2019attention,
+  author    = {Sarah Wiegreffe and Yuval Pinter},
+  title     = {Attention is not not Explanation},
+  booktitle = {Proc. 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International
+               Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  address   = {Hong Kong, China},
+  year      = {2019},
+  pages     = {11--20},
+  doi       = {10.18653/v1/D19-1002}
+}
+
+% Crossref record of doi:10.1145/3308560.3317593 (WWW '19, San Francisco, USA).
+@inproceedings{borkan2019nuanced,
+  author    = {Daniel Borkan and Lucas Dixon and Jeffrey Sorensen and Nithum Thain and Lucy Vasserman},
+  title     = {Nuanced Metrics for Measuring Unintended Bias with Real Data for Text Classification},
+  booktitle = {Companion Proc. 2019 World Wide Web Conference (WWW)},
+  address   = {San Francisco, CA, USA},
+  year      = {2019},
+  pages     = {491--500},
+  doi       = {10.1145/3308560.3317593}
+}
+
+% The competition page that footnote 8 of the AAAI paper gives as the source of GMB, "introduced by the Google
+% Conversation AI Team as part of their Kaggle competition" (AAAI p. 14871); the page itself shows only its title (its
+% content needs a browser). The year: the Internet Archive's capture of the competition's page closest to 2019-01-01,
+% 2019-03-30 (https://archive.org/wayback/available?url=kaggle.com/c/jigsaw-unintended-bias-in-toxicity-classification&timestamp=20190101).
+@misc{jigsawbias,
+  author       = {{Google Conversation AI Team}},
+  title        = {Jigsaw Unintended Bias in Toxicity Classification},
+  howpublished = {Kaggle competition, evaluation page},
+  year         = {2019},
+  note         = {Accessed: Nov. 23, 2026},
+  url          = {https://www.kaggle.com/c/jigsaw-unintended-bias-in-toxicity-classification/overview/evaluation}
+}
+
+% Crossref record of doi:10.1145/3278721.3278729 (AIES '18, New Orleans, LA, USA).
+@inproceedings{dixon2018measuring,
+  author    = {Lucas Dixon and John Li and Jeffrey Sorensen and Nithum Thain and Lucy Vasserman},
+  title     = {Measuring and Mitigating Unintended Bias in Text Classification},
+  booktitle = {Proc. 2018 AAAI/ACM Conference on AI, Ethics, and Society (AIES)},
+  address   = {New Orleans, LA, USA},
+  year      = {2018},
+  pages     = {67--73},
+  doi       = {10.1145/3278721.3278729}
+}
+
+% ACL Anthology, https://aclanthology.org/P19-1163/.
+@inproceedings{sap2019risk,
+  author    = {Maarten Sap and Dallas Card and Saadia Gabriel and Yejin Choi and Noah A. Smith},
+  title     = {The Risk of Racial Bias in Hate Speech Detection},
+  booktitle = {Proc. 57th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  address   = {Florence, Italy},
+  year      = {2019},
+  pages     = {1668--1678},
+  doi       = {10.18653/v1/P19-1163}
+}
+
+% arXiv page https://arxiv.org/abs/1409.0473 ("Accepted at ICLR 2015 as oral presentation"); the third ICLR, held in
+% San Diego (arXiv page of kingma2015adam). The conference gives no pages or DOI: the arXiv DOI.
+@inproceedings{bahdanau2015neural,
+  author    = {Dzmitry Bahdanau and Kyunghyun Cho and Yoshua Bengio},
+  title     = {Neural Machine Translation by Jointly Learning to Align and Translate},
+  booktitle = {Proc. 3rd International Conference on Learning Representations (ICLR)},
+  address   = {San Diego, CA, USA},
+  year      = {2015},
+  doi       = {10.48550/arXiv.1409.0473}
+}
+
+% Crossref record of doi:10.21437/Interspeech.2016-1352; the place: ISCA's proceedings index,
+% https://www.isca-archive.org/interspeech_2016/index.html.
+@inproceedings{liu2016attention,
+  author    = {Bing Liu and Ian Lane},
+  title     = {Attention-Based Recurrent Neural Network Models for Joint Intent Detection and Slot Filling},
+  booktitle = {Proc. Interspeech 2016},
+  address   = {San Francisco, CA, USA},
+  year      = {2016},
+  pages     = {685--689},
+  doi       = {10.21437/Interspeech.2016-1352}
+}
+
+% Crossref record of doi:10.1109/78.650093.
+@article{schuster1997bidirectional,
+  author  = {M. Schuster and K. K. Paliwal},
+  title   = {Bidirectional Recurrent Neural Networks},
+  journal = {IEEE Trans. Signal Process.},
+  volume  = {45},
+  number  = {11},
+  pages   = {2673--2681},
+  year    = {1997},
+  doi     = {10.1109/78.650093}
+}
+
+% Crossref record of doi:10.1162/neco.1997.9.8.1735.
+@article{hochreiter1997long,
+  author  = {Sepp Hochreiter and J\"urgen Schmidhuber},
+  title   = {Long Short-Term Memory},
+  journal = {Neural Comput.},
+  volume  = {9},
+  number  = {8},
+  pages   = {1735--1780},
+  year    = {1997},
+  doi     = {10.1162/neco.1997.9.8.1735}
+}
+
+% ACL Anthology, https://aclanthology.org/D14-1179.bib: the gated recurrent unit (GRU).
+@inproceedings{cho2014learning,
+  author    = {Kyunghyun Cho and Bart van Merri\"enboer and Caglar Gulcehre and Dzmitry Bahdanau and Fethi Bougares and
+               Holger Schwenk and Yoshua Bengio},
+  title     = {Learning Phrase Representations using {RNN} Encoder--Decoder for Statistical Machine Translation},
+  booktitle = {Proc. 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  address   = {Doha, Qatar},
+  year      = {2014},
+  pages     = {1724--1734},
+  doi       = {10.3115/v1/D14-1179}
+}
+
+% Crossref records of doi:10.1007/978-3-319-93417-4_48 and of its book (ESWC 2018, Heraklion, Crete, Greece); the
+% series volume: the authors' repository record, https://eprints.whiterose.ac.uk/id/eprint/128405/.
+@inproceedings{zhang2018detecting,
+  author    = {Ziqi Zhang and David Robinson and Jonathan Tepper},
+  title     = {Detecting Hate Speech on {Twitter} Using a Convolution-{GRU} Based Deep Neural Network},
+  booktitle = {The Semantic Web: 15th International Conference, ESWC 2018},
+  volume    = {10843 of Lecture Notes in Computer Science},
+  address   = {Heraklion, Greece},
+  publisher = {Springer},
+  year      = {2018},
+  pages     = {745--760},
+  doi       = {10.1007/978-3-319-93417-4_48}
+}
+
+% arXiv page https://arxiv.org/abs/1412.6980 ("Published as a conference paper at the 3rd International Conference
+% for Learning Representations, San Diego, 2015"). The conference gives no pages or DOI: the arXiv DOI.
+@inproceedings{kingma2015adam,
+  author    = {Diederik P. Kingma and Jimmy Ba},
+  title     = {Adam: A Method for Stochastic Optimization},
+  booktitle = {Proc. 3rd International Conference on Learning Representations (ICLR)},
+  address   = {San Diego, CA, USA},
+  year      = {2015},
+  doi       = {10.48550/arXiv.1412.6980}
+}
+
+% arXiv page https://arxiv.org/abs/1711.05101 ("Published as a conference paper at ICLR 2019"); the conference's page,
+% https://iclr.cc/Conferences/2019: "The Seventh International Conference on Learning Representations", New Orleans.
+% The conference gives no pages or DOI: the arXiv DOI.
+@inproceedings{loshchilov2019decoupled,
+  author    = {Ilya Loshchilov and Frank Hutter},
+  title     = {Decoupled Weight Decay Regularization},
+  booktitle = {Proc. 7th International Conference on Learning Representations (ICLR)},
+  address   = {New Orleans, LA, USA},
+  year      = {2019},
+  doi       = {10.48550/arXiv.1711.05101}
+}
+
+% ACL Anthology, https://aclanthology.org/2020.acl-main.386/.
+@inproceedings{jacovi2020towards,
+  author    = {Alon Jacovi and Yoav Goldberg},
+  title     = {Towards Faithfully Interpretable {NLP} Systems: How Should We Define and Evaluate Faithfulness?},
+  booktitle = {Proc. 58th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  address   = {Online},
+  year      = {2020},
+  pages     = {4198--4205},
+  doi       = {10.18653/v1/2020.acl-main.386}
+}
+
+% ACL Anthology, https://aclanthology.org/N07-1033/ (the Anthology gives no DOI).
+@inproceedings{zaidan2007using,
+  author    = {Omar Zaidan and Jason Eisner and Christine Piatko},
+  title     = {Using `Annotator Rationales' to Improve Machine Learning for Text Categorization},
+  booktitle = {Human Language Technologies 2007: The Conference of the North American Chapter of the Association for
+               Computational Linguistics (NAACL-HLT); Proc. Main Conference},
+  address   = {Rochester, NY, USA},
+  year      = {2007},
+  pages     = {260--267},
+  url       = {https://aclanthology.org/N07-1033/}
+}
+
+% ACL Anthology, https://aclanthology.org/D16-1076/.
+@inproceedings{zhang2016rationale,
+  author    = {Ye Zhang and Iain Marshall and Byron C. Wallace},
+  title     = {Rationale-Augmented Convolutional Neural Networks for Text Classification},
+  booktitle = {Proc. 2016 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  address   = {Austin, TX, USA},
+  year      = {2016},
+  pages     = {795--804},
+  doi       = {10.18653/v1/D16-1076}
+}
+
+% ACL Anthology, https://aclanthology.org/D18-1216/.
+@inproceedings{bao2018deriving,
+  author    = {Yujia Bao and Shiyu Chang and Mo Yu and Regina Barzilay},
+  title     = {Deriving Machine Attention from Human Rationales},
+  booktitle = {Proc. 2018 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  address   = {Brussels, Belgium},
+  year      = {2018},
+  pages     = {1903--1913},
+  doi       = {10.18653/v1/D18-1216}
+}
+
+% ACL Anthology, https://aclanthology.org/W19-4807/.
+@inproceedings{strout2019human,
+  author    = {Julia Strout and Ye Zhang and Raymond Mooney},
+  title     = {Do Human Rationales Improve Machine Explanations?},
+  booktitle = {Proc. 2019 ACL Workshop BlackboxNLP: Analyzing and Interpreting Neural Networks for NLP},
+  address   = {Florence, Italy},
+  year      = {2019},
+  pages     = {56--62},
+  doi       = {10.18653/v1/W19-4807}
+}
+
+% Crossref record of doi:10.1145/3331184.3331262 (SIGIR '19, Paris, France).
+@inproceedings{arango2019hate,
+  author    = {Aym\'e Arango and Jorge P\'erez and Barbara Poblete},
+  title     = {Hate Speech Detection is Not as Easy as You May Think: A Closer Look at Model Validation},
+  booktitle = {Proc. 42nd International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  address   = {Paris, France},
+  year      = {2019},
+  pages     = {45--54},
+  doi       = {10.1145/3331184.3331262}
+}
+
+% ACL Anthology, https://aclanthology.org/W04-3250.bib (the Anthology gives no DOI): the usual reference for a paired
+% bootstrap over the test set in NLP.
+@inproceedings{koehn2004statistical,
+  author    = {Philipp Koehn},
+  title     = {Statistical Significance Tests for Machine Translation Evaluation},
+  booktitle = {Proc. 2004 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  address   = {Barcelona, Spain},
+  year      = {2004},
+  pages     = {388--395},
+  url       = {https://aclanthology.org/W04-3250/}
+}
+
+% Crossref record of doi:10.1093/biomet/34.1-2.28 and the publisher's page, which give the title in capitals and
+% spell "VARLANCES"; the title as the reference of Wikipedia's page on B. L. Welch writes it, with "Variances"
+% (JSTOR 2332510), https://en.wikipedia.org/wiki/Bernard_Lewis_Welch.
+@article{welch1947generalization,
+  author  = {B. L. Welch},
+  title   = {The Generalization of `Student's' Problem when Several Different Population Variances are Involved},
+  journal = {Biometrika},
+  volume  = {34},
+  number  = {1--2},
+  pages   = {28--35},
+  year    = {1947},
+  doi     = {10.1093/biomet/34.1-2.28}
+}
+
+% ACL Anthology, https://aclanthology.org/S17-2126/: the paper that the ekphrasis README
+% (https://github.com/cbaziotis/ekphrasis) asks its users to cite.
+@inproceedings{baziotis2017datastories,
+  author    = {Christos Baziotis and Nikos Pelekis and Christos Doulkeridis},
+  title     = {{DataStories} at {SemEval}-2017 Task 4: Deep {LSTM} with Attention for Message-level and Topic-based
+               Sentiment Analysis},
+  booktitle = {Proc. 11th International Workshop on Semantic Evaluation (SemEval-2017)},
+  address   = {Vancouver, Canada},
+  year      = {2017},
+  pages     = {747--754},
+  doi       = {10.18653/v1/S17-2126}
+}
+
+% NeurIPS proceedings page and its BibTeX,
+% https://proceedings.neurips.cc/paper_files/paper/2019/hash/bdbca288fee7f92f2bfa9f7012727740-Abstract.html
+% (they give no pages).
+@inproceedings{paszke2019pytorch,
+  author    = {Adam Paszke and Sam Gross and Francisco Massa and Adam Lerer and James Bradbury and Gregory Chanan and
+               Trevor Killeen and Zeming Lin and Natalia Gimelshein and Luca Antiga and Alban Desmaison and
+               Andreas Kopf and Edward Yang and Zachary DeVito and Martin Raison and Alykhan Tejani and
+               Sasank Chilamkurthy and Benoit Steiner and Lu Fang and Junjie Bai and Soumith Chintala},
+  title     = {{PyTorch}: An Imperative Style, High-Performance Deep Learning Library},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {32},
+  year      = {2019}
+}
+
+% ACL Anthology, https://aclanthology.org/2020.emnlp-demos.6/.
+@inproceedings{wolf2020transformers,
+  author    = {Thomas Wolf and Lysandre Debut and Victor Sanh and Julien Chaumond and Clement Delangue and
+               Anthony Moi and Pierric Cistac and Tim Rault and Remi Louf and Morgan Funtowicz and Joe Davison and
+               Sam Shleifer and
+               Patrick von Platen and Clara Ma and Yacine Jernite and Julien Plu and Canwen Xu and Teven Le Scao and
+               Sylvain Gugger and Mariama Drame and Quentin Lhoest and Alexander Rush},
+  title     = {Transformers: State-of-the-Art Natural Language Processing},
+  booktitle = {Proc. 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations},
+  address   = {Online},
+  year      = {2020},
+  pages     = {38--45},
+  doi       = {10.18653/v1/2020.emnlp-demos.6}
+}
+
+% JMLR's page, https://jmlr.org/papers/v12/pedregosa11a.html (no DOI); the journal's name: the reference list of
+% AIMA (Russell and Norvig, 4th ed.).
+@article{pedregosa2011scikit,
+  author  = {Fabian Pedregosa and Ga\"el Varoquaux and Alexandre Gramfort and Vincent Michel and Bertrand Thirion and
+             Olivier Grisel and Mathieu Blondel and Peter Prettenhofer and Ron Weiss and Vincent Dubourg and
+             Jake Vanderplas and Alexandre Passos and David Cournapeau and Matthieu Brucher and Matthieu Perrot and
+             \'Edouard Duchesnay},
+  title   = {Scikit-learn: Machine Learning in {Python}},
+  journal = {J. Mach. Learn. Res.},
+  volume  = {12},
+  number  = {85},
+  pages   = {2825--2830},
+  year    = {2011}
+}
